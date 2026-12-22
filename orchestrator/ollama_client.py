@@ -9,6 +9,7 @@ from ollama import chat
 
 from orchestrator.config import DEFAULT_NUM_PREDICT
 from orchestrator.log import get_logger
+from orchestrator.thinking_capabilities import resolve_think_for_model
 from orchestrator.thinking_policy import ThinkingEffort
 
 logger = get_logger(__name__)
@@ -26,11 +27,19 @@ def ollama_chat(
     keep_alive: str = DEFAULT_KEEP_ALIVE,
     think: bool | ThinkingEffort | None = None,
 ) -> Any:
+    resolved_think = resolve_think_for_model(model, think)
+    if resolved_think != think:
+        logger.info(
+            "Resolved thinking for %s: requested=%s resolved=%s",
+            model,
+            think,
+            resolved_think,
+        )
     return chat(
         model=model,
         messages=messages,
         tools=tools,
-        think=think,
+        think=resolved_think,
         options={
             "num_ctx": num_ctx,
             "num_predict": num_predict,

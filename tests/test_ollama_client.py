@@ -60,12 +60,33 @@ def test_warmup_ollama_model_calls_chat_with_minimal_prompt() -> None:
 
 
 def test_ollama_chat_forwards_thinking_effort() -> None:
-    with patch("orchestrator.ollama_client.chat") as mock_chat:
+    with (
+        patch("orchestrator.ollama_client.chat") as mock_chat,
+        patch(
+            "orchestrator.ollama_client.resolve_think_for_model",
+            return_value="high",
+        ) as resolve_think,
+    ):
         ollama_chat(
-            model="heat-agent:latest",
+            model="qwen4-q3xl",
             messages=[{"role": "user", "content": "inspect"}],
             num_ctx=24576,
             think="medium",
         )
 
-    assert mock_chat.call_args.kwargs["think"] == "medium"
+    resolve_think.assert_called_once_with("qwen4-q3xl", "medium")
+    assert mock_chat.call_args.kwargs["think"] == "high"
+
+
+def test_warmup_resolves_nano_think_false_to_lowest_supported_level() -> None:
+    with (
+        patch("orchestrator.ollama_client.chat") as mock_chat,
+        patch(
+            "orchestrator.ollama_client.resolve_think_for_model",
+            return_value="low",
+        ) as resolve_think,
+    ):
+        warmup_ollama_model(model="mistral-5-nano", num_ctx=16384)
+
+    resolve_think.assert_called_once_with("mistral-5-nano", False)
+    assert mock_chat.call_args.kwargs["think"] == "low"

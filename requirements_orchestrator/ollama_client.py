@@ -8,6 +8,8 @@ from typing import Any, Callable
 from jsonschema import Draft202012Validator
 from ollama import chat
 
+from orchestrator.thinking_capabilities import resolve_think_for_model
+
 
 class StructuredOutputError(RuntimeError):
     """The model endpoint did not honor the requested JSON contract."""
@@ -39,7 +41,7 @@ class StructuredOllamaClient:
                 model=self.model,
                 messages=messages,
                 format=schema,
-                think=False,
+                think=resolve_think_for_model(self.model, False),
                 options={
                     "num_ctx": self.num_ctx,
                     "num_predict": num_predict or self.num_predict,
