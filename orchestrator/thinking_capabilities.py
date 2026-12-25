@@ -33,6 +33,16 @@ class ThinkingCapabilities:
         )
 
 
+_QWEN4_CAPABILITIES = ThinkingCapabilities(
+    values=("off", "low", "high", "xhigh"),
+    default="high",
+)
+_NANO_CAPABILITIES = ThinkingCapabilities(
+    values=("low", "high", "max"),
+    default="high",
+)
+
+
 def clear_thinking_capability_cache() -> None:
     _CAPABILITY_CACHE.clear()
 
@@ -97,14 +107,62 @@ def _load_capabilities(
         payload = loader(model)
     except Exception as exc:  # noqa: BLE001 - thinking discovery must not abort a run
         logger.warning("Could not read thinking capabilities for %s: %s", model, exc)
-        return None
+        capabilities = infer_capabilities_from_identity(model)
+        if capabilities is not None:
+            _CAPABILITY_CACHE[model] = capabilities
+        return capabilities
     capabilities = capabilities_from_show_payload(payload)
+    if capabilities is None:
+        capabilities = infer_capabilities_from_identity(model, payload)
     _CAPABILITY_CACHE[model] = capabilities
     return capabilities
 
 
+def infer_capabilities_from_identity(
+    model: str,
+    payload: Any | None = None,
+) -> ThinkingCapabilities | None:
+    """Infer named thinking levels when Ollama show omits thinking.values."""
+    identity = " ".join(_identity_tokens(model, payload))
+    if "qwen4" in identity:
+        return _QWEN4_CAPABILITIES
+    if "nemochonk" in identity or "mistral-5-nano" in identity or "mistral5nano" in identity:
+        return _NANO_CAPABILITIES
+    return None
+
+
 def _default_show(model: str) -> Any:
     return ollama_show(model)
+
+
+def _identity_tokens(model: str, payload: Any | None) -> tuple[str, ...]:
+    tokens = [model.lower()]
+    if payload is None:
+        return tuple(tokens)
+    details = _payload_field(payload, "details")
+    family = _payload_field(details, "family")
+    if isinstance(family, str) and family.strip():
+        tokens.append(family.lower())
+    families = _payload_field(details, "families")
+    if isinstance(families, (list, tuple)):
+        tokens.extend(str(item).lower() for item in families if str(item).strip())
+    modelinfo = _payload_field(payload, "modelinfo") or _payload_field(payload, "model_info")
+    architecture = None
+    if isinstance(modelinfo, dict):
+        architecture = modelinfo.get("general.architecture")
+    elif modelinfo is not None and hasattr(modelinfo, "get"):
+        architecture = modelinfo.get("general.architecture")
+    if isinstance(architecture, str) and architecture.strip():
+        tokens.append(architecture.lower())
+    return tuple(tokens)
+
+
+def _payload_field(payload: Any, name: str) -> Any:
+    if payload is None:
+        return None
+    if isinstance(payload, dict):
+        return payload.get(name)
+    return getattr(payload, name, None)
 
 
 def _thinking_object(payload: Any) -> Any:
