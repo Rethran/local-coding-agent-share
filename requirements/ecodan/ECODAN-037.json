@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-037",
+  "type": "task",
+  "summary": "Web dependencies are installed",
+  "dependsOn": [
+    "ECODAN-036"
+  ],
+  "description": "Write a test that imports `fastapi`, `uvicorn`, `pydantic` and `httpx`, builds a trivial app inside the test (`GET /ping` returns `{\"ok\": true}`) and calls it with `fastapi.testclient.TestClient`. When an import fails the assertion message must say: `run: pip install -e .[dev]`.",
+  "scope": [
+    "Change only: tests/test_web_deps.py",
+    "Write a test that imports `fastapi`, `uvicorn`, `pydantic` and `httpx`, builds a trivial app inside the test (`GET /ping` returns `{\"ok\": true}`) and calls it with `fastapi.testclient.TestClient`. When an import fails the assertion message must say: `run: pip install -e .[dev]`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "No application code.",
+    "Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_web_deps.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-037.1",
+      "title": "Web dependencies are installed",
+      "summary": "Write a test that imports `fastapi`, `uvicorn`, `pydantic` and `httpx`, builds a trivial app inside the test (`GET /ping` returns `{\"ok\": true}`) and calls it with `fastapi.testclient.TestClient`. When an import fails the assertion message must say: `run: pip install -e .[dev]`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_web_deps.py",
+        "test": "tests/test_web_deps.py"
+      },
+      "scope": [
+        "Change only: tests/test_web_deps.py",
+        "Write a test that imports `fastapi`, `uvicorn`, `pydantic` and `httpx`, builds a trivial app inside the test (`GET /ping` returns `{\"ok\": true}`) and calls it with `fastapi.testclient.TestClient`. When an import fails the assertion message must say: `run: pip install -e .[dev]`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_web_deps.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_web_packages_import.",
+        "Write test test_testclient_works_with_trivial_app.",
+        "Touch only: tests/test_web_deps.py.",
+        "Run python -m pytest tests/test_web_deps.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write a test that imports `fastapi`, `uvicorn`, `pydantic` and `httpx`, builds a trivial app inside the test (`GET /ping` returns `{\"ok\": true}`) and calls it with `fastapi.testclient.TestClient`. When an import fails the assertion message must say: `run: pip install -e .[dev]`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_web_deps.py"
+    ],
+    "businessRules": [
+      "Write a test that imports `fastapi`, `uvicorn`, `pydantic` and `httpx`, builds a trivial app inside the test (`GET /ping` returns `{\"ok\": true}`) and calls it with `fastapi.testclient.TestClient`. When an import fails the assertion message must say: `run: pip install -e .[dev]`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_web_deps.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

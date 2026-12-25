@@ -1,0 +1,70 @@
+{
+  "id": "ECODAN-018",
+  "type": "task",
+  "summary": "retry_call helper",
+  "dependsOn": [
+    "ECODAN-017"
+  ],
+  "description": "Add `retry_call(fn: Callable[[], T], attempts: int, delay_seconds: float, sleep: Callable[[float], None], retry_on: tuple[type[BaseException], ...]) -> T`. Call `fn` up to `attempts` times. After a failure listed in `retry_on` wait `delay_seconds * 2 ** n` (n = 0 for the first wait) using the injected `sleep`. The last failure is re-raised unchanged. Other exceptions propagate at once. `attempts < 1` raises `ConfigError`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/retry.py, tests/test_retry.py",
+    "Add `retry_call(fn: Callable[[], T], attempts: int, delay_seconds: float, sleep: Callable[[float], None], retry_on: tuple[type[BaseException], ...]) -> T`.",
+    "Call `fn` up to `attempts` times. After a failure listed in `retry_on` wait `delay_seconds * 2 ** n` (n = 0 for the first wait) using the injected `sleep`. The last failure is re-raised unchanged. Other exceptions propagate at once. `attempts < 1` raises `ConfigError`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_retry.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-018.1",
+      "title": "retry_call helper",
+      "summary": "Add `retry_call(fn: Callable[[], T], attempts: int, delay_seconds: float, sleep: Callable[[float], None], retry_on: tuple[type[BaseException], ...]) -> T`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/retry.py",
+        "test": "tests/test_retry.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/retry.py, tests/test_retry.py",
+        "Add `retry_call(fn: Callable[[], T], attempts: int, delay_seconds: float, sleep: Callable[[float], None], retry_on: tuple[type[BaseException], ...]) -> T`.",
+        "Call `fn` up to `attempts` times. After a failure listed in `retry_on` wait `delay_seconds * 2 ** n` (n = 0 for the first wait) using the injected `sleep`. The last failure is re-raised unchanged. Other exceptions propagate at once. `attempts < 1` raises `ConfigError`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_retry.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_success_first_try_never_sleeps.",
+        "Write test test_retries_then_succeeds.",
+        "Write test test_last_error_is_reraised.",
+        "Write test test_delays_double.",
+        "Write test test_other_exceptions_are_not_retried.",
+        "Write test test_zero_attempts_raises_config_error.",
+        "Touch only: src/ecodan_ctl/retry.py, tests/test_retry.py.",
+        "Run python -m pytest tests/test_retry.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `retry_call(fn: Callable[[], T], attempts: int, delay_seconds: float, sleep: Callable[[float], None], retry_on: tuple[type[BaseException], ...]) -> T`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/retry.py"
+    ],
+    "businessRules": [
+      "Add `retry_call(fn: Callable[[], T], attempts: int, delay_seconds: float, sleep: Callable[[float], None], retry_on: tuple[type[BaseException], ...]) -> T`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_retry.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

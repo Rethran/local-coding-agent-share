@@ -1,0 +1,71 @@
+{
+  "id": "ECODAN-004",
+  "type": "task",
+  "summary": "Redact secrets in mappings",
+  "dependsOn": [
+    "ECODAN-003"
+  ],
+  "description": "Create `REDACTED = \"***\"` and `is_sensitive_key(key: str) -> bool`: True when the lower-cased key contains `token`, `password`, `secret`, `authorization` or `apikey`. Add `redact_mapping(data: Mapping) -> dict`: returns a copy where values of sensitive keys become `REDACTED`; nested dicts and lists are handled recursively; the input is never modified. Reason: errors, logs and crash reports must be safe to paste into a chat or a bug report.",
+  "scope": [
+    "Change only: src/ecodan_ctl/redact.py, tests/test_redact.py",
+    "Create `REDACTED = \"***\"` and `is_sensitive_key(key: str) -> bool`: True when the lower-cased key contains `token`, `password`, `secret`, `authorization` or `apikey`.",
+    "Add `redact_mapping(data: Mapping) -> dict`: returns a copy where values of sensitive keys become `REDACTED`; nested dicts and lists are handled recursively; the input is never modified.",
+    "Reason: errors, logs and crash reports must be safe to paste into a chat or a bug report."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_redact.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-004.1",
+      "title": "Redact secrets in mappings",
+      "summary": "Create `REDACTED = \"***\"` and `is_sensitive_key(key: str) -> bool`: True when the lower-cased key contains `token`, `password`, `secret`, `authorization` or `apikey`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/redact.py",
+        "test": "tests/test_redact.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/redact.py, tests/test_redact.py",
+        "Create `REDACTED = \"***\"` and `is_sensitive_key(key: str) -> bool`: True when the lower-cased key contains `token`, `password`, `secret`, `authorization` or `apikey`.",
+        "Add `redact_mapping(data: Mapping) -> dict`: returns a copy where values of sensitive keys become `REDACTED`; nested dicts and lists are handled recursively; the input is never modified.",
+        "Reason: errors, logs and crash reports must be safe to paste into a chat or a bug report."
+      ],
+      "verification": [
+        "python -m pytest tests/test_redact.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_sensitive_keys_are_detected.",
+        "Write test test_values_are_replaced.",
+        "Write test test_nested_structures.",
+        "Write test test_input_is_not_modified.",
+        "Write test test_other_keys_are_untouched.",
+        "Touch only: src/ecodan_ctl/redact.py, tests/test_redact.py.",
+        "Run python -m pytest tests/test_redact.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Reason: errors, logs and crash reports must be safe to paste into a chat or a bug report."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/redact.py"
+    ],
+    "businessRules": [
+      "Reason: errors, logs and crash reports must be safe to paste into a chat or a bug report."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_redact.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

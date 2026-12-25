@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-197",
+  "type": "task",
+  "summary": "ports.py: segregated Protocols",
+  "dependsOn": [
+    "ECODAN-196"
+  ],
+  "description": "Create `ports.py` with `typing.Protocol` classes: `StateReader` (`read_state`, `read_switches`), `HeatPumpActuator` (the four write methods), `HeatPumpClient(StateReader, HeatPumpActuator)`, `PriceSource` (`load() -> list[PricePoint]`), `StateRepository` (`load() -> StoredState`, `save(state)`). Remove the `HeatPumpClient` Protocol from `client.py` (it keeps `HeatPumpState` and `SwitchStates`). Update imports. Behaviour-preserving refactor: all existing tests must still pass. Only edit test code for renamed imports or constants.",
+  "scope": [
+    "Change only: src/ecodan_ctl/ports.py, tests/test_ports.py",
+    "Create `ports.py` with `typing.Protocol` classes: `StateReader` (`read_state`, `read_switches`), `HeatPumpActuator` (the four write methods), `HeatPumpClient(StateReader, HeatPumpActuator)`, `PriceSource` (`load() -> list[PricePoint]`), `StateRepository` (`load() -> StoredState`, `save(state)`).",
+    "Remove the `HeatPumpClient` Protocol from `client.py` (it keeps `HeatPumpState` and `SwitchStates`). Update imports.",
+    "Behaviour-preserving refactor: all existing tests must still pass. Only edit test code for renamed imports or constants."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_ports.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-197.1",
+      "title": "ports.py: segregated Protocols",
+      "summary": "Create `ports.py` with `typing.Protocol` classes: `StateReader` (`read_state`, `read_switches`), `HeatPumpActuator` (the four write methods), `HeatPumpClient(StateReader, HeatPumpActuator)`, `PriceSource` (`load() -> list[PricePoint]`), `StateRepository` (`load() -> StoredState`, `save(state)`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/ports.py",
+        "test": "tests/test_ports.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/ports.py, tests/test_ports.py",
+        "Create `ports.py` with `typing.Protocol` classes: `StateReader` (`read_state`, `read_switches`), `HeatPumpActuator` (the four write methods), `HeatPumpClient(StateReader, HeatPumpActuator)`, `PriceSource` (`load() -> list[PricePoint]`), `StateRepository` (`load() -> StoredState`, `save(state)`).",
+        "Remove the `HeatPumpClient` Protocol from `client.py` (it keeps `HeatPumpState` and `SwitchStates`). Update imports.",
+        "Behaviour-preserving refactor: all existing tests must still pass. Only edit test code for renamed imports or constants."
+      ],
+      "verification": [
+        "python -m pytest tests/test_ports.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_concrete_classes_satisfy_ports (attribute checks or `runtime_checkable`).",
+        "Write test all earlier tests pass.",
+        "Touch only: src/ecodan_ctl/ports.py, tests/test_ports.py.",
+        "Run python -m pytest tests/test_ports.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `ports.py` with `typing.Protocol` classes: `StateReader` (`read_state`, `read_switches`), `HeatPumpActuator` (the four write methods), `HeatPumpClient(StateReader, HeatPumpActuator)`, `PriceSource` (`load() -> list[PricePoint]`), `StateRepository` (`load() -> StoredState`, `save(state)`)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/ports.py"
+    ],
+    "businessRules": [
+      "Create `ports.py` with `typing.Protocol` classes: `StateReader` (`read_state`, `read_switches`), `HeatPumpActuator` (the four write methods), `HeatPumpClient(StateReader, HeatPumpActuator)`, `PriceSource` (`load() -> list[PricePoint]`), `StateRepository` (`load() -> StoredState`, `save(state)`)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_ports.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

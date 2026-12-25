@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-047",
+  "type": "task",
+  "summary": "Bearer token check",
+  "dependsOn": [
+    "ECODAN-046"
+  ],
+  "description": "Add `verify_bearer(header: str | None, expected: str) -> None`: the header must be `Bearer <token>` and match `expected` using `hmac.compare_digest`; otherwise raise `AuthError` (message `missing or invalid API token`, hint `send the header 'Authorization: Bearer <ECODAN_API_TOKEN>'`). The expected token and the received token never appear in the error.",
+  "scope": [
+    "Change only: src/ecodan_ctl/api_auth.py, tests/test_api_auth.py",
+    "Add `verify_bearer(header: str | None, expected: str) -> None`: the header must be `Bearer <token>` and match `expected` using `hmac.compare_digest`; otherwise raise `AuthError` (message `missing or invalid API token`, hint `send the header 'Authorization: Bearer <ECODAN_API_TOKEN>'`). The expected token and the received token never appear in the error."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_api_auth.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-047.1",
+      "title": "Bearer token check",
+      "summary": "Add `verify_bearer(header: str | None, expected: str) -> None`: the header must be `Bearer <token>` and match `expected` using `hmac.compare_digest`; otherwise raise `AuthError` (message `missing or invalid API token`, hint `send the header 'Authorization: Bearer <ECODAN_API_TOKEN>'`). The expected token and the received token never appear in the error.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/api_auth.py",
+        "test": "tests/test_api_auth.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/api_auth.py, tests/test_api_auth.py",
+        "Add `verify_bearer(header: str | None, expected: str) -> None`: the header must be `Bearer <token>` and match `expected` using `hmac.compare_digest`; otherwise raise `AuthError` (message `missing or invalid API token`, hint `send the header 'Authorization: Bearer <ECODAN_API_TOKEN>'`). The expected token and the received token never appear in the error."
+      ],
+      "verification": [
+        "python -m pytest tests/test_api_auth.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_valid_token_passes.",
+        "Write test test_missing_header_raises_auth_error.",
+        "Write test test_wrong_token_raises_auth_error.",
+        "Write test test_wrong_scheme_raises_auth_error.",
+        "Write test test_error_text_has_no_tokens.",
+        "Touch only: src/ecodan_ctl/api_auth.py, tests/test_api_auth.py.",
+        "Run python -m pytest tests/test_api_auth.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `verify_bearer(header: str | None, expected: str) -> None`: the header must be `Bearer <token>` and match `expected` using `hmac.compare_digest`; otherwise raise `AuthError` (message `missing or invalid API token`, hint `send the header 'Authorization: Bearer <ECODAN_API_TOKEN>'`). The expected token and the received token never appear in the error."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/api_auth.py"
+    ],
+    "businessRules": [
+      "Add `verify_bearer(header: str | None, expected: str) -> None`: the header must be `Bearer <token>` and match `expected` using `hmac.compare_digest`; otherwise raise `AuthError` (message `missing or invalid API token`, hint `send the header 'Authorization: Bearer <ECODAN_API_TOKEN>'`). The expected token and the received token never appear in the error."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_api_auth.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

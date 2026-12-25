@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-148",
+  "type": "task",
+  "summary": "main: --check-device",
+  "dependsOn": [
+    "ECODAN-147"
+  ],
+  "description": "With `--check-device`: build the client, run `check_device`, print the problems or `OK`, return 0 for OK and 1 for problems. No write call may happen.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+    "With `--check-device`: build the client, run `check_device`, print the problems or `OK`, return 0 for OK and 1 for problems. No write call may happen."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-148.1",
+      "title": "main: --check-device",
+      "summary": "With `--check-device`: build the client, run `check_device`, print the problems or `OK`, return 0 for OK and 1 for problems. No write call may happen.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+        "With `--check-device`: build the client, run `check_device`, print the problems or `OK`, return 0 for OK and 1 for problems. No write call may happen."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_ok_returns_0.",
+        "Write test test_problems_return_1.",
+        "Write test test_no_writes_happen.",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "With `--check-device`: build the client, run `check_device`, print the problems or `OK`, return 0 for OK and 1 for problems. No write call may happen."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "With `--check-device`: build the client, run `check_device`, print the problems or `OK`, return 0 for OK and 1 for problems. No write call may happen."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

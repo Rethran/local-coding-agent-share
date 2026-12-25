@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-129",
+  "type": "task",
+  "summary": "CLI: file options",
+  "dependsOn": [
+    "ECODAN-128"
+  ],
+  "description": "Extend `parse_args` (it already exists from the manual-control phase) with `--prices PATH` and `--state PATH` (default `state.json`). `--prices` is required for the controller modes only: after parsing call `parser.error(...)` when none of the other mode flags (`--serve` and the later `--check-device`, `--release`, ...) is given and `--prices` is missing (exit code 2).",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_cli.py",
+    "Extend `parse_args` (it already exists from the manual-control phase) with `--prices PATH` and `--state PATH` (default `state.json`).",
+    "`--prices` is required for the controller modes only: after parsing call `parser.error(...)` when none of the other mode flags (`--serve` and the later `--check-device`, `--release`, ...) is given and `--prices` is missing (exit code 2)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_cli.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-129.1",
+      "title": "CLI: file options",
+      "summary": "Extend `parse_args` (it already exists from the manual-control phase) with `--prices PATH` and `--state PATH` (default `state.json`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_cli.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_cli.py",
+        "Extend `parse_args` (it already exists from the manual-control phase) with `--prices PATH` and `--state PATH` (default `state.json`).",
+        "`--prices` is required for the controller modes only: after parsing call `parser.error(...)` when none of the other mode flags (`--serve` and the later `--check-device`, `--release`, ...) is given and `--prices` is missing (exit code 2)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_cli.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_state_default.",
+        "Write test test_prices_required_for_tick_mode.",
+        "Write test test_prices_not_required_for_serve.",
+        "Write test test_missing_required_exits (SystemExit).",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_cli.py.",
+        "Run python -m pytest tests/test_cli.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Extend `parse_args` (it already exists from the manual-control phase) with `--prices PATH` and `--state PATH` (default `state.json`)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "Extend `parse_args` (it already exists from the manual-control phase) with `--prices PATH` and `--state PATH` (default `state.json`)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_cli.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

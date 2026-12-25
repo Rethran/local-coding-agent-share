@@ -1,0 +1,69 @@
+{
+  "id": "ECODAN-081",
+  "type": "task",
+  "summary": "decide: boost hot water in cheap slots",
+  "dependsOn": [
+    "ECODAN-080"
+  ],
+  "description": "After the expensive check: if the slot start is in `cheap_starts(prices, config.boost_fraction)`, `config.boost_dhw` is True, `dhw_temp_c` is not None and `dhw_temp_c < config.dhw_target_c`, return `Decision(BOOST, \"cheap_dhw\")`. Unknown `dhw_temp_c` never boosts. An expensive slot is never a boost.",
+  "scope": [
+    "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+    "After the expensive check: if the slot start is in `cheap_starts(prices, config.boost_fraction)`, `config.boost_dhw` is True, `dhw_temp_c` is not None and `dhw_temp_c < config.dhw_target_c`, return `Decision(BOOST, \"cheap_dhw\")`.",
+    "Unknown `dhw_temp_c` never boosts. An expensive slot is never a boost."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_decision.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-081.1",
+      "title": "decide: boost hot water in cheap slots",
+      "summary": "After the expensive check: if the slot start is in `cheap_starts(prices, config.boost_fraction)`, `config.boost_dhw` is True, `dhw_temp_c` is not None and `dhw_temp_c < config.dhw_target_c`, return `Decision(BOOST, \"cheap_dhw\")`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/decision.py",
+        "test": "tests/test_decision.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+        "After the expensive check: if the slot start is in `cheap_starts(prices, config.boost_fraction)`, `config.boost_dhw` is True, `dhw_temp_c` is not None and `dhw_temp_c < config.dhw_target_c`, return `Decision(BOOST, \"cheap_dhw\")`.",
+        "Unknown `dhw_temp_c` never boosts. An expensive slot is never a boost."
+      ],
+      "verification": [
+        "python -m pytest tests/test_decision.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_cheap_slot_and_cold_tank_boosts.",
+        "Write test test_cheap_slot_and_warm_tank_is_normal.",
+        "Write test test_unknown_dhw_temp_never_boosts.",
+        "Write test test_boost_disabled_by_config.",
+        "Write test test_expensive_slot_still_blocks.",
+        "Touch only: src/ecodan_ctl/decision.py, tests/test_decision.py.",
+        "Run python -m pytest tests/test_decision.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "After the expensive check: if the slot start is in `cheap_starts(prices, config.boost_fraction)`, `config.boost_dhw` is True, `dhw_temp_c` is not None and `dhw_temp_c < config.dhw_target_c`, return `Decision(BOOST, \"cheap_dhw\")`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/decision.py"
+    ],
+    "businessRules": [
+      "After the expensive check: if the slot start is in `cheap_starts(prices, config.boost_fraction)`, `config.boost_dhw` is True, `dhw_temp_c` is not None and `dhw_temp_c < config.dhw_target_c`, return `Decision(BOOST, \"cheap_dhw\")`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_decision.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

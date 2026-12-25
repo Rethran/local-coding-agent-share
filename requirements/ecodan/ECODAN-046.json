@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-046",
+  "type": "task",
+  "summary": "Expiry loop",
+  "dependsOn": [
+    "ECODAN-045"
+  ],
+  "description": "Add `EXPIRY_CHECK_SECONDS = 30` and `run_expiry_loop(manual: ManualControl, stop: threading.Event, interval_seconds: float = EXPIRY_CHECK_SECONDS) -> None`: until `stop` is set call `manual.release_if_due()` then `stop.wait(interval_seconds)`. An unexpected exception is logged with `logger.exception` (`# noqa: BLE001 - the loop must keep running`) and the loop continues. Tests use a short interval and an event; no real long waits.",
+  "scope": [
+    "Change only: src/ecodan_ctl/manual.py, tests/test_manual.py",
+    "Add `EXPIRY_CHECK_SECONDS = 30` and `run_expiry_loop(manual: ManualControl, stop: threading.Event, interval_seconds: float = EXPIRY_CHECK_SECONDS) -> None`: until `stop` is set call `manual.release_if_due()` then `stop.wait(interval_seconds)`.",
+    "An unexpected exception is logged with `logger.exception` (`# noqa: BLE001 - the loop must keep running`) and the loop continues. Tests use a short interval and an event; no real long waits."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_manual.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-046.1",
+      "title": "Expiry loop",
+      "summary": "Add `EXPIRY_CHECK_SECONDS = 30` and `run_expiry_loop(manual: ManualControl, stop: threading.Event, interval_seconds: float = EXPIRY_CHECK_SECONDS) -> None`: until `stop` is set call `manual.release_if_due()` then `stop.wait(interval_seconds)`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/manual.py",
+        "test": "tests/test_manual.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/manual.py, tests/test_manual.py",
+        "Add `EXPIRY_CHECK_SECONDS = 30` and `run_expiry_loop(manual: ManualControl, stop: threading.Event, interval_seconds: float = EXPIRY_CHECK_SECONDS) -> None`: until `stop` is set call `manual.release_if_due()` then `stop.wait(interval_seconds)`.",
+        "An unexpected exception is logged with `logger.exception` (`# noqa: BLE001 - the loop must keep running`) and the loop continues. Tests use a short interval and an event; no real long waits."
+      ],
+      "verification": [
+        "python -m pytest tests/test_manual.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_loop_calls_release_if_due.",
+        "Write test test_loop_stops_when_event_is_set.",
+        "Write test test_exception_does_not_stop_loop (caplog).",
+        "Touch only: src/ecodan_ctl/manual.py, tests/test_manual.py.",
+        "Run python -m pytest tests/test_manual.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `EXPIRY_CHECK_SECONDS = 30` and `run_expiry_loop(manual: ManualControl, stop: threading.Event, interval_seconds: float = EXPIRY_CHECK_SECONDS) -> None`: until `stop` is set call `manual.release_if_due()` then `stop.wait(interval_seconds)`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/manual.py"
+    ],
+    "businessRules": [
+      "Add `EXPIRY_CHECK_SECONDS = 30` and `run_expiry_loop(manual: ManualControl, stop: threading.Event, interval_seconds: float = EXPIRY_CHECK_SECONDS) -> None`: until `stop` is set call `manual.release_if_due()` then `stop.wait(interval_seconds)`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_manual.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

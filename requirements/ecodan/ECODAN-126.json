@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-126",
+  "type": "task",
+  "summary": "AppConfig: skeleton and controller section",
+  "dependsOn": [
+    "ECODAN-125"
+  ],
+  "description": "Create frozen dataclass `AppConfig(controller: ControllerConfig, entities: EntityNames, entsoe_area: str, tariff: TariffConfig)` with defaults (`entsoe_area` default `\"10YFI-1--------U\"`). `load_app_config(data: dict) -> AppConfig`. Sections: `\"controller\"` (passed to `load_config`), `\"entities\"`, `\"entsoe\"`, `\"tariff\"`. All optional. An unknown top-level key raises `ConfigError` (hint lists valid sections). Implement only `controller` now; the others return defaults.",
+  "scope": [
+    "Change only: src/ecodan_ctl/app_config.py, tests/test_app_config.py",
+    "Create frozen dataclass `AppConfig(controller: ControllerConfig, entities: EntityNames, entsoe_area: str, tariff: TariffConfig)` with defaults (`entsoe_area` default `\"10YFI-1--------U\"`).",
+    "`load_app_config(data: dict) -> AppConfig`. Sections: `\"controller\"` (passed to `load_config`), `\"entities\"`, `\"entsoe\"`, `\"tariff\"`. All optional. An unknown top-level key raises `ConfigError` (hint lists valid sections). Implement only `controller` now; the others return defaults."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_app_config.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-126.1",
+      "title": "AppConfig: skeleton and controller section",
+      "summary": "Create frozen dataclass `AppConfig(controller: ControllerConfig, entities: EntityNames, entsoe_area: str, tariff: TariffConfig)` with defaults (`entsoe_area` default `\"10YFI-1--------U\"`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/app_config.py",
+        "test": "tests/test_app_config.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/app_config.py, tests/test_app_config.py",
+        "Create frozen dataclass `AppConfig(controller: ControllerConfig, entities: EntityNames, entsoe_area: str, tariff: TariffConfig)` with defaults (`entsoe_area` default `\"10YFI-1--------U\"`).",
+        "`load_app_config(data: dict) -> AppConfig`. Sections: `\"controller\"` (passed to `load_config`), `\"entities\"`, `\"entsoe\"`, `\"tariff\"`. All optional. An unknown top-level key raises `ConfigError` (hint lists valid sections). Implement only `controller` now; the others return defaults."
+      ],
+      "verification": [
+        "python -m pytest tests/test_app_config.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_empty_dict_gives_defaults.",
+        "Write test test_controller_section_overrides.",
+        "Write test test_unknown_top_level_key_raises_config_error.",
+        "Touch only: src/ecodan_ctl/app_config.py, tests/test_app_config.py.",
+        "Run python -m pytest tests/test_app_config.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create frozen dataclass `AppConfig(controller: ControllerConfig, entities: EntityNames, entsoe_area: str, tariff: TariffConfig)` with defaults (`entsoe_area` default `\"10YFI-1--------U\"`)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/app_config.py"
+    ],
+    "businessRules": [
+      "Create frozen dataclass `AppConfig(controller: ControllerConfig, entities: EntityNames, entsoe_area: str, tariff: TariffConfig)` with defaults (`entsoe_area` default `\"10YFI-1--------U\"`)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_app_config.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

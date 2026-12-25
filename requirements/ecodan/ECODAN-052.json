@@ -1,0 +1,71 @@
+{
+  "id": "ECODAN-052",
+  "type": "task",
+  "summary": "API error handlers",
+  "dependsOn": [
+    "ECODAN-051"
+  ],
+  "description": "Register exception handlers returning JSON `{\"error\": {code, message, context, hint}}` (the `ErrorResponse` shape): `AuthError` 401, `UsageError` 400, `HeatPumpError` and `PriceSourceError` 502, `AlreadyRunningError` 409, every other `EcodanError` 500. Request validation errors (FastAPI 422) become 400 with code `E-USAGE` and a message that names the field. Any other exception becomes 500 with code `E-INTERNAL`, message `internal error`, hint `see the log`, and is logged with `logger.exception`; the response never contains a traceback. Context passed to the client is the already redacted `to_dict()` context.",
+  "scope": [
+    "Change only: src/ecodan_ctl/api.py, tests/test_api.py",
+    "Register exception handlers returning JSON `{\"error\": {code, message, context, hint}}` (the `ErrorResponse` shape): `AuthError` 401, `UsageError` 400, `HeatPumpError` and `PriceSourceError` 502, `AlreadyRunningError` 409, every other `EcodanError` 500.",
+    "Request validation errors (FastAPI 422) become 400 with code `E-USAGE` and a message that names the field. Any other exception becomes 500 with code `E-INTERNAL`, message `internal error`, hint `see the log`, and is logged with `logger.exception`; the response never contains a traceback.",
+    "Context passed to the client is the already redacted `to_dict()` context."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_api.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-052.1",
+      "title": "API error handlers",
+      "summary": "Register exception handlers returning JSON `{\"error\": {code, message, context, hint}}` (the `ErrorResponse` shape): `AuthError` 401, `UsageError` 400, `HeatPumpError` and `PriceSourceError` 502, `AlreadyRunningError` 409, every other `EcodanError` 500.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/api.py",
+        "test": "tests/test_api.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/api.py, tests/test_api.py",
+        "Register exception handlers returning JSON `{\"error\": {code, message, context, hint}}` (the `ErrorResponse` shape): `AuthError` 401, `UsageError` 400, `HeatPumpError` and `PriceSourceError` 502, `AlreadyRunningError` 409, every other `EcodanError` 500.",
+        "Request validation errors (FastAPI 422) become 400 with code `E-USAGE` and a message that names the field. Any other exception becomes 500 with code `E-INTERNAL`, message `internal error`, hint `see the log`, and is logged with `logger.exception`; the response never contains a traceback.",
+        "Context passed to the client is the already redacted `to_dict()` context."
+      ],
+      "verification": [
+        "python -m pytest tests/test_api.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_each_error_class_maps_to_its_status.",
+        "Write test test_validation_error_becomes_400_usage.",
+        "Write test test_unexpected_error_becomes_500_without_traceback.",
+        "Write test test_unexpected_error_is_logged (caplog).",
+        "Write test test_error_body_has_code_message_hint.",
+        "Touch only: src/ecodan_ctl/api.py, tests/test_api.py.",
+        "Run python -m pytest tests/test_api.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Register exception handlers returning JSON `{\"error\": {code, message, context, hint}}` (the `ErrorResponse` shape): `AuthError` 401, `UsageError` 400, `HeatPumpError` and `PriceSourceError` 502, `AlreadyRunningError` 409, every other `EcodanError` 500."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/api.py"
+    ],
+    "businessRules": [
+      "Register exception handlers returning JSON `{\"error\": {code, message, context, hint}}` (the `ErrorResponse` shape): `AuthError` 401, `UsageError` 400, `HeatPumpError` and `PriceSourceError` 502, `AlreadyRunningError` 409, every other `EcodanError` 500."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_api.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

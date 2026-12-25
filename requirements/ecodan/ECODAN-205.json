@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-205",
+  "type": "task",
+  "summary": "Composition root: build_client",
+  "dependsOn": [
+    "ECODAN-204"
+  ],
+  "description": "Add `build_client(args, app, environ, http_post, http_get) -> HeatPumpClient`: `EsphomeClient` with credentials headers; wrapped in `DryRunClient` for `--dry-run`. Move this code out of `main`. The `--serve` path uses it too.",
+  "scope": [
+    "Change only: src/ecodan_ctl/runtime.py, tests/test_runtime.py",
+    "Add `build_client(args, app, environ, http_post, http_get) -> HeatPumpClient`: `EsphomeClient` with credentials headers; wrapped in `DryRunClient` for `--dry-run`. Move this code out of `main`. The `--serve` path uses it too."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_runtime.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-205.1",
+      "title": "Composition root: build_client",
+      "summary": "Add `build_client(args, app, environ, http_post, http_get) -> HeatPumpClient`: `EsphomeClient` with credentials headers; wrapped in `DryRunClient` for `--dry-run`. Move this code out of `main`. The `--serve` path uses it too.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/runtime.py",
+        "test": "tests/test_runtime.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/runtime.py, tests/test_runtime.py",
+        "Add `build_client(args, app, environ, http_post, http_get) -> HeatPumpClient`: `EsphomeClient` with credentials headers; wrapped in `DryRunClient` for `--dry-run`. Move this code out of `main`. The `--serve` path uses it too."
+      ],
+      "verification": [
+        "python -m pytest tests/test_runtime.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_live_client_is_esphome.",
+        "Write test test_dry_run_wraps_esphome.",
+        "Write test test_credentials_become_headers.",
+        "Touch only: src/ecodan_ctl/runtime.py, tests/test_runtime.py.",
+        "Run python -m pytest tests/test_runtime.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `build_client(args, app, environ, http_post, http_get) -> HeatPumpClient`: `EsphomeClient` with credentials headers; wrapped in `DryRunClient` for `--dry-run`. Move this code out of `main`. The `--serve` path uses it too."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/runtime.py"
+    ],
+    "businessRules": [
+      "Add `build_client(args, app, environ, http_post, http_get) -> HeatPumpClient`: `EsphomeClient` with credentials headers; wrapped in `DryRunClient` for `--dry-run`. Move this code out of `main`. The `--serve` path uses it too."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_runtime.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

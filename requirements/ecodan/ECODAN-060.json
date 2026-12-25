@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-060",
+  "type": "task",
+  "summary": "Serve the page at /",
+  "dependsOn": [
+    "ECODAN-059"
+  ],
+  "description": "Add `GET /` returning the content of `static/index.html` (read with `importlib.resources.files(\"ecodan_ctl\") / \"static\" / \"index.html\"`) as `text/html` with header `Cache-Control: no-store`. No auth for the page itself; the page asks for the token.",
+  "scope": [
+    "Change only: src/ecodan_ctl/api.py, tests/test_api.py",
+    "Add `GET /` returning the content of `static/index.html` (read with `importlib.resources.files(\"ecodan_ctl\") / \"static\" / \"index.html\"`) as `text/html` with header `Cache-Control: no-store`. No auth for the page itself; the page asks for the token."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_api.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-060.1",
+      "title": "Serve the page at /",
+      "summary": "Add `GET /` returning the content of `static/index.html` (read with `importlib.resources.files(\"ecodan_ctl\") / \"static\" / \"index.html\"`) as `text/html` with header `Cache-Control: no-store`. No auth for the page itself; the page asks for the token.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/api.py",
+        "test": "tests/test_api.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/api.py, tests/test_api.py",
+        "Add `GET /` returning the content of `static/index.html` (read with `importlib.resources.files(\"ecodan_ctl\") / \"static\" / \"index.html\"`) as `text/html` with header `Cache-Control: no-store`. No auth for the page itself; the page asks for the token."
+      ],
+      "verification": [
+        "python -m pytest tests/test_api.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_root_returns_html.",
+        "Write test test_root_has_no_store_header.",
+        "Write test test_root_needs_no_token.",
+        "Touch only: src/ecodan_ctl/api.py, tests/test_api.py.",
+        "Run python -m pytest tests/test_api.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `GET /` returning the content of `static/index.html` (read with `importlib.resources.files(\"ecodan_ctl\") / \"static\" / \"index.html\"`) as `text/html` with header `Cache-Control: no-store`. No auth for the page itself; the page asks for the token."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/api.py"
+    ],
+    "businessRules": [
+      "Add `GET /` returning the content of `static/index.html` (read with `importlib.resources.files(\"ecodan_ctl\") / \"static\" / \"index.html\"`) as `text/html` with header `Cache-Control: no-store`. No auth for the page itself; the page asks for the token."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_api.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

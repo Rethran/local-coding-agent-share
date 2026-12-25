@@ -1,0 +1,70 @@
+{
+  "id": "ECODAN-083",
+  "type": "task",
+  "summary": "Maximum block duration",
+  "dependsOn": [
+    "ECODAN-082"
+  ],
+  "description": "Add `apply_max_block(prev_mode: Mode | None, block_started_at: datetime | None, new: Decision, now, config) -> Decision`. If `new.mode` is BLOCK, `prev_mode` is BLOCK, `block_started_at` is set and `now - block_started_at >= timedelta(minutes=config.max_block_minutes)`, return `Decision(NORMAL, \"max_block\")`. Otherwise return `new` unchanged.",
+  "scope": [
+    "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+    "Add `apply_max_block(prev_mode: Mode | None, block_started_at: datetime | None, new: Decision, now, config) -> Decision`.",
+    "If `new.mode` is BLOCK, `prev_mode` is BLOCK, `block_started_at` is set and `now - block_started_at >= timedelta(minutes=config.max_block_minutes)`, return `Decision(NORMAL, \"max_block\")`.",
+    "Otherwise return `new` unchanged."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_decision.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-083.1",
+      "title": "Maximum block duration",
+      "summary": "Add `apply_max_block(prev_mode: Mode | None, block_started_at: datetime | None, new: Decision, now, config) -> Decision`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/decision.py",
+        "test": "tests/test_decision.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+        "Add `apply_max_block(prev_mode: Mode | None, block_started_at: datetime | None, new: Decision, now, config) -> Decision`.",
+        "If `new.mode` is BLOCK, `prev_mode` is BLOCK, `block_started_at` is set and `now - block_started_at >= timedelta(minutes=config.max_block_minutes)`, return `Decision(NORMAL, \"max_block\")`.",
+        "Otherwise return `new` unchanged."
+      ],
+      "verification": [
+        "python -m pytest tests/test_decision.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_block_over_limit_becomes_normal.",
+        "Write test test_block_under_limit_stays_block.",
+        "Write test test_first_block_tick_is_allowed.",
+        "Write test test_non_block_unchanged.",
+        "Touch only: src/ecodan_ctl/decision.py, tests/test_decision.py.",
+        "Run python -m pytest tests/test_decision.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `apply_max_block(prev_mode: Mode | None, block_started_at: datetime | None, new: Decision, now, config) -> Decision`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/decision.py"
+    ],
+    "businessRules": [
+      "Add `apply_max_block(prev_mode: Mode | None, block_started_at: datetime | None, new: Decision, now, config) -> Decision`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_decision.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

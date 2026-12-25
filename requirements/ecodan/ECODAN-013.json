@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-013",
+  "type": "task",
+  "summary": "SecretRedactingFilter",
+  "dependsOn": [
+    "ECODAN-012"
+  ],
+  "description": "Add `SecretRedactingFilter(secrets: Iterable[str])`: a `logging.Filter` that formats the record message, replaces each secret by `***` (via `redact_text`), stores it back (`record.msg = text`, `record.args = None`) and returns True. Also redacts `exc_text` when present.",
+  "scope": [
+    "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+    "Add `SecretRedactingFilter(secrets: Iterable[str])`: a `logging.Filter` that formats the record message, replaces each secret by `***` (via `redact_text`), stores it back (`record.msg = text`, `record.args = None`) and returns True. Also redacts `exc_text` when present."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_log_context.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-013.1",
+      "title": "SecretRedactingFilter",
+      "summary": "Add `SecretRedactingFilter(secrets: Iterable[str])`: a `logging.Filter` that formats the record message, replaces each secret by `***` (via `redact_text`), stores it back (`record.msg = text`, `record.args = None`) and returns True. Also redacts `exc_text` when present.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/log_context.py",
+        "test": "tests/test_log_context.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+        "Add `SecretRedactingFilter(secrets: Iterable[str])`: a `logging.Filter` that formats the record message, replaces each secret by `***` (via `redact_text`), stores it back (`record.msg = text`, `record.args = None`) and returns True. Also redacts `exc_text` when present."
+      ],
+      "verification": [
+        "python -m pytest tests/test_log_context.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_secret_in_message_is_redacted.",
+        "Write test test_secret_in_arguments_is_redacted.",
+        "Write test test_record_without_secrets_unchanged.",
+        "Write test test_exception_text_is_redacted.",
+        "Touch only: src/ecodan_ctl/log_context.py, tests/test_log_context.py.",
+        "Run python -m pytest tests/test_log_context.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `SecretRedactingFilter(secrets: Iterable[str])`: a `logging.Filter` that formats the record message, replaces each secret by `***` (via `redact_text`), stores it back (`record.msg = text`, `record.args = None`) and returns True. Also redacts `exc_text` when present."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/log_context.py"
+    ],
+    "businessRules": [
+      "Add `SecretRedactingFilter(secrets: Iterable[str])`: a `logging.Filter` that formats the record message, replaces each secret by `***` (via `redact_text`), stores it back (`record.msg = text`, `record.args = None`) and returns True. Also redacts `exc_text` when present."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_log_context.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

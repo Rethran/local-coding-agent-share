@@ -1,0 +1,63 @@
+{
+  "id": "ECODAN-107",
+  "type": "task",
+  "summary": "Scenario: prices run out during the day",
+  "dependsOn": [
+    "ECODAN-106"
+  ],
+  "description": "Give only the first 48 slots of a 24-hour day (prices end at noon). Assert that every tick after the last slot is NORMAL with reason `stale_prices`.",
+  "scope": [
+    "Change only: tests/test_sim_stale.py",
+    "Give only the first 48 slots of a 24-hour day (prices end at noon). Assert that every tick after the last slot is NORMAL with reason `stale_prices`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_sim_stale.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-107.1",
+      "title": "Scenario: prices run out during the day",
+      "summary": "Give only the first 48 slots of a 24-hour day (prices end at noon). Assert that every tick after the last slot is NORMAL with reason `stale_prices`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_sim_stale.py",
+        "test": "tests/test_sim_stale.py"
+      },
+      "scope": [
+        "Change only: tests/test_sim_stale.py",
+        "Give only the first 48 slots of a 24-hour day (prices end at noon). Assert that every tick after the last slot is NORMAL with reason `stale_prices`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_sim_stale.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_ticks_after_last_slot_are_stale_normal.",
+        "Touch only: tests/test_sim_stale.py.",
+        "Run python -m pytest tests/test_sim_stale.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Give only the first 48 slots of a 24-hour day (prices end at noon). Assert that every tick after the last slot is NORMAL with reason `stale_prices`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_sim_stale.py"
+    ],
+    "businessRules": [
+      "Give only the first 48 slots of a 24-hour day (prices end at noon). Assert that every tick after the last slot is NORMAL with reason `stale_prices`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_sim_stale.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

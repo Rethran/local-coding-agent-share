@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-122",
+  "type": "task",
+  "summary": "CachedPriceSource",
+  "dependsOn": [
+    "ECODAN-121"
+  ],
+  "description": "Add `CachedPriceSource(inner, cache_path, now, max_age_hours=CACHE_MAX_AGE_HOURS)` (module constant 36) with `load()`. Non-empty `inner.load()`: save the cache and return the prices. Empty: return `load_price_cache(...)`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/price_cache.py, tests/test_price_cache.py",
+    "Add `CachedPriceSource(inner, cache_path, now, max_age_hours=CACHE_MAX_AGE_HOURS)` (module constant 36) with `load()`.",
+    "Non-empty `inner.load()`: save the cache and return the prices. Empty: return `load_price_cache(...)`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_price_cache.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-122.1",
+      "title": "CachedPriceSource",
+      "summary": "Add `CachedPriceSource(inner, cache_path, now, max_age_hours=CACHE_MAX_AGE_HOURS)` (module constant 36) with `load()`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/price_cache.py",
+        "test": "tests/test_price_cache.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/price_cache.py, tests/test_price_cache.py",
+        "Add `CachedPriceSource(inner, cache_path, now, max_age_hours=CACHE_MAX_AGE_HOURS)` (module constant 36) with `load()`.",
+        "Non-empty `inner.load()`: save the cache and return the prices. Empty: return `load_price_cache(...)`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_price_cache.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_fresh_prices_are_cached_and_returned.",
+        "Write test test_empty_inner_uses_fresh_cache.",
+        "Write test test_empty_inner_with_old_cache_returns_empty.",
+        "Touch only: src/ecodan_ctl/price_cache.py, tests/test_price_cache.py.",
+        "Run python -m pytest tests/test_price_cache.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `CachedPriceSource(inner, cache_path, now, max_age_hours=CACHE_MAX_AGE_HOURS)` (module constant 36) with `load()`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/price_cache.py"
+    ],
+    "businessRules": [
+      "Add `CachedPriceSource(inner, cache_path, now, max_age_hours=CACHE_MAX_AGE_HOURS)` (module constant 36) with `load()`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_price_cache.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

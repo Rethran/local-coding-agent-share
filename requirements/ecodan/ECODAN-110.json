@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-110",
+  "type": "task",
+  "summary": "File price source",
+  "dependsOn": [
+    "ECODAN-109"
+  ],
+  "description": "Add `FilePriceSource(path)` with `load() -> list[PricePoint]`. The file holds a JSON list of rows in the `parse_prices` shape. Missing file, corrupt JSON or a bad row returns `[]` (fail-safe) and logs ONE WARNING with the error text and the file path (`[E-PRICE-DATA] ... (path=...)`). Use `tmp_path`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/price_source.py, tests/test_price_source.py",
+    "Add `FilePriceSource(path)` with `load() -> list[PricePoint]`. The file holds a JSON list of rows in the `parse_prices` shape.",
+    "Missing file, corrupt JSON or a bad row returns `[]` (fail-safe) and logs ONE WARNING with the error text and the file path (`[E-PRICE-DATA] ... (path=...)`). Use `tmp_path`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_price_source.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-110.1",
+      "title": "File price source",
+      "summary": "Add `FilePriceSource(path)` with `load() -> list[PricePoint]`. The file holds a JSON list of rows in the `parse_prices` shape.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/price_source.py",
+        "test": "tests/test_price_source.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/price_source.py, tests/test_price_source.py",
+        "Add `FilePriceSource(path)` with `load() -> list[PricePoint]`. The file holds a JSON list of rows in the `parse_prices` shape.",
+        "Missing file, corrupt JSON or a bad row returns `[]` (fail-safe) and logs ONE WARNING with the error text and the file path (`[E-PRICE-DATA] ... (path=...)`). Use `tmp_path`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_price_source.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_loads_valid_file.",
+        "Write test test_missing_file_gives_empty_and_warning (caplog).",
+        "Write test test_corrupt_json_gives_empty_and_warning (caplog).",
+        "Write test test_bad_row_gives_empty_and_warning (caplog).",
+        "Touch only: src/ecodan_ctl/price_source.py, tests/test_price_source.py.",
+        "Run python -m pytest tests/test_price_source.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `FilePriceSource(path)` with `load() -> list[PricePoint]`. The file holds a JSON list of rows in the `parse_prices` shape."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/price_source.py"
+    ],
+    "businessRules": [
+      "Add `FilePriceSource(path)` with `load() -> list[PricePoint]`. The file holds a JSON list of rows in the `parse_prices` shape."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_price_source.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

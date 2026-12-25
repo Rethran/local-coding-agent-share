@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-059",
+  "type": "task",
+  "summary": "UI page: structure",
+  "dependsOn": [
+    "ECODAN-058"
+  ],
+  "description": "Create ONE self-contained file `src/ecodan_ctl/static/index.html` (no external scripts, fonts or images; inline CSS). Elements with these ids: `token` (password input), `connect` (button), `banner-dryrun`, `banner-error`, `temps`, `switches`, `release-at`, `btn-heating-on`, `btn-heating-off`, `btn-water-on`, `btn-water-off`, `btn-boost`, `btn-release`, `minutes` (select with 30, 60, 120, 240, 480; default 120), `command-log` (a list). Plain, readable layout that works on a phone: large buttons, heating and hot water as two groups, release as a separate prominent button. The dry-run banner and the error banner are hidden by default (`hidden` attribute). No JavaScript behaviour yet.",
+  "scope": [
+    "Change only: src/ecodan_ctl/static/index.html, tests/test_ui_static.py",
+    "Create ONE self-contained file `src/ecodan_ctl/static/index.html` (no external scripts, fonts or images; inline CSS). Elements with these ids: `token` (password input), `connect` (button), `banner-dryrun`, `banner-error`, `temps`, `switches`, `release-at`, `btn-heating-on`, `btn-heating-off`, `btn-water-on`, `btn-water-off`, `btn-boost`, `btn-release`, `minutes` (select with 30, 60, 120, 240, 480; default 120), `command-log` (a list).",
+    "Plain, readable layout that works on a phone: large buttons, heating and hot water as two groups, release as a separate prominent button. The dry-run banner and the error banner are hidden by default (`hidden` attribute). No JavaScript behaviour yet."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "No JavaScript behaviour. Do not change Python files."
+  ],
+  "verification": [
+    "python -m pytest tests/test_ui_static.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-059.1",
+      "title": "UI page: structure",
+      "summary": "Create ONE self-contained file `src/ecodan_ctl/static/index.html` (no external scripts, fonts or images; inline CSS). Elements with these ids: `token` (password input), `connect` (button), `banner-dryrun`, `banner-error`, `temps`, `switches`, `release-at`, `btn-heating-on`, `btn-heating-off`, `btn-water-on`, `btn-water-off`, `btn-boost`, `btn-release`, `minutes` (select with 30, 60, 120, 240, 480; default 120), `command-log` (a list).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/static/index.html",
+        "test": "tests/test_ui_static.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/static/index.html, tests/test_ui_static.py",
+        "Create ONE self-contained file `src/ecodan_ctl/static/index.html` (no external scripts, fonts or images; inline CSS). Elements with these ids: `token` (password input), `connect` (button), `banner-dryrun`, `banner-error`, `temps`, `switches`, `release-at`, `btn-heating-on`, `btn-heating-off`, `btn-water-on`, `btn-water-off`, `btn-boost`, `btn-release`, `minutes` (select with 30, 60, 120, 240, 480; default 120), `command-log` (a list).",
+        "Plain, readable layout that works on a phone: large buttons, heating and hot water as two groups, release as a separate prominent button. The dry-run banner and the error banner are hidden by default (`hidden` attribute). No JavaScript behaviour yet."
+      ],
+      "verification": [
+        "python -m pytest tests/test_ui_static.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_required_ids_exist (parse with `html.parser`).",
+        "Write test test_page_is_self_contained (no `http://` or `https://` URLs).",
+        "Write test test_has_viewport_meta.",
+        "Write test test_minutes_options.",
+        "Touch only: src/ecodan_ctl/static/index.html, tests/test_ui_static.py.",
+        "Run python -m pytest tests/test_ui_static.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create ONE self-contained file `src/ecodan_ctl/static/index.html` (no external scripts, fonts or images; inline CSS). Elements with these ids: `token` (password input), `connect` (button), `banner-dryrun`, `banner-error`, `temps`, `switches`, `release-at`, `btn-heating-on`, `btn-heating-off`, `btn-water-on`, `btn-water-off`, `btn-boost`, `btn-release`, `minutes` (select with 30, 60, 120, 240, 480; default 120), `command-log` (a list)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/static/index.html"
+    ],
+    "businessRules": [
+      "Create ONE self-contained file `src/ecodan_ctl/static/index.html` (no external scripts, fonts or images; inline CSS). Elements with these ids: `token` (password input), `connect` (button), `banner-dryrun`, `banner-error`, `temps`, `switches`, `release-at`, `btn-heating-on`, `btn-heating-off`, `btn-water-on`, `btn-water-off`, `btn-boost`, `btn-release`, `minutes` (select with 30, 60, 120, 240, 480; default 120), `command-log` (a list)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_ui_static.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

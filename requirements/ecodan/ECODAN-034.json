@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-034",
+  "type": "task",
+  "summary": "http_post adapter",
+  "dependsOn": [
+    "ECODAN-033"
+  ],
+  "description": "Add `HTTP_TIMEOUT_SECONDS = 10` and `http_post(url: str, headers: dict[str, str] | None = None) -> int` using `urllib.request.urlopen` with an empty body (`data=b\"\"`). Return the status. A `urllib.error.HTTPError` returns its status code instead of raising. Tests monkeypatch `urllib.request.urlopen`; no real network.",
+  "scope": [
+    "Change only: src/ecodan_ctl/http_adapters.py, tests/test_http_adapters.py",
+    "Add `HTTP_TIMEOUT_SECONDS = 10` and `http_post(url: str, headers: dict[str, str] | None = None) -> int` using `urllib.request.urlopen` with an empty body (`data=b\"\"`).",
+    "Return the status. A `urllib.error.HTTPError` returns its status code instead of raising. Tests monkeypatch `urllib.request.urlopen`; no real network."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_http_adapters.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-034.1",
+      "title": "http_post adapter",
+      "summary": "Add `HTTP_TIMEOUT_SECONDS = 10` and `http_post(url: str, headers: dict[str, str] | None = None) -> int` using `urllib.request.urlopen` with an empty body (`data=b\"\"`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/http_adapters.py",
+        "test": "tests/test_http_adapters.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/http_adapters.py, tests/test_http_adapters.py",
+        "Add `HTTP_TIMEOUT_SECONDS = 10` and `http_post(url: str, headers: dict[str, str] | None = None) -> int` using `urllib.request.urlopen` with an empty body (`data=b\"\"`).",
+        "Return the status. A `urllib.error.HTTPError` returns its status code instead of raising. Tests monkeypatch `urllib.request.urlopen`; no real network."
+      ],
+      "verification": [
+        "python -m pytest tests/test_http_adapters.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_post_returns_status.",
+        "Write test test_headers_are_sent.",
+        "Write test test_http_error_returns_status.",
+        "Write test test_timeout_constant_is_used.",
+        "Touch only: src/ecodan_ctl/http_adapters.py, tests/test_http_adapters.py.",
+        "Run python -m pytest tests/test_http_adapters.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `HTTP_TIMEOUT_SECONDS = 10` and `http_post(url: str, headers: dict[str, str] | None = None) -> int` using `urllib.request.urlopen` with an empty body (`data=b\"\"`)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/http_adapters.py"
+    ],
+    "businessRules": [
+      "Add `HTTP_TIMEOUT_SECONDS = 10` and `http_post(url: str, headers: dict[str, str] | None = None) -> int` using `urllib.request.urlopen` with an empty body (`data=b\"\"`)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_http_adapters.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

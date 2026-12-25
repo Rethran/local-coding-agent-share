@@ -1,0 +1,69 @@
+{
+  "id": "ECODAN-017",
+  "type": "task",
+  "summary": "release_all fail-safe",
+  "dependsOn": [
+    "ECODAN-016"
+  ],
+  "description": "Add `release_all(client) -> int`. Call `set_prohibit_dhw(False)`, `set_prohibit_heating(False)`, `set_server_control(False)` in this order. Wrap EACH call in its own try/except for `HeatPumpError` so one failure does not stop the others. Return the number of failed calls.",
+  "scope": [
+    "Change only: src/ecodan_ctl/apply.py, tests/test_apply.py",
+    "Add `release_all(client) -> int`.",
+    "Call `set_prohibit_dhw(False)`, `set_prohibit_heating(False)`, `set_server_control(False)` in this order. Wrap EACH call in its own try/except for `HeatPumpError` so one failure does not stop the others.",
+    "Return the number of failed calls."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_apply.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-017.1",
+      "title": "release_all fail-safe",
+      "summary": "Add `release_all(client) -> int`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/apply.py",
+        "test": "tests/test_apply.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/apply.py, tests/test_apply.py",
+        "Add `release_all(client) -> int`.",
+        "Call `set_prohibit_dhw(False)`, `set_prohibit_heating(False)`, `set_server_control(False)` in this order. Wrap EACH call in its own try/except for `HeatPumpError` so one failure does not stop the others.",
+        "Return the number of failed calls."
+      ],
+      "verification": [
+        "python -m pytest tests/test_apply.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_all_three_calls_made_in_order.",
+        "Write test test_returns_zero_when_all_succeed.",
+        "Write test test_failure_in_first_call_still_runs_others (fail_next=True, returns 1).",
+        "Touch only: src/ecodan_ctl/apply.py, tests/test_apply.py.",
+        "Run python -m pytest tests/test_apply.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `release_all(client) -> int`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/apply.py"
+    ],
+    "businessRules": [
+      "Add `release_all(client) -> int`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_apply.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

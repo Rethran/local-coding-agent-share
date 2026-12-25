@@ -1,0 +1,75 @@
+{
+  "id": "ECODAN-040",
+  "type": "task",
+  "summary": "ManualControl: heating on and off",
+  "dependsOn": [
+    "ECODAN-039"
+  ],
+  "description": "Create `ManualSettings` (frozen dataclass: `dry_run: bool = False`, `manual_mode: ManualModePort | None = None`) and a Protocol `ManualModePort` with `activate(until: datetime) -> None` and `deactivate() -> None`. Create `ManualControl(client: HeatPumpClient, log: CommandLog, now: Callable[[], datetime], settings: ManualSettings | None = None)` (a missing `settings` means `ManualSettings()`; never use a call as a default argument) with a `threading.Lock` so commands never run in parallel. `set_heating(on: bool) -> SwitchStates`: heating OFF = `set_server_control(True)` then `set_prohibit_heating(True)`; heating ON = `set_prohibit_heating(False)`, then re-read switches and call `set_server_control(False)` only when `prohibit_dhw` is not True. Return `client.read_switches()`. Every call adds a `CommandRecord` to the log (`command=\"heating\"`, `params={\"on\": on}`, `ok`, error text from `describe_error`); an error is logged with `logger.exception` and re-raised unchanged.",
+  "scope": [
+    "Change only: src/ecodan_ctl/manual.py, tests/test_manual.py",
+    "Create `ManualSettings` (frozen dataclass: `dry_run: bool = False`, `manual_mode: ManualModePort | None = None`) and a Protocol `ManualModePort` with `activate(until: datetime) -> None` and `deactivate() -> None`.",
+    "Create `ManualControl(client: HeatPumpClient, log: CommandLog, now: Callable[[], datetime], settings: ManualSettings | None = None)` (a missing `settings` means `ManualSettings()`; never use a call as a default argument) with a `threading.Lock` so commands never run in parallel.",
+    "`set_heating(on: bool) -> SwitchStates`: heating OFF = `set_server_control(True)` then `set_prohibit_heating(True)`; heating ON = `set_prohibit_heating(False)`, then re-read switches and call `set_server_control(False)` only when `prohibit_dhw` is not True. Return `client.read_switches()`.",
+    "Every call adds a `CommandRecord` to the log (`command=\"heating\"`, `params={\"on\": on}`, `ok`, error text from `describe_error`); an error is logged with `logger.exception` and re-raised unchanged."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "No timers, no hot water, no API.",
+    "Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_manual.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-040.1",
+      "title": "ManualControl: heating on and off",
+      "summary": "Create `ManualSettings` (frozen dataclass: `dry_run: bool = False`, `manual_mode: ManualModePort | None = None`) and a Protocol `ManualModePort` with `activate(until: datetime) -> None` and `deactivate() -> None`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/manual.py",
+        "test": "tests/test_manual.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/manual.py, tests/test_manual.py",
+        "Create `ManualSettings` (frozen dataclass: `dry_run: bool = False`, `manual_mode: ManualModePort | None = None`) and a Protocol `ManualModePort` with `activate(until: datetime) -> None` and `deactivate() -> None`.",
+        "Create `ManualControl(client: HeatPumpClient, log: CommandLog, now: Callable[[], datetime], settings: ManualSettings | None = None)` (a missing `settings` means `ManualSettings()`; never use a call as a default argument) with a `threading.Lock` so commands never run in parallel.",
+        "`set_heating(on: bool) -> SwitchStates`: heating OFF = `set_server_control(True)` then `set_prohibit_heating(True)`; heating ON = `set_prohibit_heating(False)`, then re-read switches and call `set_server_control(False)` only when `prohibit_dhw` is not True. Return `client.read_switches()`.",
+        "Every call adds a `CommandRecord` to the log (`command=\"heating\"`, `params={\"on\": on}`, `ok`, error text from `describe_error`); an error is logged with `logger.exception` and re-raised unchanged."
+      ],
+      "verification": [
+        "python -m pytest tests/test_manual.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_heating_off_calls_in_order.",
+        "Write test test_heating_on_releases_server_control_when_nothing_else_blocks.",
+        "Write test test_heating_on_keeps_server_control_when_dhw_is_blocked.",
+        "Write test test_success_is_recorded.",
+        "Write test test_failure_is_recorded_and_reraised.",
+        "Write test test_returns_switch_states.",
+        "Touch only: src/ecodan_ctl/manual.py, tests/test_manual.py.",
+        "Run python -m pytest tests/test_manual.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `ManualSettings` (frozen dataclass: `dry_run: bool = False`, `manual_mode: ManualModePort | None = None`) and a Protocol `ManualModePort` with `activate(until: datetime) -> None` and `deactivate() -> None`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/manual.py"
+    ],
+    "businessRules": [
+      "Create `ManualSettings` (frozen dataclass: `dry_run: bool = False`, `manual_mode: ManualModePort | None = None`) and a Protocol `ManualModePort` with `activate(until: datetime) -> None` and `deactivate() -> None`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_manual.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

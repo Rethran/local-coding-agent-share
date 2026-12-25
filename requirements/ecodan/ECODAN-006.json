@@ -1,0 +1,72 @@
+{
+  "id": "ECODAN-006",
+  "type": "task",
+  "summary": "EcodanError base class",
+  "dependsOn": [
+    "ECODAN-005"
+  ],
+  "description": "Create `EcodanError(Exception)` with class attribute `code: str = \"E-ERROR\"` and `__init__(self, message: str, *, context: Mapping[str, object] | None = None, hint: str | None = None)`. Attributes `message`, `context` (a copy), `hint`. `str(error)` is one line: `[CODE] message (key=value, key2=value2) | hint: ...`; context keys sorted; context is passed through `redact_mapping` first; the parts for empty context or missing hint are left out. Add `to_dict(self) -> dict` with `code`, `message`, `context` (redacted), `hint`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/errors.py, tests/test_errors.py",
+    "Create `EcodanError(Exception)` with class attribute `code: str = \"E-ERROR\"` and `__init__(self, message: str, *, context: Mapping[str, object] | None = None, hint: str | None = None)`.",
+    "Attributes `message`, `context` (a copy), `hint`. `str(error)` is one line: `[CODE] message (key=value, key2=value2) | hint: ...`; context keys sorted; context is passed through `redact_mapping` first; the parts for empty context or missing hint are left out.",
+    "Add `to_dict(self) -> dict` with `code`, `message`, `context` (redacted), `hint`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_errors.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-006.1",
+      "title": "EcodanError base class",
+      "summary": "Create `EcodanError(Exception)` with class attribute `code: str = \"E-ERROR\"` and `__init__(self, message: str, *, context: Mapping[str, object] | None = None, hint: str | None = None)`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/errors.py",
+        "test": "tests/test_errors.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/errors.py, tests/test_errors.py",
+        "Create `EcodanError(Exception)` with class attribute `code: str = \"E-ERROR\"` and `__init__(self, message: str, *, context: Mapping[str, object] | None = None, hint: str | None = None)`.",
+        "Attributes `message`, `context` (a copy), `hint`. `str(error)` is one line: `[CODE] message (key=value, key2=value2) | hint: ...`; context keys sorted; context is passed through `redact_mapping` first; the parts for empty context or missing hint are left out.",
+        "Add `to_dict(self) -> dict` with `code`, `message`, `context` (redacted), `hint`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_errors.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_str_has_code_and_message.",
+        "Write test test_str_includes_sorted_context.",
+        "Write test test_str_includes_hint.",
+        "Write test test_secrets_in_context_are_redacted.",
+        "Write test test_to_dict.",
+        "Write test test_no_context_no_parentheses.",
+        "Touch only: src/ecodan_ctl/errors.py, tests/test_errors.py.",
+        "Run python -m pytest tests/test_errors.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `EcodanError(Exception)` with class attribute `code: str = \"E-ERROR\"` and `__init__(self, message: str, *, context: Mapping[str, object] | None = None, hint: str | None = None)`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/errors.py"
+    ],
+    "businessRules": [
+      "Create `EcodanError(Exception)` with class attribute `code: str = \"E-ERROR\"` and `__init__(self, message: str, *, context: Mapping[str, object] | None = None, hint: str | None = None)`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_errors.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

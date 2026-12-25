@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-206",
+  "type": "task",
+  "summary": "Composition root: build_price_source",
+  "dependsOn": [
+    "ECODAN-205"
+  ],
+  "description": "Add `build_price_source(args, app, environ, now, http_get_text) -> PriceSource`: file or ENTSO-E with cache, always wrapped in `TariffPriceSource`. Move this code out of `main`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/runtime.py, tests/test_runtime.py",
+    "Add `build_price_source(args, app, environ, now, http_get_text) -> PriceSource`: file or ENTSO-E with cache, always wrapped in `TariffPriceSource`. Move this code out of `main`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_runtime.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-206.1",
+      "title": "Composition root: build_price_source",
+      "summary": "Add `build_price_source(args, app, environ, now, http_get_text) -> PriceSource`: file or ENTSO-E with cache, always wrapped in `TariffPriceSource`. Move this code out of `main`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/runtime.py",
+        "test": "tests/test_runtime.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/runtime.py, tests/test_runtime.py",
+        "Add `build_price_source(args, app, environ, now, http_get_text) -> PriceSource`: file or ENTSO-E with cache, always wrapped in `TariffPriceSource`. Move this code out of `main`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_runtime.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_file_source.",
+        "Write test test_entsoe_source_is_cached.",
+        "Write test test_tariff_wrapper_is_always_present.",
+        "Touch only: src/ecodan_ctl/runtime.py, tests/test_runtime.py.",
+        "Run python -m pytest tests/test_runtime.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `build_price_source(args, app, environ, now, http_get_text) -> PriceSource`: file or ENTSO-E with cache, always wrapped in `TariffPriceSource`. Move this code out of `main`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/runtime.py"
+    ],
+    "businessRules": [
+      "Add `build_price_source(args, app, environ, now, http_get_text) -> PriceSource`: file or ENTSO-E with cache, always wrapped in `TariffPriceSource`. Move this code out of `main`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_runtime.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "ECODAN-140",
+  "type": "task",
+  "summary": "main: single live tick from file prices",
+  "dependsOn": [
+    "ECODAN-139"
+  ],
+  "description": "Extend `main` (it exists from the manual-control phase; `--serve` keeps working). When no mode flag is given, run ONE tick: `main` accepts the same injected `now`, `http_post`, `http_get`. Wire: `FilePriceSource(args.prices)`, `EsphomeClient(EsphomeSettings(args.base_url), http_post, http_get)`, `StateStore(args.state)`, default `ControllerConfig`. Run `run_once` once, print `log_line(...)`, return 0.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, src/ecodan_ctl/__main__.py, tests/test_main.py",
+    "Extend `main` (it exists from the manual-control phase; `--serve` keeps working). When no mode flag is given, run ONE tick: `main` accepts the same injected `now`, `http_post`, `http_get`.",
+    "Wire: `FilePriceSource(args.prices)`, `EsphomeClient(EsphomeSettings(args.base_url), http_post, http_get)`, `StateStore(args.state)`, default `ControllerConfig`. Run `run_once` once, print `log_line(...)`, return 0."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Ignore --dry-run, --config, --source and loop mode for now.",
+    "Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-140.1",
+      "title": "main: single live tick from file prices",
+      "summary": "Extend `main` (it exists from the manual-control phase; `--serve` keeps working). When no mode flag is given, run ONE tick: `main` accepts the same injected `now`, `http_post`, `http_get`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, src/ecodan_ctl/__main__.py, tests/test_main.py",
+        "Extend `main` (it exists from the manual-control phase; `--serve` keeps working). When no mode flag is given, run ONE tick: `main` accepts the same injected `now`, `http_post`, `http_get`.",
+        "Wire: `FilePriceSource(args.prices)`, `EsphomeClient(EsphomeSettings(args.base_url), http_post, http_get)`, `StateStore(args.state)`, default `ControllerConfig`. Run `run_once` once, print `log_line(...)`, return 0."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_one_tick_posts_for_expensive_slot.",
+        "Write test test_missing_price_file_is_normal_mode.",
+        "Write test test_returns_zero.",
+        "Write test test_serve_mode_is_unchanged.",
+        "Touch only: src/ecodan_ctl/cli.py, src/ecodan_ctl/__main__.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Extend `main` (it exists from the manual-control phase; `--serve` keeps working). When no mode flag is given, run ONE tick: `main` accepts the same injected `now`, `http_post`, `http_get`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py",
+      "src/ecodan_ctl/__main__.py"
+    ],
+    "businessRules": [
+      "Extend `main` (it exists from the manual-control phase; `--serve` keeps working). When no mode flag is given, run ONE tick: `main` accepts the same injected `now`, `http_post`, `http_get`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

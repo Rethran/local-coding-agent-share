@@ -1,0 +1,71 @@
+{
+  "id": "ECODAN-092",
+  "type": "task",
+  "summary": "run_once: decide and apply",
+  "dependsOn": [
+    "ECODAN-091"
+  ],
+  "description": "Add `run_once(now, prices, client, config) -> Decision`. Read `client.read_state()` (on `HeatPumpError` use `HeatPumpState()`), `decide(now, prices, config, state.dhw_temp_c)`, then `apply_safety` (indoor) and `apply_outdoor_safety`, then `apply_mode(client, decision.mode, None, config)`. Return the decision. No storage, hold time or error handling yet.",
+  "scope": [
+    "Change only: src/ecodan_ctl/runner.py, tests/test_runner.py",
+    "Add `run_once(now, prices, client, config) -> Decision`.",
+    "Read `client.read_state()` (on `HeatPumpError` use `HeatPumpState()`), `decide(now, prices, config, state.dhw_temp_c)`, then `apply_safety` (indoor) and `apply_outdoor_safety`, then `apply_mode(client, decision.mode, None, config)`. Return the decision.",
+    "No storage, hold time or error handling yet."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "No store, no min hold, no persistence, no try/except around apply.",
+    "Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_runner.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-092.1",
+      "title": "run_once: decide and apply",
+      "summary": "Add `run_once(now, prices, client, config) -> Decision`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/runner.py",
+        "test": "tests/test_runner.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/runner.py, tests/test_runner.py",
+        "Add `run_once(now, prices, client, config) -> Decision`.",
+        "Read `client.read_state()` (on `HeatPumpError` use `HeatPumpState()`), `decide(now, prices, config, state.dhw_temp_c)`, then `apply_safety` (indoor) and `apply_outdoor_safety`, then `apply_mode(client, decision.mode, None, config)`. Return the decision.",
+        "No storage, hold time or error handling yet."
+      ],
+      "verification": [
+        "python -m pytest tests/test_runner.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_expensive_slot_with_warm_house_blocks.",
+        "Write test test_cold_house_does_not_block.",
+        "Write test test_cold_weather_does_not_block.",
+        "Write test test_unreadable_state_cannot_block (fail_next on read_state).",
+        "Touch only: src/ecodan_ctl/runner.py, tests/test_runner.py.",
+        "Run python -m pytest tests/test_runner.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `run_once(now, prices, client, config) -> Decision`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/runner.py"
+    ],
+    "businessRules": [
+      "Add `run_once(now, prices, client, config) -> Decision`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_runner.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

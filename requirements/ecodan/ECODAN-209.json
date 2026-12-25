@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-209",
+  "type": "task",
+  "summary": "Production wiring test",
+  "dependsOn": [
+    "ECODAN-208"
+  ],
+  "description": "Assert for live mode: `runtime.client` is an `EsphomeClient`; for `--dry-run`: a `DryRunClient` wrapping an `EsphomeClient`; the price source is a `TariffPriceSource`; every object's `type(x).__module__` starts with `ecodan_ctl`; the default `Dependencies` HTTP callables are the very objects `http_adapters.http_post` / `http_get` / `http_get_text` (identity check with `is`).",
+  "scope": [
+    "Change only: tests/test_production_wiring.py",
+    "Assert for live mode: `runtime.client` is an `EsphomeClient`; for `--dry-run`: a `DryRunClient` wrapping an `EsphomeClient`; the price source is a `TariffPriceSource`; every object's `type(x).__module__` starts with `ecodan_ctl`; the default `Dependencies` HTTP callables are the very objects `http_adapters.http_post` / `http_get` / `http_get_text` (identity check with `is`)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_production_wiring.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-209.1",
+      "title": "Production wiring test",
+      "summary": "Assert for live mode: `runtime.client` is an `EsphomeClient`; for `--dry-run`: a `DryRunClient` wrapping an `EsphomeClient`; the price source is a `TariffPriceSource`; every object's `type(x).__module__` starts with `ecodan_ctl`; the default `Dependencies` HTTP callables are the very objects `http_adapters.http_post` / `http_get` / `http_get_text` (identity check with `is`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_production_wiring.py",
+        "test": "tests/test_production_wiring.py"
+      },
+      "scope": [
+        "Change only: tests/test_production_wiring.py",
+        "Assert for live mode: `runtime.client` is an `EsphomeClient`; for `--dry-run`: a `DryRunClient` wrapping an `EsphomeClient`; the price source is a `TariffPriceSource`; every object's `type(x).__module__` starts with `ecodan_ctl`; the default `Dependencies` HTTP callables are the very objects `http_adapters.http_post` / `http_get` / `http_get_text` (identity check with `is`)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_production_wiring.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_live_runtime_uses_esphome_client.",
+        "Write test test_dry_run_wraps_esphome_client.",
+        "Write test test_all_objects_come_from_production_modules.",
+        "Write test test_default_http_callables_are_real_adapters.",
+        "Touch only: tests/test_production_wiring.py.",
+        "Run python -m pytest tests/test_production_wiring.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Assert for live mode: `runtime.client` is an `EsphomeClient`; for `--dry-run`: a `DryRunClient` wrapping an `EsphomeClient`; the price source is a `TariffPriceSource`; every object's `type(x).__module__` starts with `ecodan_ctl`; the default `Dependencies` HTTP callables are the very objects `http_adapters.http_post` / `http_get` / `http_get_text` (identity check with `is`)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_production_wiring.py"
+    ],
+    "businessRules": [
+      "Assert for live mode: `runtime.client` is an `EsphomeClient`; for `--dry-run`: a `DryRunClient` wrapping an `EsphomeClient`; the price source is a `TariffPriceSource`; every object's `type(x).__module__` starts with `ecodan_ctl`; the default `Dependencies` HTTP callables are the very objects `http_adapters.http_post` / `http_get` / `http_get_text` (identity check with `is`)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_production_wiring.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

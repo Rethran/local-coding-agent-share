@@ -1,0 +1,71 @@
+{
+  "id": "ECODAN-051",
+  "type": "task",
+  "summary": "FastAPI app factory and /api/health",
+  "dependsOn": [
+    "ECODAN-050"
+  ],
+  "description": "FastAPI, pydantic and uvicorn are allowed in this module only (web layer). Add `create_app(manual: ManualControl, token: str, start_expiry: bool = True) -> FastAPI` (an app factory: no global app, no global state; dependencies are stored on `app.state`). Add `GET /api/health` (no auth) returning `{\"status\": \"ok\", \"version\": __version__}`. Route handlers are plain `def` functions (not `async`) because the heat pump client blocks. `start_expiry` is accepted but unused until a later task.",
+  "scope": [
+    "Change only: src/ecodan_ctl/api.py, tests/test_api.py",
+    "FastAPI, pydantic and uvicorn are allowed in this module only (web layer).",
+    "Add `create_app(manual: ManualControl, token: str, start_expiry: bool = True) -> FastAPI` (an app factory: no global app, no global state; dependencies are stored on `app.state`).",
+    "Add `GET /api/health` (no auth) returning `{\"status\": \"ok\", \"version\": __version__}`. Route handlers are plain `def` functions (not `async`) because the heat pump client blocks.",
+    "`start_expiry` is accepted but unused until a later task."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_api.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-051.1",
+      "title": "FastAPI app factory and /api/health",
+      "summary": "FastAPI, pydantic and uvicorn are allowed in this module only (web layer).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/api.py",
+        "test": "tests/test_api.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/api.py, tests/test_api.py",
+        "FastAPI, pydantic and uvicorn are allowed in this module only (web layer).",
+        "Add `create_app(manual: ManualControl, token: str, start_expiry: bool = True) -> FastAPI` (an app factory: no global app, no global state; dependencies are stored on `app.state`).",
+        "Add `GET /api/health` (no auth) returning `{\"status\": \"ok\", \"version\": __version__}`. Route handlers are plain `def` functions (not `async`) because the heat pump client blocks.",
+        "`start_expiry` is accepted but unused until a later task."
+      ],
+      "verification": [
+        "python -m pytest tests/test_api.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_health_is_ok_without_token.",
+        "Write test test_health_returns_version.",
+        "Write test test_factory_returns_separate_apps.",
+        "Touch only: src/ecodan_ctl/api.py, tests/test_api.py.",
+        "Run python -m pytest tests/test_api.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "FastAPI, pydantic and uvicorn are allowed in this module only (web layer)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/api.py"
+    ],
+    "businessRules": [
+      "FastAPI, pydantic and uvicorn are allowed in this module only (web layer)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_api.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

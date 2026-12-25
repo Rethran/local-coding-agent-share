@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-076",
+  "type": "task",
+  "summary": "Mode and Decision types",
+  "dependsOn": [
+    "ECODAN-075"
+  ],
+  "description": "Create `Mode(Enum)` with members `NORMAL = \"normal\"`, `BLOCK = \"block\"`, `BOOST = \"boost\"`. Create frozen dataclass `Decision(mode: Mode, reason: str)`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+    "Create `Mode(Enum)` with members `NORMAL = \"normal\"`, `BLOCK = \"block\"`, `BOOST = \"boost\"`.",
+    "Create frozen dataclass `Decision(mode: Mode, reason: str)`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_decision.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-076.1",
+      "title": "Mode and Decision types",
+      "summary": "Create `Mode(Enum)` with members `NORMAL = \"normal\"`, `BLOCK = \"block\"`, `BOOST = \"boost\"`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/decision.py",
+        "test": "tests/test_decision.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+        "Create `Mode(Enum)` with members `NORMAL = \"normal\"`, `BLOCK = \"block\"`, `BOOST = \"boost\"`.",
+        "Create frozen dataclass `Decision(mode: Mode, reason: str)`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_decision.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_decisions_with_same_values_are_equal.",
+        "Write test test_decision_is_immutable (dataclasses.FrozenInstanceError).",
+        "Write test test_mode_values.",
+        "Touch only: src/ecodan_ctl/decision.py, tests/test_decision.py.",
+        "Run python -m pytest tests/test_decision.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `Mode(Enum)` with members `NORMAL = \"normal\"`, `BLOCK = \"block\"`, `BOOST = \"boost\"`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/decision.py"
+    ],
+    "businessRules": [
+      "Create `Mode(Enum)` with members `NORMAL = \"normal\"`, `BLOCK = \"block\"`, `BOOST = \"boost\"`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_decision.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

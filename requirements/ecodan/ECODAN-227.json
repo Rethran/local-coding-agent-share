@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-227",
+  "type": "task",
+  "summary": "API reference",
+  "dependsOn": [
+    "ECODAN-226"
+  ],
+  "description": "Write `docs/API.md`: authentication (`Authorization: Bearer <ECODAN_API_TOKEN>`), a table of every route (method, path, body, response, errors) and a `curl` example per command, the error JSON shape with `E-` codes, and the rule that the server listens on loopback unless `--allow-remote` is used. Only routes that exist.",
+  "scope": [
+    "Change only: docs/API.md, tests/test_docs.py",
+    "Write `docs/API.md`: authentication (`Authorization: Bearer <ECODAN_API_TOKEN>`), a table of every route (method, path, body, response, errors) and a `curl` example per command, the error JSON shape with `E-` codes, and the rule that the server listens on loopback unless `--allow-remote` is used.",
+    "Only routes that exist."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_docs.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-227.1",
+      "title": "API reference",
+      "summary": "Write `docs/API.md`: authentication (`Authorization: Bearer <ECODAN_API_TOKEN>`), a table of every route (method, path, body, response, errors) and a `curl` example per command, the error JSON shape with `E-` codes, and the rule that the server listens on loopback unless `--allow-remote` is used.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "docs/API.md",
+        "test": "tests/test_docs.py"
+      },
+      "scope": [
+        "Change only: docs/API.md, tests/test_docs.py",
+        "Write `docs/API.md`: authentication (`Authorization: Bearer <ECODAN_API_TOKEN>`), a table of every route (method, path, body, response, errors) and a `curl` example per command, the error JSON shape with `E-` codes, and the rule that the server listens on loopback unless `--allow-remote` is used.",
+        "Only routes that exist."
+      ],
+      "verification": [
+        "python -m pytest tests/test_docs.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_every_route_of_the_app_is_documented (iterate `app.routes` of `create_app` and look for each `METHOD path` in the doc).",
+        "Write test test_no_undocumented_routes_are_listed.",
+        "Write test test_mentions_bearer_and_loopback.",
+        "Touch only: docs/API.md, tests/test_docs.py.",
+        "Run python -m pytest tests/test_docs.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write `docs/API.md`: authentication (`Authorization: Bearer <ECODAN_API_TOKEN>`), a table of every route (method, path, body, response, errors) and a `curl` example per command, the error JSON shape with `E-` codes, and the rule that the server listens on loopback unless `--allow-remote` is used."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "docs/API.md"
+    ],
+    "businessRules": [
+      "Write `docs/API.md`: authentication (`Authorization: Bearer <ECODAN_API_TOKEN>`), a table of every route (method, path, body, response, errors) and a `curl` example per command, the error JSON shape with `E-` codes, and the rule that the server listens on loopback unless `--allow-remote` is used."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_docs.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

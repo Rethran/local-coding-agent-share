@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-022",
+  "type": "task",
+  "summary": "basic_auth_headers",
+  "dependsOn": [
+    "ECODAN-021"
+  ],
+  "description": "Add `basic_auth_headers(user: str, password: str) -> dict[str, str]` returning `{\"Authorization\": \"Basic <base64 of user:password>\"}`. Reason: the ESPHome web server must be password protected; credentials are secrets and never logged.",
+  "scope": [
+    "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+    "Add `basic_auth_headers(user: str, password: str) -> dict[str, str]` returning `{\"Authorization\": \"Basic <base64 of user:password>\"}`.",
+    "Reason: the ESPHome web server must be password protected; credentials are secrets and never logged."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-022.1",
+      "title": "basic_auth_headers",
+      "summary": "Add `basic_auth_headers(user: str, password: str) -> dict[str, str]` returning `{\"Authorization\": \"Basic <base64 of user:password>\"}`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/esphome.py",
+        "test": "tests/test_esphome.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+        "Add `basic_auth_headers(user: str, password: str) -> dict[str, str]` returning `{\"Authorization\": \"Basic <base64 of user:password>\"}`.",
+        "Reason: the ESPHome web server must be password protected; credentials are secrets and never logged."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_known_vector (user \"user\", password \"pass\" -> \"Basic dXNlcjpwYXNz\").",
+        "Write test test_non_ascii_password_is_utf8_encoded.",
+        "Touch only: src/ecodan_ctl/esphome.py, tests/test_esphome.py.",
+        "Run python -m pytest tests/test_esphome.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Reason: the ESPHome web server must be password protected; credentials are secrets and never logged."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/esphome.py"
+    ],
+    "businessRules": [
+      "Reason: the ESPHome web server must be password protected; credentials are secrets and never logged."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

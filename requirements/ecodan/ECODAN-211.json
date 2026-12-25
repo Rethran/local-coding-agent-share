@@ -1,0 +1,70 @@
+{
+  "id": "ECODAN-211",
+  "type": "task",
+  "summary": "Gate: dependency direction between layers",
+  "dependsOn": [
+    "ECODAN-210"
+  ],
+  "description": "Write an `ast` import-graph test for `src/ecodan_ctl`. Layers (see knowledge pack `clean-code-rules`): core, adapters, app, web. Rules: (1) core modules import only the standard library and other core modules; (2) adapter modules import only the standard library, core and other adapters; (3) third-party packages (`fastapi`, `starlette`, `pydantic`, `uvicorn`) are imported only by the web modules `api.py`, `api_models.py` and `web_server.py`; (4) only `cli.py` and `__main__.py` import web modules. If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule.",
+  "scope": [
+    "Change only: tests/test_architecture.py",
+    "Write an `ast` import-graph test for `src/ecodan_ctl`. Layers (see knowledge pack `clean-code-rules`): core, adapters, app, web.",
+    "Rules: (1) core modules import only the standard library and other core modules; (2) adapter modules import only the standard library, core and other adapters; (3) third-party packages (`fastapi`, `starlette`, `pydantic`, `uvicorn`) are imported only by the web modules `api.py`, `api_models.py` and `web_server.py`; (4) only `cli.py` and `__main__.py` import web modules.",
+    "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_architecture.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-211.1",
+      "title": "Gate: dependency direction between layers",
+      "summary": "Write an `ast` import-graph test for `src/ecodan_ctl`. Layers (see knowledge pack `clean-code-rules`): core, adapters, app, web.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_architecture.py",
+        "test": "tests/test_architecture.py"
+      },
+      "scope": [
+        "Change only: tests/test_architecture.py",
+        "Write an `ast` import-graph test for `src/ecodan_ctl`. Layers (see knowledge pack `clean-code-rules`): core, adapters, app, web.",
+        "Rules: (1) core modules import only the standard library and other core modules; (2) adapter modules import only the standard library, core and other adapters; (3) third-party packages (`fastapi`, `starlette`, `pydantic`, `uvicorn`) are imported only by the web modules `api.py`, `api_models.py` and `web_server.py`; (4) only `cli.py` and `__main__.py` import web modules.",
+        "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+      ],
+      "verification": [
+        "python -m pytest tests/test_architecture.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_core_does_not_import_adapters_or_app.",
+        "Write test test_adapters_do_not_import_app.",
+        "Write test test_third_party_imports_only_in_web_modules.",
+        "Write test test_only_cli_imports_web_modules.",
+        "Touch only: tests/test_architecture.py.",
+        "Run python -m pytest tests/test_architecture.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write an `ast` import-graph test for `src/ecodan_ctl`. Layers (see knowledge pack `clean-code-rules`): core, adapters, app, web."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_architecture.py"
+    ],
+    "businessRules": [
+      "Write an `ast` import-graph test for `src/ecodan_ctl`. Layers (see knowledge pack `clean-code-rules`): core, adapters, app, web."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_architecture.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

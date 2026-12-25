@@ -1,0 +1,72 @@
+{
+  "id": "ECODAN-085",
+  "type": "task",
+  "summary": "Outdoor temperature safety",
+  "dependsOn": [
+    "ECODAN-084"
+  ],
+  "description": "Add `apply_outdoor_safety(decision, outdoor_temp_c: float | None, config) -> Decision`. If `decision.mode` is BLOCK and (`outdoor_temp_c is None` or `outdoor_temp_c < config.min_outdoor_block_c`) return `Decision(NORMAL, \"safety_outdoor\")`. Other modes and mild weather return the decision unchanged. Reason: blocking in extreme cold risks the house; any doubt means NORMAL.",
+  "scope": [
+    "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+    "Add `apply_outdoor_safety(decision, outdoor_temp_c: float | None, config) -> Decision`.",
+    "If `decision.mode` is BLOCK and (`outdoor_temp_c is None` or `outdoor_temp_c < config.min_outdoor_block_c`) return `Decision(NORMAL, \"safety_outdoor\")`.",
+    "Other modes and mild weather return the decision unchanged.",
+    "Reason: blocking in extreme cold risks the house; any doubt means NORMAL."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_decision.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-085.1",
+      "title": "Outdoor temperature safety",
+      "summary": "Add `apply_outdoor_safety(decision, outdoor_temp_c: float | None, config) -> Decision`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/decision.py",
+        "test": "tests/test_decision.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/decision.py, tests/test_decision.py",
+        "Add `apply_outdoor_safety(decision, outdoor_temp_c: float | None, config) -> Decision`.",
+        "If `decision.mode` is BLOCK and (`outdoor_temp_c is None` or `outdoor_temp_c < config.min_outdoor_block_c`) return `Decision(NORMAL, \"safety_outdoor\")`.",
+        "Other modes and mild weather return the decision unchanged.",
+        "Reason: blocking in extreme cold risks the house; any doubt means NORMAL."
+      ],
+      "verification": [
+        "python -m pytest tests/test_decision.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_extreme_cold_cannot_block.",
+        "Write test test_unknown_outdoor_cannot_block.",
+        "Write test test_mild_weather_keeps_block.",
+        "Write test test_boost_is_unchanged.",
+        "Touch only: src/ecodan_ctl/decision.py, tests/test_decision.py.",
+        "Run python -m pytest tests/test_decision.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Reason: blocking in extreme cold risks the house; any doubt means NORMAL."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/decision.py"
+    ],
+    "businessRules": [
+      "Reason: blocking in extreme cold risks the house; any doubt means NORMAL."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_decision.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

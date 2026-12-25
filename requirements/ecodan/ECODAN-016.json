@@ -1,0 +1,77 @@
+{
+  "id": "ECODAN-016",
+  "type": "task",
+  "summary": "FakeHeatPump for tests (temporary home in src)",
+  "dependsOn": [
+    "ECODAN-015"
+  ],
+  "description": "Create `FakeHeatPump` implementing `HeatPumpClient`. Attributes: `calls: list[tuple]`, `state: HeatPumpState` (settable), `switches: SwitchStates` (starts as all `False`), `fail_next: bool = False`, `fail_always: bool = False`. Every method appends a tuple to `calls`, for example `(\"set_prohibit_dhw\", True)`, `(\"force_dhw\",)`, `(\"read_state\",)`, `(\"read_switches\",)`. The write methods also update `switches` (`set_prohibit_dhw(True)` makes `switches.prohibit_dhw` True); `force_dhw` changes nothing. If `fail_next` is True the next call raises `HeatPumpError(\"fake failure\", context={\"operation\": name})`, resets `fail_next` to False, and is NOT recorded. With `fail_always` every call raises and is not recorded. This is a test double. It lives in `src` only until the task that moves test doubles into `tests/`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/fake.py, tests/test_fake.py",
+    "Create `FakeHeatPump` implementing `HeatPumpClient`.",
+    "Attributes: `calls: list[tuple]`, `state: HeatPumpState` (settable), `switches: SwitchStates` (starts as all `False`), `fail_next: bool = False`, `fail_always: bool = False`.",
+    "Every method appends a tuple to `calls`, for example `(\"set_prohibit_dhw\", True)`, `(\"force_dhw\",)`, `(\"read_state\",)`, `(\"read_switches\",)`. The write methods also update `switches` (`set_prohibit_dhw(True)` makes `switches.prohibit_dhw` True); `force_dhw` changes nothing.",
+    "If `fail_next` is True the next call raises `HeatPumpError(\"fake failure\", context={\"operation\": name})`, resets `fail_next` to False, and is NOT recorded. With `fail_always` every call raises and is not recorded.",
+    "This is a test double. It lives in `src` only until the task that moves test doubles into `tests/`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_fake.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-016.1",
+      "title": "FakeHeatPump for tests (temporary home in src)",
+      "summary": "Create `FakeHeatPump` implementing `HeatPumpClient`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/fake.py",
+        "test": "tests/test_fake.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/fake.py, tests/test_fake.py",
+        "Create `FakeHeatPump` implementing `HeatPumpClient`.",
+        "Attributes: `calls: list[tuple]`, `state: HeatPumpState` (settable), `switches: SwitchStates` (starts as all `False`), `fail_next: bool = False`, `fail_always: bool = False`.",
+        "Every method appends a tuple to `calls`, for example `(\"set_prohibit_dhw\", True)`, `(\"force_dhw\",)`, `(\"read_state\",)`, `(\"read_switches\",)`. The write methods also update `switches` (`set_prohibit_dhw(True)` makes `switches.prohibit_dhw` True); `force_dhw` changes nothing.",
+        "If `fail_next` is True the next call raises `HeatPumpError(\"fake failure\", context={\"operation\": name})`, resets `fail_next` to False, and is NOT recorded. With `fail_always` every call raises and is not recorded.",
+        "This is a test double. It lives in `src` only until the task that moves test doubles into `tests/`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_fake.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_calls_are_recorded_in_order.",
+        "Write test test_read_state_returns_state.",
+        "Write test test_writes_update_switches.",
+        "Write test test_read_switches_returns_current_switches.",
+        "Write test test_fail_next_raises_once.",
+        "Write test test_fail_always_raises_every_time.",
+        "Write test test_failed_call_is_not_recorded.",
+        "Touch only: src/ecodan_ctl/fake.py, tests/test_fake.py.",
+        "Run python -m pytest tests/test_fake.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `FakeHeatPump` implementing `HeatPumpClient`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/fake.py"
+    ],
+    "businessRules": [
+      "Create `FakeHeatPump` implementing `HeatPumpClient`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_fake.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

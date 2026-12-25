@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-117",
+  "type": "task",
+  "summary": "EntsoePriceSource: happy path",
+  "dependsOn": [
+    "ECODAN-116"
+  ],
+  "description": "Add `EntsoePriceSource(token, area_eic, http_get_text, now)` with `load() -> list[PricePoint]`. `http_get_text(url) -> tuple[int, str]` and `now() -> datetime` are injected. Use `price_window`, `entsoe_url`, `parse_entsoe_xml`, `parse_prices`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+    "Add `EntsoePriceSource(token, area_eic, http_get_text, now)` with `load() -> list[PricePoint]`.",
+    "`http_get_text(url) -> tuple[int, str]` and `now() -> datetime` are injected. Use `price_window`, `entsoe_url`, `parse_entsoe_xml`, `parse_prices`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_entsoe.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-117.1",
+      "title": "EntsoePriceSource: happy path",
+      "summary": "Add `EntsoePriceSource(token, area_eic, http_get_text, now)` with `load() -> list[PricePoint]`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/entsoe.py",
+        "test": "tests/test_entsoe.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+        "Add `EntsoePriceSource(token, area_eic, http_get_text, now)` with `load() -> list[PricePoint]`.",
+        "`http_get_text(url) -> tuple[int, str]` and `now() -> datetime` are injected. Use `price_window`, `entsoe_url`, `parse_entsoe_xml`, `parse_prices`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_entsoe.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_load_returns_price_points.",
+        "Write test test_requested_url_uses_two_day_window.",
+        "Touch only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py.",
+        "Run python -m pytest tests/test_entsoe.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `EntsoePriceSource(token, area_eic, http_get_text, now)` with `load() -> list[PricePoint]`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/entsoe.py"
+    ],
+    "businessRules": [
+      "Add `EntsoePriceSource(token, area_eic, http_get_text, now)` with `load() -> list[PricePoint]`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_entsoe.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

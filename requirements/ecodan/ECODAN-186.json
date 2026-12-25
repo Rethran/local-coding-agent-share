@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-186",
+  "type": "task",
+  "summary": "CLI and main: --pause-file",
+  "dependsOn": [
+    "ECODAN-185"
+  ],
+  "description": "Add `--pause-file PATH` (default `None`) and flags `--pause` / `--resume` that create or remove the file and return 0 (they need `--pause-file`). In tick and loop modes append `make_pause_policy(PauseFlag(path).is_paused)` to the policies passed to `run_once` when `--pause-file` is given.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_cli.py, tests/test_main.py",
+    "Add `--pause-file PATH` (default `None`) and flags `--pause` / `--resume` that create or remove the file and return 0 (they need `--pause-file`).",
+    "In tick and loop modes append `make_pause_policy(PauseFlag(path).is_paused)` to the policies passed to `run_once` when `--pause-file` is given."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_cli.py tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-186.1",
+      "title": "CLI and main: --pause-file",
+      "summary": "Add `--pause-file PATH` (default `None`) and flags `--pause` / `--resume` that create or remove the file and return 0 (they need `--pause-file`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_cli.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_cli.py, tests/test_main.py",
+        "Add `--pause-file PATH` (default `None`) and flags `--pause` / `--resume` that create or remove the file and return 0 (they need `--pause-file`).",
+        "In tick and loop modes append `make_pause_policy(PauseFlag(path).is_paused)` to the policies passed to `run_once` when `--pause-file` is given."
+      ],
+      "verification": [
+        "python -m pytest tests/test_cli.py tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_pause_and_resume_flags.",
+        "Write test test_pause_file_forces_normal_in_main.",
+        "Write test test_pause_requires_pause_file.",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_cli.py tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `--pause-file PATH` (default `None`) and flags `--pause` / `--resume` that create or remove the file and return 0 (they need `--pause-file`)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "Add `--pause-file PATH` (default `None`) and flags `--pause` / `--resume` that create or remove the file and return 0 (they need `--pause-file`)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_cli.py tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

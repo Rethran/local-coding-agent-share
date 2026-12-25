@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-009",
+  "type": "task",
+  "summary": "Exit codes",
+  "dependsOn": [
+    "ECODAN-008"
+  ],
+  "description": "Create constants `EXIT_OK=0`, `EXIT_PROBLEMS=1`, `EXIT_USAGE=2`, `EXIT_LOCKED=3`, `EXIT_EXTERNAL=4`, `EXIT_INTERNAL=70`, `EXIT_INTERRUPTED=130`. Add `exit_code_for(exc: BaseException) -> int`: `UsageError`, `AuthError` and `ConfigError` -> 2; `AlreadyRunningError` -> 3; `HeatPumpError`, `PriceSourceError`, `PriceDataError`, `StateFileError` -> 4; `KeyboardInterrupt` -> 130; everything else -> 70.",
+  "scope": [
+    "Change only: src/ecodan_ctl/exit_codes.py, tests/test_exit_codes.py",
+    "Create constants `EXIT_OK=0`, `EXIT_PROBLEMS=1`, `EXIT_USAGE=2`, `EXIT_LOCKED=3`, `EXIT_EXTERNAL=4`, `EXIT_INTERNAL=70`, `EXIT_INTERRUPTED=130`.",
+    "Add `exit_code_for(exc: BaseException) -> int`: `UsageError`, `AuthError` and `ConfigError` -> 2; `AlreadyRunningError` -> 3; `HeatPumpError`, `PriceSourceError`, `PriceDataError`, `StateFileError` -> 4; `KeyboardInterrupt` -> 130; everything else -> 70."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_exit_codes.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-009.1",
+      "title": "Exit codes",
+      "summary": "Create constants `EXIT_OK=0`, `EXIT_PROBLEMS=1`, `EXIT_USAGE=2`, `EXIT_LOCKED=3`, `EXIT_EXTERNAL=4`, `EXIT_INTERNAL=70`, `EXIT_INTERRUPTED=130`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/exit_codes.py",
+        "test": "tests/test_exit_codes.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/exit_codes.py, tests/test_exit_codes.py",
+        "Create constants `EXIT_OK=0`, `EXIT_PROBLEMS=1`, `EXIT_USAGE=2`, `EXIT_LOCKED=3`, `EXIT_EXTERNAL=4`, `EXIT_INTERNAL=70`, `EXIT_INTERRUPTED=130`.",
+        "Add `exit_code_for(exc: BaseException) -> int`: `UsageError`, `AuthError` and `ConfigError` -> 2; `AlreadyRunningError` -> 3; `HeatPumpError`, `PriceSourceError`, `PriceDataError`, `StateFileError` -> 4; `KeyboardInterrupt` -> 130; everything else -> 70."
+      ],
+      "verification": [
+        "python -m pytest tests/test_exit_codes.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_each_error_class_maps_to_its_code.",
+        "Write test test_keyboard_interrupt.",
+        "Write test test_unknown_exception_is_internal.",
+        "Touch only: src/ecodan_ctl/exit_codes.py, tests/test_exit_codes.py.",
+        "Run python -m pytest tests/test_exit_codes.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create constants `EXIT_OK=0`, `EXIT_PROBLEMS=1`, `EXIT_USAGE=2`, `EXIT_LOCKED=3`, `EXIT_EXTERNAL=4`, `EXIT_INTERNAL=70`, `EXIT_INTERRUPTED=130`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/exit_codes.py"
+    ],
+    "businessRules": [
+      "Create constants `EXIT_OK=0`, `EXIT_PROBLEMS=1`, `EXIT_USAGE=2`, `EXIT_LOCKED=3`, `EXIT_EXTERNAL=4`, `EXIT_INTERNAL=70`, `EXIT_INTERRUPTED=130`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_exit_codes.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

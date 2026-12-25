@@ -1,0 +1,63 @@
+{
+  "id": "ECODAN-105",
+  "type": "task",
+  "summary": "Scenario: mode changes are limited",
+  "dependsOn": [
+    "ECODAN-104"
+  ],
+  "description": "Simulate 24 hours and assert the number of mode changes is at most 12.",
+  "scope": [
+    "Change only: tests/test_sim_changes.py",
+    "Simulate 24 hours and assert the number of mode changes is at most 12."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_sim_changes.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-105.1",
+      "title": "Scenario: mode changes are limited",
+      "summary": "Simulate 24 hours and assert the number of mode changes is at most 12.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_sim_changes.py",
+        "test": "tests/test_sim_changes.py"
+      },
+      "scope": [
+        "Change only: tests/test_sim_changes.py",
+        "Simulate 24 hours and assert the number of mode changes is at most 12."
+      ],
+      "verification": [
+        "python -m pytest tests/test_sim_changes.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_mode_changes_are_limited.",
+        "Touch only: tests/test_sim_changes.py.",
+        "Run python -m pytest tests/test_sim_changes.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Simulate 24 hours and assert the number of mode changes is at most 12."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_sim_changes.py"
+    ],
+    "businessRules": [
+      "Simulate 24 hours and assert the number of mode changes is at most 12."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_sim_changes.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

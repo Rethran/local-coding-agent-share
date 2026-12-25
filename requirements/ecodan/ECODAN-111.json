@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-111",
+  "type": "task",
+  "summary": "Parse ISO duration for resolution",
+  "dependsOn": [
+    "ECODAN-110"
+  ],
+  "description": "Add `parse_resolution_minutes(text: str) -> int` accepting exactly `\"PT60M\"` (60) and `\"PT15M\"` (15). Anything else raises `PriceDataError` with context `{\"resolution\": text}`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+    "Add `parse_resolution_minutes(text: str) -> int` accepting exactly `\"PT60M\"` (60) and `\"PT15M\"` (15). Anything else raises `PriceDataError` with context `{\"resolution\": text}`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_entsoe.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-111.1",
+      "title": "Parse ISO duration for resolution",
+      "summary": "Add `parse_resolution_minutes(text: str) -> int` accepting exactly `\"PT60M\"` (60) and `\"PT15M\"` (15). Anything else raises `PriceDataError` with context `{\"resolution\": text}`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/entsoe.py",
+        "test": "tests/test_entsoe.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+        "Add `parse_resolution_minutes(text: str) -> int` accepting exactly `\"PT60M\"` (60) and `\"PT15M\"` (15). Anything else raises `PriceDataError` with context `{\"resolution\": text}`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_entsoe.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_pt60m.",
+        "Write test test_pt15m.",
+        "Write test test_unknown_resolution_raises_price_data_error.",
+        "Touch only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py.",
+        "Run python -m pytest tests/test_entsoe.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `parse_resolution_minutes(text: str) -> int` accepting exactly `\"PT60M\"` (60) and `\"PT15M\"` (15). Anything else raises `PriceDataError` with context `{\"resolution\": text}`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/entsoe.py"
+    ],
+    "businessRules": [
+      "Add `parse_resolution_minutes(text: str) -> int` accepting exactly `\"PT60M\"` (60) and `\"PT15M\"` (15). Anything else raises `PriceDataError` with context `{\"resolution\": text}`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_entsoe.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

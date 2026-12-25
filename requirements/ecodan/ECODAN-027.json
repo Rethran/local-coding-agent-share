@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-027",
+  "type": "task",
+  "summary": "EsphomeClient: remaining write methods",
+  "dependsOn": [
+    "ECODAN-026"
+  ],
+  "description": "Implement `set_prohibit_heating`, `set_server_control` via `switch_url`, and `force_dhw` via `button_url`, with the same error translation and context (their own `operation` names) as `set_prohibit_dhw`. Duplication between the four methods is acceptable now; a later refactor task removes it.",
+  "scope": [
+    "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+    "Implement `set_prohibit_heating`, `set_server_control` via `switch_url`, and `force_dhw` via `button_url`, with the same error translation and context (their own `operation` names) as `set_prohibit_dhw`.",
+    "Duplication between the four methods is acceptable now; a later refactor task removes it."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-027.1",
+      "title": "EsphomeClient: remaining write methods",
+      "summary": "Implement `set_prohibit_heating`, `set_server_control` via `switch_url`, and `force_dhw` via `button_url`, with the same error translation and context (their own `operation` names) as `set_prohibit_dhw`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/esphome.py",
+        "test": "tests/test_esphome.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+        "Implement `set_prohibit_heating`, `set_server_control` via `switch_url`, and `force_dhw` via `button_url`, with the same error translation and context (their own `operation` names) as `set_prohibit_dhw`.",
+        "Duplication between the four methods is acceptable now; a later refactor task removes it."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_set_prohibit_heating_url.",
+        "Write test test_set_server_control_url.",
+        "Write test test_force_dhw_posts_button_url.",
+        "Write test test_errors_have_their_own_operation_name.",
+        "Touch only: src/ecodan_ctl/esphome.py, tests/test_esphome.py.",
+        "Run python -m pytest tests/test_esphome.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Implement `set_prohibit_heating`, `set_server_control` via `switch_url`, and `force_dhw` via `button_url`, with the same error translation and context (their own `operation` names) as `set_prohibit_dhw`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/esphome.py"
+    ],
+    "businessRules": [
+      "Implement `set_prohibit_heating`, `set_server_control` via `switch_url`, and `force_dhw` via `button_url`, with the same error translation and context (their own `operation` names) as `set_prohibit_dhw`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

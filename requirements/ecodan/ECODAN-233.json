@@ -1,0 +1,63 @@
+{
+  "id": "ECODAN-233",
+  "type": "task",
+  "summary": "CHANGELOG",
+  "dependsOn": [
+    "ECODAN-232"
+  ],
+  "description": "Write `CHANGELOG.md` in Keep a Changelog style with an `## [Unreleased]` section and an `## [0.1.0]` section listing the main features.",
+  "scope": [
+    "Change only: CHANGELOG.md, tests/test_docs.py",
+    "Write `CHANGELOG.md` in Keep a Changelog style with an `## [Unreleased]` section and an `## [0.1.0]` section listing the main features."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_docs.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-233.1",
+      "title": "CHANGELOG",
+      "summary": "Write `CHANGELOG.md` in Keep a Changelog style with an `## [Unreleased]` section and an `## [0.1.0]` section listing the main features.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "CHANGELOG.md",
+        "test": "tests/test_docs.py"
+      },
+      "scope": [
+        "Change only: CHANGELOG.md, tests/test_docs.py",
+        "Write `CHANGELOG.md` in Keep a Changelog style with an `## [Unreleased]` section and an `## [0.1.0]` section listing the main features."
+      ],
+      "verification": [
+        "python -m pytest tests/test_docs.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_changelog_has_unreleased_and_current_version (version from `__version__`).",
+        "Touch only: CHANGELOG.md, tests/test_docs.py.",
+        "Run python -m pytest tests/test_docs.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write `CHANGELOG.md` in Keep a Changelog style with an `## [Unreleased]` section and an `## [0.1.0]` section listing the main features."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "CHANGELOG.md"
+    ],
+    "businessRules": [
+      "Write `CHANGELOG.md` in Keep a Changelog style with an `## [Unreleased]` section and an `## [0.1.0]` section listing the main features."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_docs.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

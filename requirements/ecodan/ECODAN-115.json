@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-115",
+  "type": "task",
+  "summary": "Build the ENTSO-E request URL",
+  "dependsOn": [
+    "ECODAN-114"
+  ],
+  "description": "Add `ENTSOE_BASE_URL = \"https://web-api.tp.entsoe.eu/api\"` and `entsoe_url(token: str, area_eic: str, window_start: datetime, window_end: datetime) -> str`. Query parameters in this order using `urllib.parse.urlencode`: `securityToken`, `documentType=A44`, `in_Domain`, `out_Domain` (both = `area_eic`), `periodStart`, `periodEnd`. Times are converted to UTC and formatted `%Y%m%d%H%M`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+    "Add `ENTSOE_BASE_URL = \"https://web-api.tp.entsoe.eu/api\"` and `entsoe_url(token: str, area_eic: str, window_start: datetime, window_end: datetime) -> str`.",
+    "Query parameters in this order using `urllib.parse.urlencode`: `securityToken`, `documentType=A44`, `in_Domain`, `out_Domain` (both = `area_eic`), `periodStart`, `periodEnd`. Times are converted to UTC and formatted `%Y%m%d%H%M`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_entsoe.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-115.1",
+      "title": "Build the ENTSO-E request URL",
+      "summary": "Add `ENTSOE_BASE_URL = \"https://web-api.tp.entsoe.eu/api\"` and `entsoe_url(token: str, area_eic: str, window_start: datetime, window_end: datetime) -> str`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/entsoe.py",
+        "test": "tests/test_entsoe.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+        "Add `ENTSOE_BASE_URL = \"https://web-api.tp.entsoe.eu/api\"` and `entsoe_url(token: str, area_eic: str, window_start: datetime, window_end: datetime) -> str`.",
+        "Query parameters in this order using `urllib.parse.urlencode`: `securityToken`, `documentType=A44`, `in_Domain`, `out_Domain` (both = `area_eic`), `periodStart`, `periodEnd`. Times are converted to UTC and formatted `%Y%m%d%H%M`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_entsoe.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_url_contains_document_type_a44.",
+        "Write test test_both_domains_use_area.",
+        "Write test test_times_are_formatted_in_utc (use a +02:00 input).",
+        "Write test test_token_is_url_encoded.",
+        "Touch only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py.",
+        "Run python -m pytest tests/test_entsoe.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `ENTSOE_BASE_URL = \"https://web-api.tp.entsoe.eu/api\"` and `entsoe_url(token: str, area_eic: str, window_start: datetime, window_end: datetime) -> str`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/entsoe.py"
+    ],
+    "businessRules": [
+      "Add `ENTSOE_BASE_URL = \"https://web-api.tp.entsoe.eu/api\"` and `entsoe_url(token: str, area_eic: str, window_start: datetime, window_end: datetime) -> str`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_entsoe.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

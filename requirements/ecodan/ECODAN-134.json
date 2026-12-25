@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-134",
+  "type": "task",
+  "summary": "CLI: --check-device and --release flags",
+  "dependsOn": [
+    "ECODAN-133"
+  ],
+  "description": "Add `--check-device` and `--release` to the existing mutually exclusive mode group (the one that contains `--serve`). When one is used `--prices` is not required.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_cli.py",
+    "Add `--check-device` and `--release` to the existing mutually exclusive mode group (the one that contains `--serve`). When one is used `--prices` is not required."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_cli.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-134.1",
+      "title": "CLI: --check-device and --release flags",
+      "summary": "Add `--check-device` and `--release` to the existing mutually exclusive mode group (the one that contains `--serve`). When one is used `--prices` is not required.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_cli.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_cli.py",
+        "Add `--check-device` and `--release` to the existing mutually exclusive mode group (the one that contains `--serve`). When one is used `--prices` is not required."
+      ],
+      "verification": [
+        "python -m pytest tests/test_cli.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_flags_parse.",
+        "Write test test_modes_are_mutually_exclusive.",
+        "Write test test_prices_not_required_for_release.",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_cli.py.",
+        "Run python -m pytest tests/test_cli.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `--check-device` and `--release` to the existing mutually exclusive mode group (the one that contains `--serve`). When one is used `--prices` is not required."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "Add `--check-device` and `--release` to the existing mutually exclusive mode group (the one that contains `--serve`). When one is used `--prices` is not required."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_cli.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-160",
+  "type": "task",
+  "summary": "write_crash_report with rotation",
+  "dependsOn": [
+    "ECODAN-159"
+  ],
+  "description": "Add `CRASH_REPORT_KEEP = 10` and `write_crash_report(directory, text: str, now: datetime) -> Path`: writes `crash-YYYYmmddTHHMMSSZ.txt` atomically (create the folder) and deletes the oldest files beyond `CRASH_REPORT_KEEP`. Never raises on I/O errors: log a warning and return the intended path.",
+  "scope": [
+    "Change only: src/ecodan_ctl/crash.py, tests/test_crash.py",
+    "Add `CRASH_REPORT_KEEP = 10` and `write_crash_report(directory, text: str, now: datetime) -> Path`: writes `crash-YYYYmmddTHHMMSSZ.txt` atomically (create the folder) and deletes the oldest files beyond `CRASH_REPORT_KEEP`.",
+    "Never raises on I/O errors: log a warning and return the intended path."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_crash.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-160.1",
+      "title": "write_crash_report with rotation",
+      "summary": "Add `CRASH_REPORT_KEEP = 10` and `write_crash_report(directory, text: str, now: datetime) -> Path`: writes `crash-YYYYmmddTHHMMSSZ.txt` atomically (create the folder) and deletes the oldest files beyond `CRASH_REPORT_KEEP`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/crash.py",
+        "test": "tests/test_crash.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/crash.py, tests/test_crash.py",
+        "Add `CRASH_REPORT_KEEP = 10` and `write_crash_report(directory, text: str, now: datetime) -> Path`: writes `crash-YYYYmmddTHHMMSSZ.txt` atomically (create the folder) and deletes the oldest files beyond `CRASH_REPORT_KEEP`.",
+        "Never raises on I/O errors: log a warning and return the intended path."
+      ],
+      "verification": [
+        "python -m pytest tests/test_crash.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_file_name_has_timestamp.",
+        "Write test test_content_is_written.",
+        "Write test test_oldest_reports_are_deleted.",
+        "Write test test_io_error_is_logged_not_raised.",
+        "Touch only: src/ecodan_ctl/crash.py, tests/test_crash.py.",
+        "Run python -m pytest tests/test_crash.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `CRASH_REPORT_KEEP = 10` and `write_crash_report(directory, text: str, now: datetime) -> Path`: writes `crash-YYYYmmddTHHMMSSZ.txt` atomically (create the folder) and deletes the oldest files beyond `CRASH_REPORT_KEEP`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/crash.py"
+    ],
+    "businessRules": [
+      "Add `CRASH_REPORT_KEEP = 10` and `write_crash_report(directory, text: str, now: datetime) -> Path`: writes `crash-YYYYmmddTHHMMSSZ.txt` atomically (create the folder) and deletes the oldest files beyond `CRASH_REPORT_KEEP`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_crash.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

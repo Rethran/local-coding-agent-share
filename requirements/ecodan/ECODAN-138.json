@@ -1,0 +1,69 @@
+{
+  "id": "ECODAN-138",
+  "type": "task",
+  "summary": "Scheduler loop",
+  "dependsOn": [
+    "ECODAN-137"
+  ],
+  "description": "Add `DEFAULT_INTERVAL_SECONDS = 60` and `run_loop(tick: Callable[[], None], sleep: Callable[[float], None], interval_seconds: float = DEFAULT_INTERVAL_SECONDS, max_iterations: int | None = None, on_error: Callable[[Exception], None] | None = None) -> None`. Call `tick()` then `sleep(interval_seconds)` per iteration. An exception from `tick` is logged with `logger.exception` and passed to `on_error` (if given); the loop continues. `KeyboardInterrupt` stops the loop cleanly. Tests use a fake `sleep` and never really sleep.",
+  "scope": [
+    "Change only: src/ecodan_ctl/loop.py, tests/test_loop.py",
+    "Add `DEFAULT_INTERVAL_SECONDS = 60` and `run_loop(tick: Callable[[], None], sleep: Callable[[float], None], interval_seconds: float = DEFAULT_INTERVAL_SECONDS, max_iterations: int | None = None, on_error: Callable[[Exception], None] | None = None) -> None`.",
+    "Call `tick()` then `sleep(interval_seconds)` per iteration. An exception from `tick` is logged with `logger.exception` and passed to `on_error` (if given); the loop continues. `KeyboardInterrupt` stops the loop cleanly. Tests use a fake `sleep` and never really sleep."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_loop.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-138.1",
+      "title": "Scheduler loop",
+      "summary": "Add `DEFAULT_INTERVAL_SECONDS = 60` and `run_loop(tick: Callable[[], None], sleep: Callable[[float], None], interval_seconds: float = DEFAULT_INTERVAL_SECONDS, max_iterations: int | None = None, on_error: Callable[[Exception], None] | None = None) -> None`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/loop.py",
+        "test": "tests/test_loop.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/loop.py, tests/test_loop.py",
+        "Add `DEFAULT_INTERVAL_SECONDS = 60` and `run_loop(tick: Callable[[], None], sleep: Callable[[float], None], interval_seconds: float = DEFAULT_INTERVAL_SECONDS, max_iterations: int | None = None, on_error: Callable[[Exception], None] | None = None) -> None`.",
+        "Call `tick()` then `sleep(interval_seconds)` per iteration. An exception from `tick` is logged with `logger.exception` and passed to `on_error` (if given); the loop continues. `KeyboardInterrupt` stops the loop cleanly. Tests use a fake `sleep` and never really sleep."
+      ],
+      "verification": [
+        "python -m pytest tests/test_loop.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_runs_max_iterations.",
+        "Write test test_sleep_called_with_interval.",
+        "Write test test_tick_exception_does_not_stop_loop.",
+        "Write test test_tick_exception_is_logged_with_traceback (caplog).",
+        "Write test test_keyboard_interrupt_stops_loop.",
+        "Touch only: src/ecodan_ctl/loop.py, tests/test_loop.py.",
+        "Run python -m pytest tests/test_loop.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `DEFAULT_INTERVAL_SECONDS = 60` and `run_loop(tick: Callable[[], None], sleep: Callable[[float], None], interval_seconds: float = DEFAULT_INTERVAL_SECONDS, max_iterations: int | None = None, on_error: Callable[[Exception], None] | None = None) -> None`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/loop.py"
+    ],
+    "businessRules": [
+      "Add `DEFAULT_INTERVAL_SECONDS = 60` and `run_loop(tick: Callable[[], None], sleep: Callable[[float], None], interval_seconds: float = DEFAULT_INTERVAL_SECONDS, max_iterations: int | None = None, on_error: Callable[[Exception], None] | None = None) -> None`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_loop.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

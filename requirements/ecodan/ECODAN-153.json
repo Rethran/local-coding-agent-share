@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-153",
+  "type": "task",
+  "summary": "main: heartbeat file and --health",
+  "dependsOn": [
+    "ECODAN-152"
+  ],
+  "description": "When `--heartbeat-file` is given write the heartbeat after every tick with `write_heartbeat(path, now, decision, stored)` where `stored = store.load()`. `--health`: run `check_health(path, now, args.max_age_minutes)`, print problems or `OK`, return 0 or 1. No lock, no heat pump access.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+    "When `--heartbeat-file` is given write the heartbeat after every tick with `write_heartbeat(path, now, decision, stored)` where `stored = store.load()`.",
+    "`--health`: run `check_health(path, now, args.max_age_minutes)`, print problems or `OK`, return 0 or 1. No lock, no heat pump access."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-153.1",
+      "title": "main: heartbeat file and --health",
+      "summary": "When `--heartbeat-file` is given write the heartbeat after every tick with `write_heartbeat(path, now, decision, stored)` where `stored = store.load()`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+        "When `--heartbeat-file` is given write the heartbeat after every tick with `write_heartbeat(path, now, decision, stored)` where `stored = store.load()`.",
+        "`--health`: run `check_health(path, now, args.max_age_minutes)`, print problems or `OK`, return 0 or 1. No lock, no heat pump access."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_heartbeat_is_written_each_tick.",
+        "Write test test_health_ok_returns_0.",
+        "Write test test_health_problem_returns_1.",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "When `--heartbeat-file` is given write the heartbeat after every tick with `write_heartbeat(path, now, decision, stored)` where `stored = store.load()`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "When `--heartbeat-file` is given write the heartbeat after every tick with `write_heartbeat(path, now, decision, stored)` where `stored = store.load()`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "ECODAN-104",
+  "type": "task",
+  "summary": "Scenario: no prices means normal operation",
+  "dependsOn": [
+    "ECODAN-103"
+  ],
+  "description": "Simulate 24 hours with an empty price list and assert every tick is NORMAL.",
+  "scope": [
+    "Change only: tests/test_sim_no_prices.py",
+    "Simulate 24 hours with an empty price list and assert every tick is NORMAL."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_sim_no_prices.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-104.1",
+      "title": "Scenario: no prices means normal operation",
+      "summary": "Simulate 24 hours with an empty price list and assert every tick is NORMAL.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_sim_no_prices.py",
+        "test": "tests/test_sim_no_prices.py"
+      },
+      "scope": [
+        "Change only: tests/test_sim_no_prices.py",
+        "Simulate 24 hours with an empty price list and assert every tick is NORMAL."
+      ],
+      "verification": [
+        "python -m pytest tests/test_sim_no_prices.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_no_prices_always_normal.",
+        "Touch only: tests/test_sim_no_prices.py.",
+        "Run python -m pytest tests/test_sim_no_prices.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Simulate 24 hours with an empty price list and assert every tick is NORMAL."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_sim_no_prices.py"
+    ],
+    "businessRules": [
+      "Simulate 24 hours with an empty price list and assert every tick is NORMAL."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_sim_no_prices.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

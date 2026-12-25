@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-225",
+  "type": "task",
+  "summary": "Runbook, part 1: getting started",
+  "dependsOn": [
+    "ECODAN-224"
+  ],
+  "description": "Write `docs/RUNBOOK.md` with the level-2 headings `## First run (dry-run)`, `## Manual control (API and UI)`, `## Verify entity names`, `## Go live`. Use the real flags and variables: `--dry-run`, `--once`, `--serve`, `--host`, `--port`, `--allow-remote`, `--check-device`, `--source`, `--config`, `--log-file`, `ENTSOE_TOKEN`, `ECODAN_ESP_USER`, `ECODAN_ESP_PASSWORD`, `ECODAN_API_TOKEN`. Do not invent flags that do not exist.",
+  "scope": [
+    "Change only: docs/RUNBOOK.md, tests/test_docs.py",
+    "Write `docs/RUNBOOK.md` with the level-2 headings `## First run (dry-run)`, `## Manual control (API and UI)`, `## Verify entity names`, `## Go live`. Use the real flags and variables: `--dry-run`, `--once`, `--serve`, `--host`, `--port`, `--allow-remote`, `--check-device`, `--source`, `--config`, `--log-file`, `ENTSOE_TOKEN`, `ECODAN_ESP_USER`, `ECODAN_ESP_PASSWORD`, `ECODAN_API_TOKEN`.",
+    "Do not invent flags that do not exist."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_docs.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-225.1",
+      "title": "Runbook, part 1: getting started",
+      "summary": "Write `docs/RUNBOOK.md` with the level-2 headings `## First run (dry-run)`, `## Manual control (API and UI)`, `## Verify entity names`, `## Go live`. Use the real flags and variables: `--dry-run`, `--once`, `--serve`, `--host`, `--port`, `--allow-remote`, `--check-device`, `--source`, `--config`, `--log-file`, `ENTSOE_TOKEN`, `ECODAN_ESP_USER`, `ECODAN_ESP_PASSWORD`, `ECODAN_API_TOKEN`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "docs/RUNBOOK.md",
+        "test": "tests/test_docs.py"
+      },
+      "scope": [
+        "Change only: docs/RUNBOOK.md, tests/test_docs.py",
+        "Write `docs/RUNBOOK.md` with the level-2 headings `## First run (dry-run)`, `## Manual control (API and UI)`, `## Verify entity names`, `## Go live`. Use the real flags and variables: `--dry-run`, `--once`, `--serve`, `--host`, `--port`, `--allow-remote`, `--check-device`, `--source`, `--config`, `--log-file`, `ENTSOE_TOKEN`, `ECODAN_ESP_USER`, `ECODAN_ESP_PASSWORD`, `ECODAN_API_TOKEN`.",
+        "Do not invent flags that do not exist."
+      ],
+      "verification": [
+        "python -m pytest tests/test_docs.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_part1_headings_exist.",
+        "Touch only: docs/RUNBOOK.md, tests/test_docs.py.",
+        "Run python -m pytest tests/test_docs.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write `docs/RUNBOOK.md` with the level-2 headings `## First run (dry-run)`, `## Manual control (API and UI)`, `## Verify entity names`, `## Go live`. Use the real flags and variables: `--dry-run`, `--once`, `--serve`, `--host`, `--port`, `--allow-remote`, `--check-device`, `--source`, `--config`, `--log-file`, `ENTSOE_TOKEN`, `ECODAN_ESP_USER`, `ECODAN_ESP_PASSWORD`, `ECODAN_API_TOKEN`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "docs/RUNBOOK.md"
+    ],
+    "businessRules": [
+      "Write `docs/RUNBOOK.md` with the level-2 headings `## First run (dry-run)`, `## Manual control (API and UI)`, `## Verify entity names`, `## Go live`. Use the real flags and variables: `--dry-run`, `--once`, `--serve`, `--host`, `--port`, `--allow-remote`, `--check-device`, `--source`, `--config`, `--log-file`, `ENTSOE_TOKEN`, `ECODAN_ESP_USER`, `ECODAN_ESP_PASSWORD`, `ECODAN_API_TOKEN`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_docs.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

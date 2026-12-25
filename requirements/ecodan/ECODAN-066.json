@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-066",
+  "type": "task",
+  "summary": "main: friendly startup line",
+  "dependsOn": [
+    "ECODAN-065"
+  ],
+  "description": "Before starting the server log one INFO line: the URL (`http://host:port/`), whether dry-run is on, and that a bearer token is required. The token itself is never logged. With `--dry-run` also log a WARNING line saying commands are NOT sent.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+    "Before starting the server log one INFO line: the URL (`http://host:port/`), whether dry-run is on, and that a bearer token is required. The token itself is never logged. With `--dry-run` also log a WARNING line saying commands are NOT sent."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-066.1",
+      "title": "main: friendly startup line",
+      "summary": "Before starting the server log one INFO line: the URL (`http://host:port/`), whether dry-run is on, and that a bearer token is required. The token itself is never logged. With `--dry-run` also log a WARNING line saying commands are NOT sent.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+        "Before starting the server log one INFO line: the URL (`http://host:port/`), whether dry-run is on, and that a bearer token is required. The token itself is never logged. With `--dry-run` also log a WARNING line saying commands are NOT sent."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_startup_line_has_url_and_dry_run_state (caplog).",
+        "Write test test_dry_run_warning_is_logged (caplog).",
+        "Write test test_token_never_in_log (caplog).",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Before starting the server log one INFO line: the URL (`http://host:port/`), whether dry-run is on, and that a bearer token is required. The token itself is never logged. With `--dry-run` also log a WARNING line saying commands are NOT sent."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "Before starting the server log one INFO line: the URL (`http://host:port/`), whether dry-run is on, and that a bearer token is required. The token itself is never logged. With `--dry-run` also log a WARNING line saying commands are NOT sent."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

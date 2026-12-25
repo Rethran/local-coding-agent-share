@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-174",
+  "type": "task",
+  "summary": "End-to-end: unexpected errors leave evidence",
+  "dependsOn": [
+    "ECODAN-173"
+  ],
+  "description": "Force an unexpected `RuntimeError` inside the tick (monkeypatch). Assert: exit 70; a crash report file exists in the crash directory; the report contains the traceback and the recent log lines with a tick id; stderr names the report path; the heat pump received `release_all` calls.",
+  "scope": [
+    "Change only: tests/test_errors_end_to_end.py",
+    "Force an unexpected `RuntimeError` inside the tick (monkeypatch). Assert: exit 70; a crash report file exists in the crash directory; the report contains the traceback and the recent log lines with a tick id; stderr names the report path; the heat pump received `release_all` calls."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_errors_end_to_end.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-174.1",
+      "title": "End-to-end: unexpected errors leave evidence",
+      "summary": "Force an unexpected `RuntimeError` inside the tick (monkeypatch). Assert: exit 70; a crash report file exists in the crash directory; the report contains the traceback and the recent log lines with a tick id; stderr names the report path; the heat pump received `release_all` calls.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_errors_end_to_end.py",
+        "test": "tests/test_errors_end_to_end.py"
+      },
+      "scope": [
+        "Change only: tests/test_errors_end_to_end.py",
+        "Force an unexpected `RuntimeError` inside the tick (monkeypatch). Assert: exit 70; a crash report file exists in the crash directory; the report contains the traceback and the recent log lines with a tick id; stderr names the report path; the heat pump received `release_all` calls."
+      ],
+      "verification": [
+        "python -m pytest tests/test_errors_end_to_end.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_exit_70_and_crash_report.",
+        "Write test test_report_has_traceback_and_tick_id.",
+        "Write test test_stderr_points_to_report.",
+        "Write test test_release_all_was_called.",
+        "Touch only: tests/test_errors_end_to_end.py.",
+        "Run python -m pytest tests/test_errors_end_to_end.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Force an unexpected `RuntimeError` inside the tick (monkeypatch). Assert: exit 70; a crash report file exists in the crash directory; the report contains the traceback and the recent log lines with a tick id; stderr names the report path; the heat pump received `release_all` calls."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_errors_end_to_end.py"
+    ],
+    "businessRules": [
+      "Force an unexpected `RuntimeError` inside the tick (monkeypatch). Assert: exit 70; a crash report file exists in the crash directory; the report contains the traceback and the recent log lines with a tick id; stderr names the report path; the heat pump received `release_all` calls."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_errors_end_to_end.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

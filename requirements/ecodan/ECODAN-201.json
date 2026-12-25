@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-201",
+  "type": "task",
+  "summary": "No silent failures: logging",
+  "dependsOn": [
+    "ECODAN-200"
+  ],
+  "description": "Every `except` in `src` re-raises, converts to a specific error, or logs with `logger.warning(..., exc_info=True)` / `logger.exception(...)` using `logging.getLogger(__name__)`. Broad handlers call `logger.exception`. Never log secrets (token, password, URLs containing the token).",
+  "scope": [
+    "Change only: src/ecodan_ctl/runner.py, src/ecodan_ctl/loop.py, src/ecodan_ctl/fsutil.py, tests/test_error_handling.py",
+    "Every `except` in `src` re-raises, converts to a specific error, or logs with `logger.warning(..., exc_info=True)` / `logger.exception(...)` using `logging.getLogger(__name__)`. Broad handlers call `logger.exception`. Never log secrets (token, password, URLs containing the token)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_error_handling.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-201.1",
+      "title": "No silent failures: logging",
+      "summary": "Every `except` in `src` re-raises, converts to a specific error, or logs with `logger.warning(..., exc_info=True)` / `logger.exception(...)` using `logging.getLogger(__name__)`. Broad handlers call `logger.exception`. Never log secrets (token, password, URLs containing the token).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/runner.py",
+        "test": "tests/test_error_handling.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/runner.py, src/ecodan_ctl/loop.py, src/ecodan_ctl/fsutil.py, tests/test_error_handling.py",
+        "Every `except` in `src` re-raises, converts to a specific error, or logs with `logger.warning(..., exc_info=True)` / `logger.exception(...)` using `logging.getLogger(__name__)`. Broad handlers call `logger.exception`. Never log secrets (token, password, URLs containing the token)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_error_handling.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_run_once_failure_is_logged (caplog).",
+        "Write test test_loop_failure_is_logged (caplog).",
+        "Write test test_token_and_password_never_appear_in_logs (caplog with fake secrets).",
+        "Touch only: src/ecodan_ctl/runner.py, src/ecodan_ctl/loop.py, src/ecodan_ctl/fsutil.py, tests/test_error_handling.py.",
+        "Run python -m pytest tests/test_error_handling.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Every `except` in `src` re-raises, converts to a specific error, or logs with `logger.warning(..., exc_info=True)` / `logger.exception(...)` using `logging.getLogger(__name__)`. Broad handlers call `logger.exception`. Never log secrets (token, password, URLs containing the token)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/runner.py",
+      "src/ecodan_ctl/loop.py",
+      "src/ecodan_ctl/fsutil.py"
+    ],
+    "businessRules": [
+      "Every `except` in `src` re-raises, converts to a specific error, or logs with `logger.warning(..., exc_info=True)` / `logger.exception(...)` using `logging.getLogger(__name__)`. Broad handlers call `logger.exception`. Never log secrets (token, password, URLs containing the token)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_error_handling.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-012",
+  "type": "task",
+  "summary": "RingBufferHandler",
+  "dependsOn": [
+    "ECODAN-011"
+  ],
+  "description": "Add `RingBufferHandler(logging.Handler)` keeping the last `capacity` formatted records in a `collections.deque`; `lines() -> list[str]` returns them oldest first. Reason: a crash report can include the log lines just before the crash even if no log file is configured.",
+  "scope": [
+    "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+    "Add `RingBufferHandler(logging.Handler)` keeping the last `capacity` formatted records in a `collections.deque`; `lines() -> list[str]` returns them oldest first.",
+    "Reason: a crash report can include the log lines just before the crash even if no log file is configured."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_log_context.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-012.1",
+      "title": "RingBufferHandler",
+      "summary": "Add `RingBufferHandler(logging.Handler)` keeping the last `capacity` formatted records in a `collections.deque`; `lines() -> list[str]` returns them oldest first.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/log_context.py",
+        "test": "tests/test_log_context.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+        "Add `RingBufferHandler(logging.Handler)` keeping the last `capacity` formatted records in a `collections.deque`; `lines() -> list[str]` returns them oldest first.",
+        "Reason: a crash report can include the log lines just before the crash even if no log file is configured."
+      ],
+      "verification": [
+        "python -m pytest tests/test_log_context.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_keeps_only_last_n_lines.",
+        "Write test test_lines_are_formatted.",
+        "Write test test_order_is_oldest_first.",
+        "Touch only: src/ecodan_ctl/log_context.py, tests/test_log_context.py.",
+        "Run python -m pytest tests/test_log_context.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Reason: a crash report can include the log lines just before the crash even if no log file is configured."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/log_context.py"
+    ],
+    "businessRules": [
+      "Reason: a crash report can include the log lines just before the crash even if no log file is configured."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_log_context.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

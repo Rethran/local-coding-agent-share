@@ -1,0 +1,198 @@
+{
+  "name": "Ecodan Controller",
+  "projectName": "Ecodan Controller",
+  "workspaceRoot": "C:\\Users\\santt\\Desktop\\ecodan-controller",
+  "requirementsDir": "C:\\Users\\santt\\Desktop\\local-coding-agent\\requirements\\ecodan",
+  "taskPrefix": "ECODAN",
+  "defaultModel": "qwen3:8b",
+  "defaultFromId": "ECODAN-001",
+  "defaultToId": "ECODAN-005",
+  "autoPush": false,
+  "implementationPrefixes": [
+    "src/",
+    "tests/",
+    "docs/",
+    "pyproject.toml",
+    ".gitignore",
+    "README.md",
+    "CHANGELOG.md",
+    ".github/"
+  ],
+  "readFileAllowedPrefixes": [
+    "src/",
+    "tests/",
+    "docs/",
+    "pyproject.toml",
+    ".gitignore",
+    "README.md",
+    "CHANGELOG.md",
+    ".github/"
+  ],
+  "readFileAllowedSuffixes": [
+    ".py",
+    ".json",
+    ".md",
+    ".txt",
+    ".toml",
+    ".yml",
+    ".yaml",
+    ".service",
+    ".gitignore",
+    ".xml",
+    ".html"
+  ],
+  "legacyPrefixes": [],
+  "promptGuidance": "Implement exactly the active ECODAN subtask and nothing else. Python 3.11 and pytest. Core, adapters and app modules use the standard library only; only the web modules (api.py, api_models.py, web_server.py) may use FastAPI, pydantic and uvicorn. Prefer pure functions and tiny fixtures. Read the project-conventions knowledge pack first. Never call datetime.now() or time.sleep() in logic; time, sleep, environment and I/O are passed in as parameters. No network and no hardware in tests. Any doubt resolves to Mode.NORMAL. Run the Verify command before finishing. The first human milestone is manual heating and hot-water on/off through the local FastAPI page against the ESP32.",
+  "taskPromptGuidance": [
+    {
+      "from": "ECODAN-001",
+      "to": "ECODAN-003",
+      "guidance": "Skeleton slice: only configuration and metadata files and tiny package files. Architecture is Python 3.11, pytest, FastAPI, uvicorn. No application logic."
+    },
+    {
+      "from": "ECODAN-004",
+      "to": "ECODAN-014",
+      "guidance": "Error foundation slice: small pure helpers used by the whole code base. Secrets are always redacted in error text, log lines and reports. Every error has a code, a clear message, context and (where useful) a hint. Wrapped errors keep the original as __cause__ (raise ... from exc)."
+    },
+    {
+      "from": "ECODAN-015",
+      "to": "ECODAN-036",
+      "guidance": "Heat pump client and ESPHome adapter slice: the client interface, the fake and the ESPHome adapter. HTTP functions and sleep are injected parameters. Never import urllib in esphome.py. Credentials are secrets: never log them. Tests use lambdas, never the network and never real sleeping."
+    },
+    {
+      "from": "ECODAN-037",
+      "to": "ECODAN-069",
+      "guidance": "Web slice (manual control): use FastAPI conventions from the web-conventions knowledge pack. create_app(...) is a factory; dependencies are passed in and kept on app.state; handlers are plain def functions; request and response bodies are pydantic models; errors become JSON {error: {code, message, context, hint}}; tests use fastapi.testclient.TestClient with FakeHeatPump and never contact a real device. The heat pump is controlled only through ManualControl. The token is never logged or returned. After this slice a human can open the local page and press heating or hot-water on/off."
+    },
+    {
+      "from": "ECODAN-070",
+      "to": "ECODAN-075",
+      "guidance": "Price data slice: pure functions in prices.py. All datetimes are timezone-aware. Every PricePoint carries its own slot length (minutes). Do not touch decision logic."
+    },
+    {
+      "from": "ECODAN-076",
+      "to": "ECODAN-085",
+      "guidance": "Decision slice: pure functions, no clients, no files. Build the rules one small function at a time. Compare Decision objects with == (frozen dataclasses). Any doubt resolves to NORMAL."
+    },
+    {
+      "from": "ECODAN-086",
+      "to": "ECODAN-087",
+      "guidance": "Apply logic slice: translate a Mode into client calls and decide when to call. Use only the HeatPumpClient interface and FakeHeatPump. No HTTP and no urllib."
+    },
+    {
+      "from": "ECODAN-088",
+      "to": "ECODAN-100",
+      "guidance": "Orchestration slice: reuse existing functions exactly as they are, add one behaviour per task. After the fail-safe task run_once never raises. Files are written only through atomic_write_text."
+    },
+    {
+      "from": "ECODAN-101",
+      "to": "ECODAN-109",
+      "guidance": "Scenario slice: tests only, built on tests/sim.py, one invariant per task. Change src only if a scenario exposes a real bug, and then make the smallest fix."
+    },
+    {
+      "from": "ECODAN-110",
+      "to": "ECODAN-119",
+      "guidance": "Price source slice: parsing is pure; I/O is injected. The ENTSO-E token is a secret and never appears in logs or exception text."
+    },
+    {
+      "from": "ECODAN-120",
+      "to": "ECODAN-125",
+      "guidance": "Cache and tariff slice: decorators around PriceSource; each wrapper has load() and nothing else. Use zoneinfo for local time."
+    },
+    {
+      "from": "ECODAN-126",
+      "to": "ECODAN-128",
+      "guidance": "Config slice: pure parsing of dictionaries into frozen dataclasses. Unknown keys are errors."
+    },
+    {
+      "from": "ECODAN-129",
+      "to": "ECODAN-137",
+      "guidance": "CLI and environment slice: argparse only (no wiring yet). Environment functions take a mapping parameter and never read os.environ themselves. Secrets never appear in messages."
+    },
+    {
+      "from": "ECODAN-138",
+      "to": "ECODAN-158",
+      "guidance": "Wiring slice: one feature per task, keep main readable. Use injected dependencies (now, environ, http functions, sleep) so tests never touch the network, the clock or the environment."
+    },
+    {
+      "from": "ECODAN-159",
+      "to": "ECODAN-174",
+      "guidance": "Error boundary slice: known errors become one friendly line plus an exit code; unexpected errors leave evidence (traceback in the log, crash report file, tick id, recent log lines). Nothing here may swallow an error silently."
+    },
+    {
+      "from": "ECODAN-175",
+      "to": "ECODAN-179",
+      "guidance": "Verification slice: write tests that scan the source with ast and pathlib. Use ast, not regex over code. If a rule finds a violation, fix src; never weaken or delete a rule."
+    },
+    {
+      "from": "ECODAN-180",
+      "to": "ECODAN-210",
+      "guidance": "Refactoring slice: behaviour-preserving, one refactor per task. Existing tests must keep passing; edit test code only for renamed imports or constants. Targets: functions at most 25 lines, at most 4 parameters, no duplicated code, depend on ports not concrete classes."
+    },
+    {
+      "from": "ECODAN-211",
+      "to": "ECODAN-223",
+      "guidance": "Quality gate slice: write the gate test, run it, then fix the smallest violations in src. Never relax thresholds or skip rules."
+    },
+    {
+      "from": "ECODAN-224",
+      "to": "ECODAN-236",
+      "guidance": "Documentation slice: write only facts that exist in the code (real flags, real file names). Tests check headings, flags and links. Do not change src in these tasks."
+    },
+    {
+      "from": "ECODAN-237",
+      "to": "ECODAN-237",
+      "guidance": "Final gate slice: run everything once and report the result. Fix only real violations."
+    }
+  ],
+  "knowledgePacks": [
+    {
+      "id": "controller-rules",
+      "from": "ECODAN-076",
+      "to": "ECODAN-237",
+      "path": "knowledge/controller-rules.md"
+    },
+    {
+      "id": "ecodan-esphome-rest",
+      "from": "ECODAN-019",
+      "to": "ECODAN-237",
+      "path": "knowledge/ecodan-esphome-rest.md"
+    },
+    {
+      "id": "entsoe-day-ahead",
+      "from": "ECODAN-111",
+      "to": "ECODAN-118",
+      "path": "knowledge/entsoe-day-ahead.md"
+    },
+    {
+      "id": "ops-and-security",
+      "from": "ECODAN-022",
+      "to": "ECODAN-237",
+      "path": "knowledge/ops-and-security.md"
+    },
+    {
+      "id": "project-conventions",
+      "from": "ECODAN-001",
+      "to": "ECODAN-237",
+      "path": "knowledge/project-conventions.md"
+    },
+    {
+      "id": "web-conventions",
+      "from": "ECODAN-037",
+      "to": "ECODAN-237",
+      "path": "knowledge/web-conventions.md"
+    },
+    {
+      "id": "error-handling",
+      "from": "ECODAN-004",
+      "to": "ECODAN-237",
+      "path": "knowledge/error-handling.md"
+    },
+    {
+      "id": "clean-code-rules",
+      "from": "ECODAN-180",
+      "to": "ECODAN-237",
+      "path": "knowledge/clean-code-rules.md"
+    }
+  ]
+}

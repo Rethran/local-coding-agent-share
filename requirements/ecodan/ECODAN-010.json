@@ -1,0 +1,71 @@
+{
+  "id": "ECODAN-010",
+  "type": "task",
+  "summary": "Tick id and tick scope",
+  "dependsOn": [
+    "ECODAN-009"
+  ],
+  "description": "Add `new_tick_id(now: datetime, counter: int) -> str` returning `YYYYMMDDTHHMMSSZ-0001` style ids (UTC, counter zero-padded to 4). Add a `contextvars.ContextVar` and `current_tick_id() -> str` (default `\"-\"`), and a context manager `tick_scope(tick_id: str)` that sets the id and restores the previous one on exit (also after an exception). Reason: every log line of one tick can be found with one search.",
+  "scope": [
+    "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+    "Add `new_tick_id(now: datetime, counter: int) -> str` returning `YYYYMMDDTHHMMSSZ-0001` style ids (UTC, counter zero-padded to 4).",
+    "Add a `contextvars.ContextVar` and `current_tick_id() -> str` (default `\"-\"`), and a context manager `tick_scope(tick_id: str)` that sets the id and restores the previous one on exit (also after an exception).",
+    "Reason: every log line of one tick can be found with one search."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_log_context.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-010.1",
+      "title": "Tick id and tick scope",
+      "summary": "Add `new_tick_id(now: datetime, counter: int) -> str` returning `YYYYMMDDTHHMMSSZ-0001` style ids (UTC, counter zero-padded to 4).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/log_context.py",
+        "test": "tests/test_log_context.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+        "Add `new_tick_id(now: datetime, counter: int) -> str` returning `YYYYMMDDTHHMMSSZ-0001` style ids (UTC, counter zero-padded to 4).",
+        "Add a `contextvars.ContextVar` and `current_tick_id() -> str` (default `\"-\"`), and a context manager `tick_scope(tick_id: str)` that sets the id and restores the previous one on exit (also after an exception).",
+        "Reason: every log line of one tick can be found with one search."
+      ],
+      "verification": [
+        "python -m pytest tests/test_log_context.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_id_format.",
+        "Write test test_default_is_dash.",
+        "Write test test_scope_sets_and_restores.",
+        "Write test test_scope_restores_after_exception.",
+        "Write test test_nested_scopes.",
+        "Touch only: src/ecodan_ctl/log_context.py, tests/test_log_context.py.",
+        "Run python -m pytest tests/test_log_context.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Reason: every log line of one tick can be found with one search."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/log_context.py"
+    ],
+    "businessRules": [
+      "Reason: every log line of one tick can be found with one search."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_log_context.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

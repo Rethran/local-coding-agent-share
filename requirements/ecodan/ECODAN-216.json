@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-216",
+  "type": "task",
+  "summary": "Gate: defaults and dead code",
+  "dependsOn": [
+    "ECODAN-215"
+  ],
+  "description": "`ast` tests: no mutable default arguments (list, dict or set literals or calls); no commented-out code (a comment line that parses as a Python statement containing `=` or `(`); no function whose only statement is `pass`. If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule.",
+  "scope": [
+    "Change only: tests/test_code_quality.py",
+    "`ast` tests: no mutable default arguments (list, dict or set literals or calls); no commented-out code (a comment line that parses as a Python statement containing `=` or `(`); no function whose only statement is `pass`.",
+    "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_code_quality.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-216.1",
+      "title": "Gate: defaults and dead code",
+      "summary": "`ast` tests: no mutable default arguments (list, dict or set literals or calls); no commented-out code (a comment line that parses as a Python statement containing `=` or `(`); no function whose only statement is `pass`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_code_quality.py",
+        "test": "tests/test_code_quality.py"
+      },
+      "scope": [
+        "Change only: tests/test_code_quality.py",
+        "`ast` tests: no mutable default arguments (list, dict or set literals or calls); no commented-out code (a comment line that parses as a Python statement containing `=` or `(`); no function whose only statement is `pass`.",
+        "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+      ],
+      "verification": [
+        "python -m pytest tests/test_code_quality.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_no_mutable_defaults.",
+        "Write test test_no_commented_out_code.",
+        "Write test test_no_pass_only_functions.",
+        "Touch only: tests/test_code_quality.py.",
+        "Run python -m pytest tests/test_code_quality.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "`ast` tests: no mutable default arguments (list, dict or set literals or calls); no commented-out code (a comment line that parses as a Python statement containing `=` or `(`); no function whose only statement is `pass`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_code_quality.py"
+    ],
+    "businessRules": [
+      "`ast` tests: no mutable default arguments (list, dict or set literals or calls); no commented-out code (a comment line that parses as a Python statement containing `=` or `(`); no function whose only statement is `pass`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_code_quality.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

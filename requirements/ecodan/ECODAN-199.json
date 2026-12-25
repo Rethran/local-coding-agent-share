@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-199",
+  "type": "task",
+  "summary": "Depend on the narrowest port: runner",
+  "dependsOn": [
+    "ECODAN-198"
+  ],
+  "description": "`run_once` takes `HeatPumpClient`, `StateRepository`; `FilePriceSource`, `EntsoePriceSource`, `CachedPriceSource`, `TariffPriceSource` satisfy `PriceSource`. Change type hints only. Behaviour-preserving refactor: all existing tests must still pass. Only edit test code for renamed imports or constants.",
+  "scope": [
+    "Change only: src/ecodan_ctl/runner.py, src/ecodan_ctl/context.py, tests/test_ports.py",
+    "`run_once` takes `HeatPumpClient`, `StateRepository`; `FilePriceSource`, `EntsoePriceSource`, `CachedPriceSource`, `TariffPriceSource` satisfy `PriceSource`. Change type hints only.",
+    "Behaviour-preserving refactor: all existing tests must still pass. Only edit test code for renamed imports or constants."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_ports.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-199.1",
+      "title": "Depend on the narrowest port: runner",
+      "summary": "`run_once` takes `HeatPumpClient`, `StateRepository`; `FilePriceSource`, `EntsoePriceSource`, `CachedPriceSource`, `TariffPriceSource` satisfy `PriceSource`. Change type hints only.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/runner.py",
+        "test": "tests/test_ports.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/runner.py, src/ecodan_ctl/context.py, tests/test_ports.py",
+        "`run_once` takes `HeatPumpClient`, `StateRepository`; `FilePriceSource`, `EntsoePriceSource`, `CachedPriceSource`, `TariffPriceSource` satisfy `PriceSource`. Change type hints only.",
+        "Behaviour-preserving refactor: all existing tests must still pass. Only edit test code for renamed imports or constants."
+      ],
+      "verification": [
+        "python -m pytest tests/test_ports.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_run_once_accepts_custom_store (a tiny in-memory class).",
+        "Write test test_all_price_sources_have_load.",
+        "Touch only: src/ecodan_ctl/runner.py, src/ecodan_ctl/context.py, tests/test_ports.py.",
+        "Run python -m pytest tests/test_ports.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "`run_once` takes `HeatPumpClient`, `StateRepository`; `FilePriceSource`, `EntsoePriceSource`, `CachedPriceSource`, `TariffPriceSource` satisfy `PriceSource`. Change type hints only."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/runner.py",
+      "src/ecodan_ctl/context.py"
+    ],
+    "businessRules": [
+      "`run_once` takes `HeatPumpClient`, `StateRepository`; `FilePriceSource`, `EntsoePriceSource`, `CachedPriceSource`, `TariffPriceSource` satisfy `PriceSource`. Change type hints only."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_ports.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

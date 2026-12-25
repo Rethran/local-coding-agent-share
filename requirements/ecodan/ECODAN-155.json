@@ -1,0 +1,64 @@
+{
+  "id": "ECODAN-155",
+  "type": "task",
+  "summary": "main: tariff wrapper",
+  "dependsOn": [
+    "ECODAN-154"
+  ],
+  "description": "Wrap the chosen price source in `TariffPriceSource(source, app.tariff)` so decisions use the real cost (default config is an identity).",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+    "Wrap the chosen price source in `TariffPriceSource(source, app.tariff)` so decisions use the real cost (default config is an identity)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-155.1",
+      "title": "main: tariff wrapper",
+      "summary": "Wrap the chosen price source in `TariffPriceSource(source, app.tariff)` so decisions use the real cost (default config is an identity).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+        "Wrap the chosen price source in `TariffPriceSource(source, app.tariff)` so decisions use the real cost (default config is an identity)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_tariff_changes_which_slot_is_expensive.",
+        "Write test test_default_tariff_changes_nothing.",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Wrap the chosen price source in `TariffPriceSource(source, app.tariff)` so decisions use the real cost (default config is an identity)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "Wrap the chosen price source in `TariffPriceSource(source, app.tariff)` so decisions use the real cost (default config is an identity)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

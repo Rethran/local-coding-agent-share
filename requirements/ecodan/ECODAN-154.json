@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-154",
+  "type": "task",
+  "summary": "main: ESP32 credentials",
+  "dependsOn": [
+    "ECODAN-153"
+  ],
+  "description": "Call `read_esp_credentials(os.environ)`; when present pass `basic_auth_headers(user, password)` as `EsphomeSettings.headers`. A `ConfigError` propagates to the boundary. Add an injectable `environ` to `main` (already present from the ENTSO-E task).",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+    "Call `read_esp_credentials(os.environ)`; when present pass `basic_auth_headers(user, password)` as `EsphomeSettings.headers`. A `ConfigError` propagates to the boundary.",
+    "Add an injectable `environ` to `main` (already present from the ENTSO-E task)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-154.1",
+      "title": "main: ESP32 credentials",
+      "summary": "Call `read_esp_credentials(os.environ)`; when present pass `basic_auth_headers(user, password)` as `EsphomeSettings.headers`. A `ConfigError` propagates to the boundary.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+        "Call `read_esp_credentials(os.environ)`; when present pass `basic_auth_headers(user, password)` as `EsphomeSettings.headers`. A `ConfigError` propagates to the boundary.",
+        "Add an injectable `environ` to `main` (already present from the ENTSO-E task)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_credentials_become_authorization_header.",
+        "Write test test_no_credentials_means_no_headers.",
+        "Write test test_partial_credentials_raise_config_error.",
+        "Write test test_password_not_in_output.",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Call `read_esp_credentials(os.environ)`; when present pass `basic_auth_headers(user, password)` as `EsphomeSettings.headers`. A `ConfigError` propagates to the boundary."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "Call `read_esp_credentials(os.environ)`; when present pass `basic_auth_headers(user, password)` as `EsphomeSettings.headers`. A `ConfigError` propagates to the boundary."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

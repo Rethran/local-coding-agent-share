@@ -1,0 +1,63 @@
+{
+  "id": "ECODAN-102",
+  "type": "task",
+  "summary": "Scenario: block never exceeds max_block_minutes",
+  "dependsOn": [
+    "ECODAN-101"
+  ],
+  "description": "Using `simulate` over 24 hours, compute the longest continuous run of BLOCK ticks in minutes and assert it is at most `config.max_block_minutes`.",
+  "scope": [
+    "Change only: tests/test_sim_max_block.py",
+    "Using `simulate` over 24 hours, compute the longest continuous run of BLOCK ticks in minutes and assert it is at most `config.max_block_minutes`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_sim_max_block.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-102.1",
+      "title": "Scenario: block never exceeds max_block_minutes",
+      "summary": "Using `simulate` over 24 hours, compute the longest continuous run of BLOCK ticks in minutes and assert it is at most `config.max_block_minutes`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_sim_max_block.py",
+        "test": "tests/test_sim_max_block.py"
+      },
+      "scope": [
+        "Change only: tests/test_sim_max_block.py",
+        "Using `simulate` over 24 hours, compute the longest continuous run of BLOCK ticks in minutes and assert it is at most `config.max_block_minutes`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_sim_max_block.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_longest_block_run_is_within_limit.",
+        "Touch only: tests/test_sim_max_block.py.",
+        "Run python -m pytest tests/test_sim_max_block.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Using `simulate` over 24 hours, compute the longest continuous run of BLOCK ticks in minutes and assert it is at most `config.max_block_minutes`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_sim_max_block.py"
+    ],
+    "businessRules": [
+      "Using `simulate` over 24 hours, compute the longest continuous run of BLOCK ticks in minutes and assert it is at most `config.max_block_minutes`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_sim_max_block.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

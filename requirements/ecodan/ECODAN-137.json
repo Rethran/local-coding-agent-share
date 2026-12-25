@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-137",
+  "type": "task",
+  "summary": "check_device",
+  "dependsOn": [
+    "ECODAN-136"
+  ],
+  "description": "Add `check_device(client, names: EntityNames) -> list[str]` that calls `client.read_state()` and `client.read_switches()` and returns one problem string per `None` field, for example `\"dhw_temp unreadable (entity 'DHW Temperature')\"` or `\"prohibit_dhw switch unreadable (entity 'Prohibit DHW')\"`. Empty list means OK. It never calls a write method.",
+  "scope": [
+    "Change only: src/ecodan_ctl/diagnostics.py, tests/test_diagnostics.py",
+    "Add `check_device(client, names: EntityNames) -> list[str]` that calls `client.read_state()` and `client.read_switches()` and returns one problem string per `None` field, for example `\"dhw_temp unreadable (entity 'DHW Temperature')\"` or `\"prohibit_dhw switch unreadable (entity 'Prohibit DHW')\"`. Empty list means OK. It never calls a write method."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_diagnostics.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-137.1",
+      "title": "check_device",
+      "summary": "Add `check_device(client, names: EntityNames) -> list[str]` that calls `client.read_state()` and `client.read_switches()` and returns one problem string per `None` field, for example `\"dhw_temp unreadable (entity 'DHW Temperature')\"` or `\"prohibit_dhw switch unreadable (entity 'Prohibit DHW')\"`. Empty list means OK. It never calls a write method.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/diagnostics.py",
+        "test": "tests/test_diagnostics.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/diagnostics.py, tests/test_diagnostics.py",
+        "Add `check_device(client, names: EntityNames) -> list[str]` that calls `client.read_state()` and `client.read_switches()` and returns one problem string per `None` field, for example `\"dhw_temp unreadable (entity 'DHW Temperature')\"` or `\"prohibit_dhw switch unreadable (entity 'Prohibit DHW')\"`. Empty list means OK. It never calls a write method."
+      ],
+      "verification": [
+        "python -m pytest tests/test_diagnostics.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_all_fields_present_gives_no_problems.",
+        "Write test test_missing_sensor_is_reported_with_entity_name.",
+        "Write test test_missing_switch_is_reported_with_entity_name.",
+        "Write test test_makes_no_write_calls (FakeHeatPump.calls only contains read_state and read_switches).",
+        "Touch only: src/ecodan_ctl/diagnostics.py, tests/test_diagnostics.py.",
+        "Run python -m pytest tests/test_diagnostics.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `check_device(client, names: EntityNames) -> list[str]` that calls `client.read_state()` and `client.read_switches()` and returns one problem string per `None` field, for example `\"dhw_temp unreadable (entity 'DHW Temperature')\"` or `\"prohibit_dhw switch unreadable (entity 'Prohibit DHW')\"`. Empty list means OK. It never calls a write method."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/diagnostics.py"
+    ],
+    "businessRules": [
+      "Add `check_device(client, names: EntityNames) -> list[str]` that calls `client.read_state()` and `client.read_switches()` and returns one problem string per `None` field, for example `\"dhw_temp unreadable (entity 'DHW Temperature')\"` or `\"prohibit_dhw switch unreadable (entity 'Prohibit DHW')\"`. Empty list means OK. It never calls a write method."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_diagnostics.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

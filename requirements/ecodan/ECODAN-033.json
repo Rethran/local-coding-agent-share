@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-033",
+  "type": "task",
+  "summary": "DryRunClient",
+  "dependsOn": [
+    "ECODAN-032"
+  ],
+  "description": "Create `DryRunClient(inner: HeatPumpClient, log: list[str])`. `read_state` and `read_switches` delegate to `inner`. All write methods do NOT call `inner`; they append a line like `\"DRY-RUN set_prohibit_dhw(True)\"` or `\"DRY-RUN force_dhw()\"` to `log` (and write the same line with `logger.info`).",
+  "scope": [
+    "Change only: src/ecodan_ctl/dryrun.py, tests/test_dryrun.py",
+    "Create `DryRunClient(inner: HeatPumpClient, log: list[str])`.",
+    "`read_state` and `read_switches` delegate to `inner`. All write methods do NOT call `inner`; they append a line like `\"DRY-RUN set_prohibit_dhw(True)\"` or `\"DRY-RUN force_dhw()\"` to `log` (and write the same line with `logger.info`)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_dryrun.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-033.1",
+      "title": "DryRunClient",
+      "summary": "Create `DryRunClient(inner: HeatPumpClient, log: list[str])`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/dryrun.py",
+        "test": "tests/test_dryrun.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/dryrun.py, tests/test_dryrun.py",
+        "Create `DryRunClient(inner: HeatPumpClient, log: list[str])`.",
+        "`read_state` and `read_switches` delegate to `inner`. All write methods do NOT call `inner`; they append a line like `\"DRY-RUN set_prohibit_dhw(True)\"` or `\"DRY-RUN force_dhw()\"` to `log` (and write the same line with `logger.info`)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_dryrun.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_read_state_delegates.",
+        "Write test test_read_switches_delegates.",
+        "Write test test_writes_are_logged_not_sent (inner is FakeHeatPump, assert inner.calls has no writes).",
+        "Write test test_log_lines_format.",
+        "Touch only: src/ecodan_ctl/dryrun.py, tests/test_dryrun.py.",
+        "Run python -m pytest tests/test_dryrun.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `DryRunClient(inner: HeatPumpClient, log: list[str])`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/dryrun.py"
+    ],
+    "businessRules": [
+      "Create `DryRunClient(inner: HeatPumpClient, log: list[str])`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_dryrun.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

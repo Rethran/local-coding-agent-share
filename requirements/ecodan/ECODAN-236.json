@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-236",
+  "type": "task",
+  "summary": "Contract tests with real device answers",
+  "dependsOn": [
+    "ECODAN-235"
+  ],
+  "description": "Create `tests/fixtures/README.md` explaining how to record real ESPHome answers (`curl` examples with `--user`) into files named `sensor_<name>.json`. Write `tests/test_esphome_contract.py`: for every `tests/fixtures/sensor_*.json` assert `parse_sensor_value` returns a float. When no fixture exists the test is skipped with a message that points to the README.",
+  "scope": [
+    "Change only: tests/fixtures/README.md, tests/test_esphome_contract.py",
+    "Create `tests/fixtures/README.md` explaining how to record real ESPHome answers (`curl` examples with `--user`) into files named `sensor_<name>.json`.",
+    "Write `tests/test_esphome_contract.py`: for every `tests/fixtures/sensor_*.json` assert `parse_sensor_value` returns a float. When no fixture exists the test is skipped with a message that points to the README."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome_contract.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-236.1",
+      "title": "Contract tests with real device answers",
+      "summary": "Create `tests/fixtures/README.md` explaining how to record real ESPHome answers (`curl` examples with `--user`) into files named `sensor_<name>.json`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/fixtures/README.md",
+        "test": "tests/test_esphome_contract.py"
+      },
+      "scope": [
+        "Change only: tests/fixtures/README.md, tests/test_esphome_contract.py",
+        "Create `tests/fixtures/README.md` explaining how to record real ESPHome answers (`curl` examples with `--user`) into files named `sensor_<name>.json`.",
+        "Write `tests/test_esphome_contract.py`: for every `tests/fixtures/sensor_*.json` assert `parse_sensor_value` returns a float. When no fixture exists the test is skipped with a message that points to the README."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome_contract.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_all_recorded_sensor_fixtures_parse.",
+        "Write test test_skips_when_no_fixtures_exist.",
+        "Touch only: tests/fixtures/README.md, tests/test_esphome_contract.py.",
+        "Run python -m pytest tests/test_esphome_contract.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `tests/fixtures/README.md` explaining how to record real ESPHome answers (`curl` examples with `--user`) into files named `sensor_<name>.json`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/fixtures/README.md"
+    ],
+    "businessRules": [
+      "Create `tests/fixtures/README.md` explaining how to record real ESPHome answers (`curl` examples with `--user`) into files named `sensor_<name>.json`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome_contract.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

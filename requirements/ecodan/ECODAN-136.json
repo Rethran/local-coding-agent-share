@@ -1,0 +1,72 @@
+{
+  "id": "ECODAN-136",
+  "type": "task",
+  "summary": "setup_logging",
+  "dependsOn": [
+    "ECODAN-135"
+  ],
+  "description": "Add `RING_CAPACITY = 200`, `LOG_MAX_BYTES = 1_000_000`, `LOG_BACKUP_COUNT = 3` and `setup_logging(path: str | None, level: int = logging.INFO, secrets: Iterable[str] = ()) -> RingBufferHandler` for the logger named `ecodan_ctl`. Handlers: a stream handler, a `RotatingFileHandler` when `path` is given, and a `RingBufferHandler`. All use `LOG_FORMAT`; every handler gets a `TickIdFilter` and a `SecretRedactingFilter(secrets)`. Return the ring buffer handler. Calling it twice must not duplicate handlers.",
+  "scope": [
+    "Change only: src/ecodan_ctl/logging_setup.py, tests/test_logging_setup.py",
+    "Add `RING_CAPACITY = 200`, `LOG_MAX_BYTES = 1_000_000`, `LOG_BACKUP_COUNT = 3` and `setup_logging(path: str | None, level: int = logging.INFO, secrets: Iterable[str] = ()) -> RingBufferHandler` for the logger named `ecodan_ctl`.",
+    "Handlers: a stream handler, a `RotatingFileHandler` when `path` is given, and a `RingBufferHandler`. All use `LOG_FORMAT`; every handler gets a `TickIdFilter` and a `SecretRedactingFilter(secrets)`. Return the ring buffer handler.",
+    "Calling it twice must not duplicate handlers."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_logging_setup.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-136.1",
+      "title": "setup_logging",
+      "summary": "Add `RING_CAPACITY = 200`, `LOG_MAX_BYTES = 1_000_000`, `LOG_BACKUP_COUNT = 3` and `setup_logging(path: str | None, level: int = logging.INFO, secrets: Iterable[str] = ()) -> RingBufferHandler` for the logger named `ecodan_ctl`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/logging_setup.py",
+        "test": "tests/test_logging_setup.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/logging_setup.py, tests/test_logging_setup.py",
+        "Add `RING_CAPACITY = 200`, `LOG_MAX_BYTES = 1_000_000`, `LOG_BACKUP_COUNT = 3` and `setup_logging(path: str | None, level: int = logging.INFO, secrets: Iterable[str] = ()) -> RingBufferHandler` for the logger named `ecodan_ctl`.",
+        "Handlers: a stream handler, a `RotatingFileHandler` when `path` is given, and a `RingBufferHandler`. All use `LOG_FORMAT`; every handler gets a `TickIdFilter` and a `SecretRedactingFilter(secrets)`. Return the ring buffer handler.",
+        "Calling it twice must not duplicate handlers."
+      ],
+      "verification": [
+        "python -m pytest tests/test_logging_setup.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_file_handler_is_added.",
+        "Write test test_second_call_does_not_duplicate_handlers.",
+        "Write test test_no_path_means_stream_only.",
+        "Write test test_lines_contain_tick_id.",
+        "Write test test_secret_is_redacted_in_file.",
+        "Write test test_ring_buffer_collects_lines.",
+        "Touch only: src/ecodan_ctl/logging_setup.py, tests/test_logging_setup.py.",
+        "Run python -m pytest tests/test_logging_setup.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `RING_CAPACITY = 200`, `LOG_MAX_BYTES = 1_000_000`, `LOG_BACKUP_COUNT = 3` and `setup_logging(path: str | None, level: int = logging.INFO, secrets: Iterable[str] = ()) -> RingBufferHandler` for the logger named `ecodan_ctl`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/logging_setup.py"
+    ],
+    "businessRules": [
+      "Add `RING_CAPACITY = 200`, `LOG_MAX_BYTES = 1_000_000`, `LOG_BACKUP_COUNT = 3` and `setup_logging(path: str | None, level: int = logging.INFO, secrets: Iterable[str] = ()) -> RingBufferHandler` for the logger named `ecodan_ctl`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_logging_setup.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

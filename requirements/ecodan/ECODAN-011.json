@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-011",
+  "type": "task",
+  "summary": "Logging filter for the tick id and the log format",
+  "dependsOn": [
+    "ECODAN-010"
+  ],
+  "description": "Add `LOG_FORMAT = \"%(asctime)s %(levelname)s %(name)s [%(tick_id)s] %(message)s\"` and `TickIdFilter(logging.Filter)` whose `filter` sets `record.tick_id = current_tick_id()` and returns True.",
+  "scope": [
+    "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+    "Add `LOG_FORMAT = \"%(asctime)s %(levelname)s %(name)s [%(tick_id)s] %(message)s\"` and `TickIdFilter(logging.Filter)` whose `filter` sets `record.tick_id = current_tick_id()` and returns True."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_log_context.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-011.1",
+      "title": "Logging filter for the tick id and the log format",
+      "summary": "Add `LOG_FORMAT = \"%(asctime)s %(levelname)s %(name)s [%(tick_id)s] %(message)s\"` and `TickIdFilter(logging.Filter)` whose `filter` sets `record.tick_id = current_tick_id()` and returns True.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/log_context.py",
+        "test": "tests/test_log_context.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/log_context.py, tests/test_log_context.py",
+        "Add `LOG_FORMAT = \"%(asctime)s %(levelname)s %(name)s [%(tick_id)s] %(message)s\"` and `TickIdFilter(logging.Filter)` whose `filter` sets `record.tick_id = current_tick_id()` and returns True."
+      ],
+      "verification": [
+        "python -m pytest tests/test_log_context.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_filter_adds_tick_id_to_record.",
+        "Write test test_formatted_line_contains_tick_id.",
+        "Write test test_filter_always_passes.",
+        "Touch only: src/ecodan_ctl/log_context.py, tests/test_log_context.py.",
+        "Run python -m pytest tests/test_log_context.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `LOG_FORMAT = \"%(asctime)s %(levelname)s %(name)s [%(tick_id)s] %(message)s\"` and `TickIdFilter(logging.Filter)` whose `filter` sets `record.tick_id = current_tick_id()` and returns True."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/log_context.py"
+    ],
+    "businessRules": [
+      "Add `LOG_FORMAT = \"%(asctime)s %(levelname)s %(name)s [%(tick_id)s] %(message)s\"` and `TickIdFilter(logging.Filter)` whose `filter` sets `record.tick_id = current_tick_id()` and returns True."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_log_context.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

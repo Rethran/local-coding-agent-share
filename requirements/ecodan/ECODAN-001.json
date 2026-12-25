@@ -1,0 +1,90 @@
+{
+  "id": "ECODAN-001",
+  "type": "task",
+  "summary": "pyproject.toml with tool settings and architecture conventions",
+  "dependsOn": [],
+  "description": "Record the project architecture in pyproject.toml before any source code exists. Language is Python 3.11. Tests use pytest. Runtime dependencies are FastAPI, uvicorn, and tzdata on Windows. The package is ecodan_ctl under src/. Layers are core, adapters, app, and web. Only the web modules api.py, api_models.py, and web_server.py may import FastAPI, pydantic, or uvicorn. Core, adapters, and app use the standard library only. The heat pump is reached through an ESP32 on CN105 running ESPHome HTTP, not through relays. Manual control is a local FastAPI app plus one static HTML page with on/off buttons. There is no npm, React, or separate frontend build. `[build-system]` requires `[\"setuptools>=68\"]`, backend `setuptools.build_meta`; `[tool.setuptools.packages.find] where = [\"src\"]`; `[tool.setuptools.package-data] ecodan_ctl = [\"static/*.html\"]`. Create `pyproject.toml`: `[project]` name `ecodan-controller`, version `0.1.0`, `requires-python = \">=3.11\"`, `dependencies = [\"fastapi>=0.110\", \"uvicorn>=0.29\", \"tzdata; sys_platform == 'win32'\"]`. `[project.optional-dependencies] dev = [\"pytest\", \"pytest-cov\", \"ruff\", \"mypy\", \"httpx\"]` and `ui = [\"playwright\"]`. `[tool.pytest.ini_options]` with `testpaths = [\"tests\"]` and `pythonpath = [\"src\", \".\"]`. `[tool.ruff]` line-length 100, target-version `py311`; `[tool.ruff.lint] select = [\"E\", \"F\", \"I\", \"B\", \"SIM\", \"C90\", \"BLE\", \"TRY201\", \"TRY400\"]`; `[tool.ruff.lint.mccabe] max-complexity = 8`. (`B904` is part of `B`: raising inside `except` needs `from`; `BLE` flags blind excepts.) `[tool.mypy] strict = true`, `files = [\"src\"]`; `[tool.coverage.report] fail_under = 90`.",
+  "scope": [
+    "Change only: pyproject.toml, tests/test_repo_files.py",
+    "Declare Python 3.11, FastAPI, uvicorn, tzdata on Windows, pytest, and httpx in pyproject.toml",
+    "`[build-system]` requires `[\"setuptools>=68\"]`, backend `setuptools.build_meta`; `[tool.setuptools.packages.find] where = [\"src\"]`; `[tool.setuptools.package-data] ecodan_ctl = [\"static/*.html\"]`.",
+    "Create `pyproject.toml`: `[project]` name `ecodan-controller`, version `0.1.0`, `requires-python = \">=3.11\"`, `dependencies = [\"fastapi>=0.110\", \"uvicorn>=0.29\", \"tzdata; sys_platform == 'win32'\"]`.",
+    "`[project.optional-dependencies] dev = [\"pytest\", \"pytest-cov\", \"ruff\", \"mypy\", \"httpx\"]` and `ui = [\"playwright\"]`.",
+    "`[tool.pytest.ini_options]` with `testpaths = [\"tests\"]` and `pythonpath = [\"src\", \".\"]`.",
+    "`[tool.ruff]` line-length 100, target-version `py311`; `[tool.ruff.lint] select = [\"E\", \"F\", \"I\", \"B\", \"SIM\", \"C90\", \"BLE\", \"TRY201\", \"TRY400\"]`; `[tool.ruff.lint.mccabe] max-complexity = 8`. (`B904` is part of `B`: raising inside `except` needs `from`; `BLE` flags blind excepts.)",
+    "`[tool.mypy] strict = true`, `files = [\"src\"]`; `[tool.coverage.report] fail_under = 90`."
+  ],
+  "acceptanceCriteria": "pyproject.toml declares Python >=3.11, fastapi, uvicorn, tzdata on Windows, pytest, and httpx. Package data includes static HTML. The verify command passes. Only pyproject.toml and tests/test_repo_files.py were changed. No source modules exist yet.",
+  "constraints": [
+    "Do not create any source code yet.",
+    "Do not add npm, React, Django, Flask, or a second web framework.",
+    "Do not add runtime dependencies beyond fastapi, uvicorn, and tzdata on Windows."
+  ],
+  "workerGuidance": [
+    "Architecture: Python 3.11, pytest, FastAPI + pydantic + uvicorn for the local manual-control page only.",
+    "Package layout: src/ecodan_ctl, tests/, docs/, static page at src/ecodan_ctl/static/index.html.",
+    "Layers: core, adapters, app, web. Imports point inward. Only api.py, api_models.py, and web_server.py may import FastAPI, pydantic, or uvicorn.",
+    "The physical heat pump is controlled through ESPHome HTTP on the ESP32. Tests never call the real device.",
+    "This task writes pyproject.toml and its tests only. Do not create package modules, the API, or the HTML page yet."
+  ],
+  "verification": [
+    "python -m pytest tests/test_repo_files.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-001.1",
+      "title": "pyproject.toml with tool settings",
+      "summary": "Create pyproject.toml for Python 3.11, FastAPI, uvicorn, pytest, and the tool settings. No source code yet.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "pyproject.toml",
+        "test": "tests/test_repo_files.py"
+      },
+      "scope": [
+        "Change only: pyproject.toml, tests/test_repo_files.py",
+        "`[build-system]` requires `[\"setuptools>=68\"]`, backend `setuptools.build_meta`; `[tool.setuptools.packages.find] where = [\"src\"]`; `[tool.setuptools.package-data] ecodan_ctl = [\"static/*.html\"]`.",
+        "Create `pyproject.toml`: `[project]` name `ecodan-controller`, version `0.1.0`, `requires-python = \">=3.11\"`, `dependencies = [\"fastapi>=0.110\", \"uvicorn>=0.29\", \"tzdata; sys_platform == 'win32'\"]`.",
+        "`[project.optional-dependencies] dev = [\"pytest\", \"pytest-cov\", \"ruff\", \"mypy\", \"httpx\"]` and `ui = [\"playwright\"]`.",
+        "`[tool.pytest.ini_options]` with `testpaths = [\"tests\"]` and `pythonpath = [\"src\", \".\"]`.",
+        "`[tool.ruff]` line-length 100, target-version `py311`; `[tool.ruff.lint] select = [\"E\", \"F\", \"I\", \"B\", \"SIM\", \"C90\", \"BLE\", \"TRY201\", \"TRY400\"]`; `[tool.ruff.lint.mccabe] max-complexity = 8`. (`B904` is part of `B`: raising inside `except` needs `from`; `BLE` flags blind excepts.)",
+        "`[tool.mypy] strict = true`, `files = [\"src\"]`; `[tool.coverage.report] fail_under = 90`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_repo_files.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_project_metadata (parse with `tomllib`).",
+        "Write test test_runtime_and_dev_dependencies_listed.",
+        "Write test test_package_data_includes_static_html.",
+        "Write test test_tool_sections_exist.",
+        "Touch only: pyproject.toml, tests/test_repo_files.py.",
+        "Do not create src/ecodan_ctl modules, FastAPI routes, or index.html in this task.",
+        "Run python -m pytest tests/test_repo_files.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Python 3.11 is the only implementation language.",
+        "FastAPI, pydantic, and uvicorn are the web stack. There is no npm frontend.",
+        "Runtime dependencies are fastapi, uvicorn, and tzdata on Windows.",
+        "`[build-system]` requires `[\"setuptools>=68\"]`, backend `setuptools.build_meta`; `[tool.setuptools.packages.find] where = [\"src\"]`; `[tool.setuptools.package-data] ecodan_ctl = [\"static/*.html\"]`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "pyproject.toml"
+    ],
+    "businessRules": [
+      "Python 3.11, pytest, FastAPI, uvicorn. Standard library everywhere except the web modules.",
+      "Package data must include static/*.html so the later button page can be served.",
+      "`[build-system]` requires `[\"setuptools>=68\"]`, backend `setuptools.build_meta`; `[tool.setuptools.packages.find] where = [\"src\"]`; `[tool.setuptools.package-data] ecodan_ctl = [\"static/*.html\"]`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_repo_files.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

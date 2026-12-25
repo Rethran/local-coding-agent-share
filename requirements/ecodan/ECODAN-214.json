@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-214",
+  "type": "task",
+  "summary": "Gate: nesting depth and duplicated code",
+  "dependsOn": [
+    "ECODAN-213"
+  ],
+  "description": "`ast` tests: nesting of `if/for/while/try/with` at most 3 deep inside a function; no two functions with an identical body (compare `ast.dump` of the body) when the body has 3 or more statements. If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule.",
+  "scope": [
+    "Change only: tests/test_code_quality.py",
+    "`ast` tests: nesting of `if/for/while/try/with` at most 3 deep inside a function; no two functions with an identical body (compare `ast.dump` of the body) when the body has 3 or more statements.",
+    "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_code_quality.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-214.1",
+      "title": "Gate: nesting depth and duplicated code",
+      "summary": "`ast` tests: nesting of `if/for/while/try/with` at most 3 deep inside a function; no two functions with an identical body (compare `ast.dump` of the body) when the body has 3 or more statements.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_code_quality.py",
+        "test": "tests/test_code_quality.py"
+      },
+      "scope": [
+        "Change only: tests/test_code_quality.py",
+        "`ast` tests: nesting of `if/for/while/try/with` at most 3 deep inside a function; no two functions with an identical body (compare `ast.dump` of the body) when the body has 3 or more statements.",
+        "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+      ],
+      "verification": [
+        "python -m pytest tests/test_code_quality.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_nesting_is_shallow.",
+        "Write test test_no_duplicate_function_bodies.",
+        "Touch only: tests/test_code_quality.py.",
+        "Run python -m pytest tests/test_code_quality.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "`ast` tests: nesting of `if/for/while/try/with` at most 3 deep inside a function; no two functions with an identical body (compare `ast.dump` of the body) when the body has 3 or more statements."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_code_quality.py"
+    ],
+    "businessRules": [
+      "`ast` tests: nesting of `if/for/while/try/with` at most 3 deep inside a function; no two functions with an identical body (compare `ast.dump` of the body) when the body has 3 or more statements."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_code_quality.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

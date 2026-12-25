@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-144",
+  "type": "task",
+  "summary": "main: a failing price source never breaks the tick",
+  "dependsOn": [
+    "ECODAN-143"
+  ],
+  "description": "Wrap `price_source.load()` in try/except `Exception`: log with `logger.exception`, then continue with `[]` (the decision becomes NORMAL with reason `no_price`). Reason: prices are loaded outside `run_once`, so an unexpected error there must not skip the fail-safe.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+    "Wrap `price_source.load()` in try/except `Exception`: log with `logger.exception`, then continue with `[]` (the decision becomes NORMAL with reason `no_price`).",
+    "Reason: prices are loaded outside `run_once`, so an unexpected error there must not skip the fail-safe."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-144.1",
+      "title": "main: a failing price source never breaks the tick",
+      "summary": "Wrap `price_source.load()` in try/except `Exception`: log with `logger.exception`, then continue with `[]` (the decision becomes NORMAL with reason `no_price`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+        "Wrap `price_source.load()` in try/except `Exception`: log with `logger.exception`, then continue with `[]` (the decision becomes NORMAL with reason `no_price`).",
+        "Reason: prices are loaded outside `run_once`, so an unexpected error there must not skip the fail-safe."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_raising_price_source_gives_normal_mode.",
+        "Write test test_raising_price_source_is_logged_with_traceback (caplog).",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Reason: prices are loaded outside `run_once`, so an unexpected error there must not skip the fail-safe."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "Reason: prices are loaded outside `run_once`, so an unexpected error there must not skip the fail-safe."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

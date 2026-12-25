@@ -1,0 +1,72 @@
+{
+  "id": "ECODAN-071",
+  "type": "task",
+  "summary": "Parse price rows",
+  "dependsOn": [
+    "ECODAN-070"
+  ],
+  "description": "Add `parse_prices(raw: list[dict]) -> list[PricePoint]`. Row: `{\"start\": \"2026-12-22T00:00:00+00:00\", \"eur_per_mwh\": 50.0, \"minutes\": 60}`; `minutes` is optional (default 60). `price_c_kwh = eur_per_mwh / 10`. Parse with `datetime.fromisoformat`. Sort by start ascending. Empty input returns `[]`. A row that is missing `start` or `eur_per_mwh` or has an unparsable value raises `PriceDataError` with context `{\"row_index\": n}` and a message naming the problem.",
+  "scope": [
+    "Change only: src/ecodan_ctl/prices.py, tests/test_prices.py",
+    "Add `parse_prices(raw: list[dict]) -> list[PricePoint]`. Row: `{\"start\": \"2026-12-22T00:00:00+00:00\", \"eur_per_mwh\": 50.0, \"minutes\": 60}`; `minutes` is optional (default 60).",
+    "`price_c_kwh = eur_per_mwh / 10`. Parse with `datetime.fromisoformat`. Sort by start ascending. Empty input returns `[]`.",
+    "A row that is missing `start` or `eur_per_mwh` or has an unparsable value raises `PriceDataError` with context `{\"row_index\": n}` and a message naming the problem."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_prices.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-071.1",
+      "title": "Parse price rows",
+      "summary": "Add `parse_prices(raw: list[dict]) -> list[PricePoint]`. Row: `{\"start\": \"2026-12-22T00:00:00+00:00\", \"eur_per_mwh\": 50.0, \"minutes\": 60}`; `minutes` is optional (default 60).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/prices.py",
+        "test": "tests/test_prices.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/prices.py, tests/test_prices.py",
+        "Add `parse_prices(raw: list[dict]) -> list[PricePoint]`. Row: `{\"start\": \"2026-12-22T00:00:00+00:00\", \"eur_per_mwh\": 50.0, \"minutes\": 60}`; `minutes` is optional (default 60).",
+        "`price_c_kwh = eur_per_mwh / 10`. Parse with `datetime.fromisoformat`. Sort by start ascending. Empty input returns `[]`.",
+        "A row that is missing `start` or `eur_per_mwh` or has an unparsable value raises `PriceDataError` with context `{\"row_index\": n}` and a message naming the problem."
+      ],
+      "verification": [
+        "python -m pytest tests/test_prices.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_converts_eur_per_mwh_to_c_per_kwh (50.0 -> 5.0).",
+        "Write test test_minutes_is_read_when_present.",
+        "Write test test_sorts_by_start.",
+        "Write test test_empty_returns_empty_list.",
+        "Write test test_missing_key_raises_price_data_error.",
+        "Write test test_error_context_has_row_index.",
+        "Touch only: src/ecodan_ctl/prices.py, tests/test_prices.py.",
+        "Run python -m pytest tests/test_prices.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `parse_prices(raw: list[dict]) -> list[PricePoint]`. Row: `{\"start\": \"2026-12-22T00:00:00+00:00\", \"eur_per_mwh\": 50.0, \"minutes\": 60}`; `minutes` is optional (default 60)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/prices.py"
+    ],
+    "businessRules": [
+      "Add `parse_prices(raw: list[dict]) -> list[PricePoint]`. Row: `{\"start\": \"2026-12-22T00:00:00+00:00\", \"eur_per_mwh\": 50.0, \"minutes\": 60}`; `minutes` is optional (default 60)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_prices.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

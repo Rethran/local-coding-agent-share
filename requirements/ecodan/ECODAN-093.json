@@ -1,0 +1,73 @@
+{
+  "id": "ECODAN-093",
+  "type": "task",
+  "summary": "run_once: use stored state",
+  "dependsOn": [
+    "ECODAN-092"
+  ],
+  "description": "New signature `run_once(now, prices, client, store, config)`. Load `stored = store.load()`. Pipeline: `decide`, `apply_min_hold(prev, stored.changed_at, ...)` where `prev = Decision(stored.last_mode, \"stored\")` or `None`, `apply_max_block(stored.last_mode, stored.block_started_at, ...)`, then the two safety functions. Call `apply_mode(client, mode, stored.last_mode, config)` ONLY when `needs_apply(stored.last_mode, mode, stored.applied_at, now, config)`. Do not save anything yet.",
+  "scope": [
+    "Change only: src/ecodan_ctl/runner.py, tests/test_runner.py",
+    "New signature `run_once(now, prices, client, store, config)`.",
+    "Load `stored = store.load()`. Pipeline: `decide`, `apply_min_hold(prev, stored.changed_at, ...)` where `prev = Decision(stored.last_mode, \"stored\")` or `None`, `apply_max_block(stored.last_mode, stored.block_started_at, ...)`, then the two safety functions.",
+    "Call `apply_mode(client, mode, stored.last_mode, config)` ONLY when `needs_apply(stored.last_mode, mode, stored.applied_at, now, config)`.",
+    "Do not save anything yet."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "No saving of state, no error handling.",
+    "Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_runner.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-093.1",
+      "title": "run_once: use stored state",
+      "summary": "New signature `run_once(now, prices, client, store, config)`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/runner.py",
+        "test": "tests/test_runner.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/runner.py, tests/test_runner.py",
+        "New signature `run_once(now, prices, client, store, config)`.",
+        "Load `stored = store.load()`. Pipeline: `decide`, `apply_min_hold(prev, stored.changed_at, ...)` where `prev = Decision(stored.last_mode, \"stored\")` or `None`, `apply_max_block(stored.last_mode, stored.block_started_at, ...)`, then the two safety functions.",
+        "Call `apply_mode(client, mode, stored.last_mode, config)` ONLY when `needs_apply(stored.last_mode, mode, stored.applied_at, now, config)`.",
+        "Do not save anything yet."
+      ],
+      "verification": [
+        "python -m pytest tests/test_runner.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_min_hold_keeps_previous_mode.",
+        "Write test test_no_writes_inside_reassert_window.",
+        "Write test test_writes_after_reassert_window.",
+        "Write test test_max_block_releases_after_limit.",
+        "Touch only: src/ecodan_ctl/runner.py, tests/test_runner.py.",
+        "Run python -m pytest tests/test_runner.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "New signature `run_once(now, prices, client, store, config)`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/runner.py"
+    ],
+    "businessRules": [
+      "New signature `run_once(now, prices, client, store, config)`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_runner.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

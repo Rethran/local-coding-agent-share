@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-100",
+  "type": "task",
+  "summary": "Decision history line",
+  "dependsOn": [
+    "ECODAN-099"
+  ],
+  "description": "Add `append_line(path, line: str) -> None` that appends `line + newline` to a text file, creating parent folders. Used for a JSONL decision history. Never raises on I/O errors: log a warning with `logging` instead.",
+  "scope": [
+    "Change only: src/ecodan_ctl/fsutil.py, tests/test_fsutil.py",
+    "Add `append_line(path, line: str) -> None` that appends `line + newline` to a text file, creating parent folders. Used for a JSONL decision history.",
+    "Never raises on I/O errors: log a warning with `logging` instead."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_fsutil.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-100.1",
+      "title": "Decision history line",
+      "summary": "Add `append_line(path, line: str) -> None` that appends `line + newline` to a text file, creating parent folders. Used for a JSONL decision history.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/fsutil.py",
+        "test": "tests/test_fsutil.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/fsutil.py, tests/test_fsutil.py",
+        "Add `append_line(path, line: str) -> None` that appends `line + newline` to a text file, creating parent folders. Used for a JSONL decision history.",
+        "Never raises on I/O errors: log a warning with `logging` instead."
+      ],
+      "verification": [
+        "python -m pytest tests/test_fsutil.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_appends_lines_in_order.",
+        "Write test test_creates_parent_folders.",
+        "Write test test_io_error_is_logged_not_raised.",
+        "Touch only: src/ecodan_ctl/fsutil.py, tests/test_fsutil.py.",
+        "Run python -m pytest tests/test_fsutil.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `append_line(path, line: str) -> None` that appends `line + newline` to a text file, creating parent folders. Used for a JSONL decision history."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/fsutil.py"
+    ],
+    "businessRules": [
+      "Add `append_line(path, line: str) -> None` that appends `line + newline` to a text file, creating parent folders. Used for a JSONL decision history."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_fsutil.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

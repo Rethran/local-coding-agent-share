@@ -1,0 +1,66 @@
+{
+  "id": "ECODAN-008",
+  "type": "task",
+  "summary": "describe_error",
+  "dependsOn": [
+    "ECODAN-007"
+  ],
+  "description": "Add `ERROR_TEXT_MAX_CHARS = 300` and `describe_error(exc: BaseException) -> str`: for an `EcodanError` its `str`, otherwise `f\"{type(exc).__name__}: {exc}\"`; single line (newlines replaced by spaces) and cut to the maximum with a trailing `...`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/errors.py, tests/test_errors.py",
+    "Add `ERROR_TEXT_MAX_CHARS = 300` and `describe_error(exc: BaseException) -> str`: for an `EcodanError` its `str`, otherwise `f\"{type(exc).__name__}: {exc}\"`; single line (newlines replaced by spaces) and cut to the maximum with a trailing `...`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_errors.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-008.1",
+      "title": "describe_error",
+      "summary": "Add `ERROR_TEXT_MAX_CHARS = 300` and `describe_error(exc: BaseException) -> str`: for an `EcodanError` its `str`, otherwise `f\"{type(exc).__name__}: {exc}\"`; single line (newlines replaced by spaces) and cut to the maximum with a trailing `...`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/errors.py",
+        "test": "tests/test_errors.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/errors.py, tests/test_errors.py",
+        "Add `ERROR_TEXT_MAX_CHARS = 300` and `describe_error(exc: BaseException) -> str`: for an `EcodanError` its `str`, otherwise `f\"{type(exc).__name__}: {exc}\"`; single line (newlines replaced by spaces) and cut to the maximum with a trailing `...`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_errors.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_ecodan_error_text.",
+        "Write test test_plain_exception_text.",
+        "Write test test_long_text_is_cut.",
+        "Write test test_newlines_are_removed.",
+        "Touch only: src/ecodan_ctl/errors.py, tests/test_errors.py.",
+        "Run python -m pytest tests/test_errors.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `ERROR_TEXT_MAX_CHARS = 300` and `describe_error(exc: BaseException) -> str`: for an `EcodanError` its `str`, otherwise `f\"{type(exc).__name__}: {exc}\"`; single line (newlines replaced by spaces) and cut to the maximum with a trailing `...`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/errors.py"
+    ],
+    "businessRules": [
+      "Add `ERROR_TEXT_MAX_CHARS = 300` and `describe_error(exc: BaseException) -> str`: for an `EcodanError` its `str`, otherwise `f\"{type(exc).__name__}: {exc}\"`; single line (newlines replaced by spaces) and cut to the maximum with a trailing `...`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_errors.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

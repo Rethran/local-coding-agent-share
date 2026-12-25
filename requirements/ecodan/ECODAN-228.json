@@ -1,0 +1,64 @@
+{
+  "id": "ECODAN-228",
+  "type": "task",
+  "summary": "Example config file",
+  "dependsOn": [
+    "ECODAN-227"
+  ],
+  "description": "Write `docs/config.example.json` containing all four sections (`controller`, `entities`, `entsoe`, `tariff`) with the default values. Guard against drift with tests.",
+  "scope": [
+    "Change only: docs/config.example.json, tests/test_docs.py",
+    "Write `docs/config.example.json` containing all four sections (`controller`, `entities`, `entsoe`, `tariff`) with the default values. Guard against drift with tests."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_docs.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-228.1",
+      "title": "Example config file",
+      "summary": "Write `docs/config.example.json` containing all four sections (`controller`, `entities`, `entsoe`, `tariff`) with the default values. Guard against drift with tests.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "docs/config.example.json",
+        "test": "tests/test_docs.py"
+      },
+      "scope": [
+        "Change only: docs/config.example.json, tests/test_docs.py",
+        "Write `docs/config.example.json` containing all four sections (`controller`, `entities`, `entsoe`, `tariff`) with the default values. Guard against drift with tests."
+      ],
+      "verification": [
+        "python -m pytest tests/test_docs.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_example_config_loads_with_load_app_config.",
+        "Write test test_example_equals_defaults.",
+        "Touch only: docs/config.example.json, tests/test_docs.py.",
+        "Run python -m pytest tests/test_docs.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write `docs/config.example.json` containing all four sections (`controller`, `entities`, `entsoe`, `tariff`) with the default values. Guard against drift with tests."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "docs/config.example.json"
+    ],
+    "businessRules": [
+      "Write `docs/config.example.json` containing all four sections (`controller`, `entities`, `entsoe`, `tariff`) with the default values. Guard against drift with tests."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_docs.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

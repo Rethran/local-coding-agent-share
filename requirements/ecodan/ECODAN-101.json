@@ -1,0 +1,69 @@
+{
+  "id": "ECODAN-101",
+  "type": "task",
+  "summary": "Simulation helper for scenario tests",
+  "dependsOn": [
+    "ECODAN-100"
+  ],
+  "description": "Create `tests/sim.py` with `simulate(prices, config=None, indoor_c=21.0, ticks=96, tick_minutes=15, start=None, tmp_dir=..., pump_fails_from_tick: int | None = None, store_path=None) -> list[Tick]`. `Tick` is a dataclass `(time, mode, calls)` where `calls` are the `FakeHeatPump` calls made in that tick. The helper builds a `StateStore` (default in `tmp_dir`, or `store_path`), a `FakeHeatPump` with the indoor temperature set (`fail_always = True` from tick `pump_fails_from_tick` on), and calls `run_once` each tick. Also add `sample_prices(n=96, minutes=15)` returning `[5.0 + (i % 12) for i in range(n)]` as `PricePoint`s from 2026-12-22T00:00Z.",
+  "scope": [
+    "Change only: tests/sim.py, tests/test_sim_helper.py",
+    "Create `tests/sim.py` with `simulate(prices, config=None, indoor_c=21.0, ticks=96, tick_minutes=15, start=None, tmp_dir=..., pump_fails_from_tick: int | None = None, store_path=None) -> list[Tick]`.",
+    "`Tick` is a dataclass `(time, mode, calls)` where `calls` are the `FakeHeatPump` calls made in that tick. The helper builds a `StateStore` (default in `tmp_dir`, or `store_path`), a `FakeHeatPump` with the indoor temperature set (`fail_always = True` from tick `pump_fails_from_tick` on), and calls `run_once` each tick.",
+    "Also add `sample_prices(n=96, minutes=15)` returning `[5.0 + (i % 12) for i in range(n)]` as `PricePoint`s from 2026-12-22T00:00Z."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "No invariant assertions here; each invariant is its own later task.",
+    "Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_sim_helper.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-101.1",
+      "title": "Simulation helper for scenario tests",
+      "summary": "Create `tests/sim.py` with `simulate(prices, config=None, indoor_c=21.0, ticks=96, tick_minutes=15, start=None, tmp_dir=..., pump_fails_from_tick: int | None = None, store_path=None) -> list[Tick]`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/sim.py",
+        "test": "tests/test_sim_helper.py"
+      },
+      "scope": [
+        "Change only: tests/sim.py, tests/test_sim_helper.py",
+        "Create `tests/sim.py` with `simulate(prices, config=None, indoor_c=21.0, ticks=96, tick_minutes=15, start=None, tmp_dir=..., pump_fails_from_tick: int | None = None, store_path=None) -> list[Tick]`.",
+        "`Tick` is a dataclass `(time, mode, calls)` where `calls` are the `FakeHeatPump` calls made in that tick. The helper builds a `StateStore` (default in `tmp_dir`, or `store_path`), a `FakeHeatPump` with the indoor temperature set (`fail_always = True` from tick `pump_fails_from_tick` on), and calls `run_once` each tick.",
+        "Also add `sample_prices(n=96, minutes=15)` returning `[5.0 + (i % 12) for i in range(n)]` as `PricePoint`s from 2026-12-22T00:00Z."
+      ],
+      "verification": [
+        "python -m pytest tests/test_sim_helper.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_returns_one_tick_per_step.",
+        "Write test test_ticks_are_spaced_by_tick_minutes.",
+        "Touch only: tests/sim.py, tests/test_sim_helper.py.",
+        "Run python -m pytest tests/test_sim_helper.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Create `tests/sim.py` with `simulate(prices, config=None, indoor_c=21.0, ticks=96, tick_minutes=15, start=None, tmp_dir=..., pump_fails_from_tick: int | None = None, store_path=None) -> list[Tick]`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/sim.py"
+    ],
+    "businessRules": [
+      "Create `tests/sim.py` with `simulate(prices, config=None, indoor_c=21.0, ticks=96, tick_minutes=15, start=None, tmp_dir=..., pump_fails_from_tick: int | None = None, store_path=None) -> list[Tick]`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_sim_helper.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

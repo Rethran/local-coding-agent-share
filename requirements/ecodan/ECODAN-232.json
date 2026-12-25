@@ -1,0 +1,64 @@
+{
+  "id": "ECODAN-232",
+  "type": "task",
+  "summary": "README",
+  "dependsOn": [
+    "ECODAN-231"
+  ],
+  "description": "Write `README.md`: purpose in 3 sentences, safety warning (mains voltage, warranty, installer), architecture overview (layers core/adapters/app in a short list), quick start (install with `pip install -e .[dev]`, run tests, dry-run), links to every file in `docs/`.",
+  "scope": [
+    "Change only: README.md, tests/test_docs.py",
+    "Write `README.md`: purpose in 3 sentences, safety warning (mains voltage, warranty, installer), architecture overview (layers core/adapters/app in a short list), quick start (install with `pip install -e .[dev]`, run tests, dry-run), links to every file in `docs/`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_docs.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-232.1",
+      "title": "README",
+      "summary": "Write `README.md`: purpose in 3 sentences, safety warning (mains voltage, warranty, installer), architecture overview (layers core/adapters/app in a short list), quick start (install with `pip install -e .[dev]`, run tests, dry-run), links to every file in `docs/`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "README.md",
+        "test": "tests/test_docs.py"
+      },
+      "scope": [
+        "Change only: README.md, tests/test_docs.py",
+        "Write `README.md`: purpose in 3 sentences, safety warning (mains voltage, warranty, installer), architecture overview (layers core/adapters/app in a short list), quick start (install with `pip install -e .[dev]`, run tests, dry-run), links to every file in `docs/`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_docs.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_readme_links_to_docs_files_that_exist.",
+        "Write test test_readme_has_quick_start.",
+        "Touch only: README.md, tests/test_docs.py.",
+        "Run python -m pytest tests/test_docs.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write `README.md`: purpose in 3 sentences, safety warning (mains voltage, warranty, installer), architecture overview (layers core/adapters/app in a short list), quick start (install with `pip install -e .[dev]`, run tests, dry-run), links to every file in `docs/`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "README.md"
+    ],
+    "businessRules": [
+      "Write `README.md`: purpose in 3 sentences, safety warning (mains voltage, warranty, installer), architecture overview (layers core/adapters/app in a short list), quick start (install with `pip install -e .[dev]`, run tests, dry-run), links to every file in `docs/`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_docs.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

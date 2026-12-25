@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-097",
+  "type": "task",
+  "summary": "Structured log line",
+  "dependsOn": [
+    "ECODAN-096"
+  ],
+  "description": "Add `log_line(now: datetime, decision: Decision, state: HeatPumpState) -> str`. Return `json.dumps(..., sort_keys=True)` of `{ts (ISO string), mode (value), reason, dhw_c, indoor_c, outdoor_c}`. `None` stays `null`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/logline.py, tests/test_logline.py",
+    "Add `log_line(now: datetime, decision: Decision, state: HeatPumpState) -> str`.",
+    "Return `json.dumps(..., sort_keys=True)` of `{ts (ISO string), mode (value), reason, dhw_c, indoor_c, outdoor_c}`. `None` stays `null`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_logline.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-097.1",
+      "title": "Structured log line",
+      "summary": "Add `log_line(now: datetime, decision: Decision, state: HeatPumpState) -> str`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/logline.py",
+        "test": "tests/test_logline.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/logline.py, tests/test_logline.py",
+        "Add `log_line(now: datetime, decision: Decision, state: HeatPumpState) -> str`.",
+        "Return `json.dumps(..., sort_keys=True)` of `{ts (ISO string), mode (value), reason, dhw_c, indoor_c, outdoor_c}`. `None` stays `null`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_logline.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_contains_all_keys.",
+        "Write test test_none_temps_become_null.",
+        "Write test test_output_is_deterministic.",
+        "Touch only: src/ecodan_ctl/logline.py, tests/test_logline.py.",
+        "Run python -m pytest tests/test_logline.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `log_line(now: datetime, decision: Decision, state: HeatPumpState) -> str`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/logline.py"
+    ],
+    "businessRules": [
+      "Add `log_line(now: datetime, decision: Decision, state: HeatPumpState) -> str`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_logline.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

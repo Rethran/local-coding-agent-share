@@ -1,0 +1,72 @@
+{
+  "id": "ECODAN-112",
+  "type": "task",
+  "summary": "Parse one ENTSO-E Period",
+  "dependsOn": [
+    "ECODAN-111"
+  ],
+  "description": "Add `parse_period(period: ET.Element) -> list[dict]` (see knowledge pack `entsoe-day-ahead`). Ignore XML namespaces (compare `tag.split(\"}\")[-1]`). Row start = period `timeInterval/start` + `(position - 1) * resolution`. Rows are `{\"start\": ISO string with +00:00, \"eur_per_mwh\": float, \"minutes\": int}`. The number of slots is `(end - start) / resolution`. A missing position (also trailing ones) repeats the previous price. Position 1 missing, or a missing element or bad number, raises `PriceDataError` whose message names the missing element.",
+  "scope": [
+    "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+    "Add `parse_period(period: ET.Element) -> list[dict]` (see knowledge pack `entsoe-day-ahead`). Ignore XML namespaces (compare `tag.split(\"}\")[-1]`).",
+    "Row start = period `timeInterval/start` + `(position - 1) * resolution`. Rows are `{\"start\": ISO string with +00:00, \"eur_per_mwh\": float, \"minutes\": int}`.",
+    "The number of slots is `(end - start) / resolution`. A missing position (also trailing ones) repeats the previous price. Position 1 missing, or a missing element or bad number, raises `PriceDataError` whose message names the missing element."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_entsoe.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-112.1",
+      "title": "Parse one ENTSO-E Period",
+      "summary": "Add `parse_period(period: ET.Element) -> list[dict]` (see knowledge pack `entsoe-day-ahead`). Ignore XML namespaces (compare `tag.split(\"}\")[-1]`).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/entsoe.py",
+        "test": "tests/test_entsoe.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py",
+        "Add `parse_period(period: ET.Element) -> list[dict]` (see knowledge pack `entsoe-day-ahead`). Ignore XML namespaces (compare `tag.split(\"}\")[-1]`).",
+        "Row start = period `timeInterval/start` + `(position - 1) * resolution`. Rows are `{\"start\": ISO string with +00:00, \"eur_per_mwh\": float, \"minutes\": int}`.",
+        "The number of slots is `(end - start) / resolution`. A missing position (also trailing ones) repeats the previous price. Position 1 missing, or a missing element or bad number, raises `PriceDataError` whose message names the missing element."
+      ],
+      "verification": [
+        "python -m pytest tests/test_entsoe.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_hourly_points.",
+        "Write test test_15_minute_points.",
+        "Write test test_gap_repeats_previous_price.",
+        "Write test test_trailing_gap_is_filled_to_interval_end.",
+        "Write test test_missing_first_position_raises_price_data_error.",
+        "Write test test_missing_element_is_named_in_message.",
+        "Touch only: src/ecodan_ctl/entsoe.py, tests/test_entsoe.py.",
+        "Run python -m pytest tests/test_entsoe.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `parse_period(period: ET.Element) -> list[dict]` (see knowledge pack `entsoe-day-ahead`). Ignore XML namespaces (compare `tag.split(\"}\")[-1]`)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/entsoe.py"
+    ],
+    "businessRules": [
+      "Add `parse_period(period: ET.Element) -> list[dict]` (see knowledge pack `entsoe-day-ahead`). Ignore XML namespaces (compare `tag.split(\"}\")[-1]`)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_entsoe.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

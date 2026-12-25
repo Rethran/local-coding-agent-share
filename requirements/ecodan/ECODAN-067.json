@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-067",
+  "type": "task",
+  "summary": "End-to-end: API with a fake heat pump",
+  "dependsOn": [
+    "ECODAN-066"
+  ],
+  "description": "Using `TestClient`, `create_app(ManualControl(FakeHeatPump(), ...), token, start_expiry=False)`: status -> heating off (minutes 30) -> status shows `prohibit_heating` true and `release_at` -> hot water off -> release -> status shows everything false and `release_at` null -> `/api/commands` lists all commands in order. Also: a request without token returns 401 with `E-AUTH`; a failing pump (`fail_always`) returns 502 with `E-HEATPUMP` and a hint; every response body contains no token text.",
+  "scope": [
+    "Change only: tests/test_web_end_to_end.py",
+    "Using `TestClient`, `create_app(ManualControl(FakeHeatPump(), ...), token, start_expiry=False)`: status -> heating off (minutes 30) -> status shows `prohibit_heating` true and `release_at` -> hot water off -> release -> status shows everything false and `release_at` null -> `/api/commands` lists all commands in order.",
+    "Also: a request without token returns 401 with `E-AUTH`; a failing pump (`fail_always`) returns 502 with `E-HEATPUMP` and a hint; every response body contains no token text."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_web_end_to_end.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-067.1",
+      "title": "End-to-end: API with a fake heat pump",
+      "summary": "Using `TestClient`, `create_app(ManualControl(FakeHeatPump(), ...), token, start_expiry=False)`: status -> heating off (minutes 30) -> status shows `prohibit_heating` true and `release_at` -> hot water off -> release -> status shows everything false and `release_at` null -> `/api/commands` lists all commands in order.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_web_end_to_end.py",
+        "test": "tests/test_web_end_to_end.py"
+      },
+      "scope": [
+        "Change only: tests/test_web_end_to_end.py",
+        "Using `TestClient`, `create_app(ManualControl(FakeHeatPump(), ...), token, start_expiry=False)`: status -> heating off (minutes 30) -> status shows `prohibit_heating` true and `release_at` -> hot water off -> release -> status shows everything false and `release_at` null -> `/api/commands` lists all commands in order.",
+        "Also: a request without token returns 401 with `E-AUTH`; a failing pump (`fail_always`) returns 502 with `E-HEATPUMP` and a hint; every response body contains no token text."
+      ],
+      "verification": [
+        "python -m pytest tests/test_web_end_to_end.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_full_manual_scenario.",
+        "Write test test_unauthorized_is_401_with_code.",
+        "Write test test_pump_failure_is_502_with_code_and_hint.",
+        "Write test test_no_response_contains_the_token.",
+        "Touch only: tests/test_web_end_to_end.py.",
+        "Run python -m pytest tests/test_web_end_to_end.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Using `TestClient`, `create_app(ManualControl(FakeHeatPump(), ...), token, start_expiry=False)`: status -> heating off (minutes 30) -> status shows `prohibit_heating` true and `release_at` -> hot water off -> release -> status shows everything false and `release_at` null -> `/api/commands` lists all commands in order."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_web_end_to_end.py"
+    ],
+    "businessRules": [
+      "Using `TestClient`, `create_app(ManualControl(FakeHeatPump(), ...), token, start_expiry=False)`: status -> heating off (minutes 30) -> status shows `prohibit_heating` true and `release_at` -> hot water off -> release -> status shows everything false and `release_at` null -> `/api/commands` lists all commands in order."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_web_end_to_end.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "ECODAN-025",
+  "type": "task",
+  "summary": "Parse ESPHome switch JSON",
+  "dependsOn": [
+    "ECODAN-024"
+  ],
+  "description": "Add `parse_switch_value(obj: dict) -> bool | None`. ESPHome switch JSON looks like `{\"id\": \"switch-prohibit_dhw\", \"state\": \"OFF\", \"value\": false}`. Return `obj[\"value\"]` when it is a bool. Otherwise `True` for `state == \"ON\"` and `False` for `state == \"OFF\"` (case-insensitive). Anything else returns `None`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+    "Add `parse_switch_value(obj: dict) -> bool | None`. ESPHome switch JSON looks like `{\"id\": \"switch-prohibit_dhw\", \"state\": \"OFF\", \"value\": false}`.",
+    "Return `obj[\"value\"]` when it is a bool. Otherwise `True` for `state == \"ON\"` and `False` for `state == \"OFF\"` (case-insensitive). Anything else returns `None`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-025.1",
+      "title": "Parse ESPHome switch JSON",
+      "summary": "Add `parse_switch_value(obj: dict) -> bool | None`. ESPHome switch JSON looks like `{\"id\": \"switch-prohibit_dhw\", \"state\": \"OFF\", \"value\": false}`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/esphome.py",
+        "test": "tests/test_esphome.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+        "Add `parse_switch_value(obj: dict) -> bool | None`. ESPHome switch JSON looks like `{\"id\": \"switch-prohibit_dhw\", \"state\": \"OFF\", \"value\": false}`.",
+        "Return `obj[\"value\"]` when it is a bool. Otherwise `True` for `state == \"ON\"` and `False` for `state == \"OFF\"` (case-insensitive). Anything else returns `None`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_value_true.",
+        "Write test test_value_false.",
+        "Write test test_state_on_without_value.",
+        "Write test test_state_off_without_value.",
+        "Write test test_unknown_is_none.",
+        "Write test test_non_dict_is_none.",
+        "Touch only: src/ecodan_ctl/esphome.py, tests/test_esphome.py.",
+        "Run python -m pytest tests/test_esphome.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `parse_switch_value(obj: dict) -> bool | None`. ESPHome switch JSON looks like `{\"id\": \"switch-prohibit_dhw\", \"state\": \"OFF\", \"value\": false}`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/esphome.py"
+    ],
+    "businessRules": [
+      "Add `parse_switch_value(obj: dict) -> bool | None`. ESPHome switch JSON looks like `{\"id\": \"switch-prohibit_dhw\", \"state\": \"OFF\", \"value\": false}`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

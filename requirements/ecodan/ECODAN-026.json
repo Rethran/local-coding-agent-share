@@ -1,0 +1,76 @@
+{
+  "id": "ECODAN-026",
+  "type": "task",
+  "summary": "EsphomeClient: first write method",
+  "dependsOn": [
+    "ECODAN-025"
+  ],
+  "description": "Add `EsphomeClient(settings: EsphomeSettings, http_post, http_get, sleep=time.sleep)`. `http_post(url: str, headers: dict[str, str] | None = None) -> int` returns the HTTP status; injected, tests pass lambdas. Never import `urllib` in this module. Implement only `set_prohibit_dhw(on)` using `switch_url`, `settings.headers` and `translate_errors(operation=\"set_prohibit_dhw\", catch=(OSError,), raise_as=HeatPumpError, url=url, hint=\"check that the ESP32 is reachable and the web server credentials are right\")`. A status outside 200..299 raises `HeatPumpError` with context `{\"operation\": ..., \"url\": ..., \"status\": ...}` (hint for 401/403: wrong ECODAN_ESP_USER or ECODAN_ESP_PASSWORD). The error context never contains headers or credentials.",
+  "scope": [
+    "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+    "Add `EsphomeClient(settings: EsphomeSettings, http_post, http_get, sleep=time.sleep)`.",
+    "`http_post(url: str, headers: dict[str, str] | None = None) -> int` returns the HTTP status; injected, tests pass lambdas. Never import `urllib` in this module.",
+    "Implement only `set_prohibit_dhw(on)` using `switch_url`, `settings.headers` and `translate_errors(operation=\"set_prohibit_dhw\", catch=(OSError,), raise_as=HeatPumpError, url=url, hint=\"check that the ESP32 is reachable and the web server credentials are right\")`.",
+    "A status outside 200..299 raises `HeatPumpError` with context `{\"operation\": ..., \"url\": ..., \"status\": ...}` (hint for 401/403: wrong ECODAN_ESP_USER or ECODAN_ESP_PASSWORD).",
+    "The error context never contains headers or credentials."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-026.1",
+      "title": "EsphomeClient: first write method",
+      "summary": "Add `EsphomeClient(settings: EsphomeSettings, http_post, http_get, sleep=time.sleep)`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/esphome.py",
+        "test": "tests/test_esphome.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+        "Add `EsphomeClient(settings: EsphomeSettings, http_post, http_get, sleep=time.sleep)`.",
+        "`http_post(url: str, headers: dict[str, str] | None = None) -> int` returns the HTTP status; injected, tests pass lambdas. Never import `urllib` in this module.",
+        "Implement only `set_prohibit_dhw(on)` using `switch_url`, `settings.headers` and `translate_errors(operation=\"set_prohibit_dhw\", catch=(OSError,), raise_as=HeatPumpError, url=url, hint=\"check that the ESP32 is reachable and the web server credentials are right\")`.",
+        "A status outside 200..299 raises `HeatPumpError` with context `{\"operation\": ..., \"url\": ..., \"status\": ...}` (hint for 401/403: wrong ECODAN_ESP_USER or ECODAN_ESP_PASSWORD).",
+        "The error context never contains headers or credentials."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_set_prohibit_dhw_posts_expected_url.",
+        "Write test test_headers_are_passed.",
+        "Write test test_non_2xx_raises_heat_pump_error_with_status.",
+        "Write test test_os_error_becomes_heat_pump_error_with_cause.",
+        "Write test test_error_text_has_operation_and_url.",
+        "Write test test_credentials_never_in_error_text.",
+        "Touch only: src/ecodan_ctl/esphome.py, tests/test_esphome.py.",
+        "Run python -m pytest tests/test_esphome.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `EsphomeClient(settings: EsphomeSettings, http_post, http_get, sleep=time.sleep)`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/esphome.py"
+    ],
+    "businessRules": [
+      "Add `EsphomeClient(settings: EsphomeSettings, http_post, http_get, sleep=time.sleep)`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

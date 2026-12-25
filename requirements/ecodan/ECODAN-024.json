@@ -1,0 +1,72 @@
+{
+  "id": "ECODAN-024",
+  "type": "task",
+  "summary": "Parse ESPHome sensor JSON",
+  "dependsOn": [
+    "ECODAN-023"
+  ],
+  "description": "Add `parse_sensor_value(obj: dict) -> float | None`. ESPHome sensor JSON looks like `{\"id\": \"sensor-dhw_temperature\", \"state\": \"48.5 \\u00b0C\", \"value\": 48.5}`. Return `obj[\"value\"]` as float if it is an int or float (not bool). Otherwise return `None` (missing key, string, null, NaN).",
+  "scope": [
+    "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+    "Add `parse_sensor_value(obj: dict) -> float | None`.",
+    "ESPHome sensor JSON looks like `{\"id\": \"sensor-dhw_temperature\", \"state\": \"48.5 \\u00b0C\", \"value\": 48.5}`.",
+    "Return `obj[\"value\"]` as float if it is an int or float (not bool). Otherwise return `None` (missing key, string, null, NaN)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-024.1",
+      "title": "Parse ESPHome sensor JSON",
+      "summary": "Add `parse_sensor_value(obj: dict) -> float | None`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/esphome.py",
+        "test": "tests/test_esphome.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+        "Add `parse_sensor_value(obj: dict) -> float | None`.",
+        "ESPHome sensor JSON looks like `{\"id\": \"sensor-dhw_temperature\", \"state\": \"48.5 \\u00b0C\", \"value\": 48.5}`.",
+        "Return `obj[\"value\"]` as float if it is an int or float (not bool). Otherwise return `None` (missing key, string, null, NaN)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_float_value.",
+        "Write test test_int_value_becomes_float.",
+        "Write test test_missing_value_is_none.",
+        "Write test test_string_value_is_none.",
+        "Write test test_nan_is_none.",
+        "Write test test_bool_is_none.",
+        "Touch only: src/ecodan_ctl/esphome.py, tests/test_esphome.py.",
+        "Run python -m pytest tests/test_esphome.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `parse_sensor_value(obj: dict) -> float | None`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/esphome.py"
+    ],
+    "businessRules": [
+      "Add `parse_sensor_value(obj: dict) -> float | None`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

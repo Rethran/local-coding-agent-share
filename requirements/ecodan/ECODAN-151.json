@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-151",
+  "type": "task",
+  "summary": "main: single instance lock",
+  "dependsOn": [
+    "ECODAN-150"
+  ],
+  "description": "For tick and loop modes (not `--check-device`) hold an `InstanceLock(<--state path>.lock)` for the whole run and call `lock.touch()` each tick. `AlreadyRunningError` propagates to the boundary (`run_cli` maps it to exit code 3).",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+    "For tick and loop modes (not `--check-device`) hold an `InstanceLock(<--state path>.lock)` for the whole run and call `lock.touch()` each tick. `AlreadyRunningError` propagates to the boundary (`run_cli` maps it to exit code 3)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_main.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-151.1",
+      "title": "main: single instance lock",
+      "summary": "For tick and loop modes (not `--check-device`) hold an `InstanceLock(<--state path>.lock)` for the whole run and call `lock.touch()` each tick. `AlreadyRunningError` propagates to the boundary (`run_cli` maps it to exit code 3).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_main.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, tests/test_main.py",
+        "For tick and loop modes (not `--check-device`) hold an `InstanceLock(<--state path>.lock)` for the whole run and call `lock.touch()` each tick. `AlreadyRunningError` propagates to the boundary (`run_cli` maps it to exit code 3)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_main.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_second_instance_raises_already_running_error.",
+        "Write test test_lock_is_released_after_run.",
+        "Write test test_lock_is_touched_each_tick.",
+        "Touch only: src/ecodan_ctl/cli.py, tests/test_main.py.",
+        "Run python -m pytest tests/test_main.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "For tick and loop modes (not `--check-device`) hold an `InstanceLock(<--state path>.lock)` for the whole run and call `lock.touch()` each tick. `AlreadyRunningError` propagates to the boundary (`run_cli` maps it to exit code 3)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py"
+    ],
+    "businessRules": [
+      "For tick and loop modes (not `--check-device`) hold an `InstanceLock(<--state path>.lock)` for the whole run and call `lock.touch()` each tick. `AlreadyRunningError` propagates to the boundary (`run_cli` maps it to exit code 3)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_main.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

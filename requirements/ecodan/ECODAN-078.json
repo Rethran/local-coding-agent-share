@@ -1,0 +1,71 @@
+{
+  "id": "ECODAN-078",
+  "type": "task",
+  "summary": "load_config",
+  "dependsOn": [
+    "ECODAN-077"
+  ],
+  "description": "Add `load_config(data: dict) -> ControllerConfig`. Missing keys use defaults. Problems raise `ConfigError` with context `{\"key\": name}` and a message that says what is wrong: unknown key (the hint lists the valid keys), fractions outside 0..1, negative minutes, non-bool values for the three switches.",
+  "scope": [
+    "Change only: src/ecodan_ctl/config.py, tests/test_config.py",
+    "Add `load_config(data: dict) -> ControllerConfig`. Missing keys use defaults.",
+    "Problems raise `ConfigError` with context `{\"key\": name}` and a message that says what is wrong: unknown key (the hint lists the valid keys), fractions outside 0..1, negative minutes, non-bool values for the three switches."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_config.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-078.1",
+      "title": "load_config",
+      "summary": "Add `load_config(data: dict) -> ControllerConfig`. Missing keys use defaults.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/config.py",
+        "test": "tests/test_config.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/config.py, tests/test_config.py",
+        "Add `load_config(data: dict) -> ControllerConfig`. Missing keys use defaults.",
+        "Problems raise `ConfigError` with context `{\"key\": name}` and a message that says what is wrong: unknown key (the hint lists the valid keys), fractions outside 0..1, negative minutes, non-bool values for the three switches."
+      ],
+      "verification": [
+        "python -m pytest tests/test_config.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_empty_dict_gives_defaults.",
+        "Write test test_overrides_apply.",
+        "Write test test_unknown_key_raises_config_error.",
+        "Write test test_unknown_key_hint_lists_valid_keys.",
+        "Write test test_fraction_out_of_range_raises.",
+        "Write test test_negative_minutes_raise.",
+        "Write test test_switch_must_be_bool.",
+        "Touch only: src/ecodan_ctl/config.py, tests/test_config.py.",
+        "Run python -m pytest tests/test_config.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `load_config(data: dict) -> ControllerConfig`. Missing keys use defaults."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/config.py"
+    ],
+    "businessRules": [
+      "Add `load_config(data: dict) -> ControllerConfig`. Missing keys use defaults."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_config.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

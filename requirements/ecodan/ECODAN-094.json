@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-094",
+  "type": "task",
+  "summary": "run_once: persist state",
+  "dependsOn": [
+    "ECODAN-093"
+  ],
+  "description": "After the pipeline save a new `StoredState` with `store.save`: `last_mode = mode`; `changed_at = now` only if the mode changed (else keep); `block_started_at = now` when entering BLOCK, kept while BLOCK continues, `None` otherwise; `applied_at = now` only when `apply_mode` was called (else keep).",
+  "scope": [
+    "Change only: src/ecodan_ctl/runner.py, tests/test_runner.py",
+    "After the pipeline save a new `StoredState` with `store.save`: `last_mode = mode`; `changed_at = now` only if the mode changed (else keep); `block_started_at = now` when entering BLOCK, kept while BLOCK continues, `None` otherwise; `applied_at = now` only when `apply_mode` was called (else keep)."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "No error handling.",
+    "Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_runner.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-094.1",
+      "title": "run_once: persist state",
+      "summary": "After the pipeline save a new `StoredState` with `store.save`: `last_mode = mode`; `changed_at = now` only if the mode changed (else keep); `block_started_at = now` when entering BLOCK, kept while BLOCK continues, `None` otherwise; `applied_at = now` only when `apply_mode` was called (else keep).",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/runner.py",
+        "test": "tests/test_runner.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/runner.py, tests/test_runner.py",
+        "After the pipeline save a new `StoredState` with `store.save`: `last_mode = mode`; `changed_at = now` only if the mode changed (else keep); `block_started_at = now` when entering BLOCK, kept while BLOCK continues, `None` otherwise; `applied_at = now` only when `apply_mode` was called (else keep)."
+      ],
+      "verification": [
+        "python -m pytest tests/test_runner.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_state_is_saved_after_tick.",
+        "Write test test_changed_at_only_moves_on_mode_change.",
+        "Write test test_block_started_at_lifecycle.",
+        "Write test test_applied_at_only_moves_when_applied.",
+        "Touch only: src/ecodan_ctl/runner.py, tests/test_runner.py.",
+        "Run python -m pytest tests/test_runner.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "After the pipeline save a new `StoredState` with `store.save`: `last_mode = mode`; `changed_at = now` only if the mode changed (else keep); `block_started_at = now` when entering BLOCK, kept while BLOCK continues, `None` otherwise; `applied_at = now` only when `apply_mode` was called (else keep)."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/runner.py"
+    ],
+    "businessRules": [
+      "After the pipeline save a new `StoredState` with `store.save`: `last_mode = mode`; `changed_at = now` only if the mode changed (else keep); `block_started_at = now` when entering BLOCK, kept while BLOCK continues, `None` otherwise; `applied_at = now` only when `apply_mode` was called (else keep)."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_runner.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-219",
+  "type": "task",
+  "summary": "Gate: error messages and logger conventions",
+  "dependsOn": [
+    "ECODAN-218"
+  ],
+  "description": "`ast` tests: every raised `EcodanError` subclass call has a non-empty first argument (a string or f-string); every module that logs defines `logger = logging.getLogger(__name__)`; the root logger functions `logging.info/warning/error/exception/critical/debug` are never called directly. If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule.",
+  "scope": [
+    "Change only: tests/test_error_conventions.py",
+    "`ast` tests: every raised `EcodanError` subclass call has a non-empty first argument (a string or f-string); every module that logs defines `logger = logging.getLogger(__name__)`; the root logger functions `logging.info/warning/error/exception/critical/debug` are never called directly.",
+    "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_error_conventions.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-219.1",
+      "title": "Gate: error messages and logger conventions",
+      "summary": "`ast` tests: every raised `EcodanError` subclass call has a non-empty first argument (a string or f-string); every module that logs defines `logger = logging.getLogger(__name__)`; the root logger functions `logging.info/warning/error/exception/critical/debug` are never called directly.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "tests/test_error_conventions.py",
+        "test": "tests/test_error_conventions.py"
+      },
+      "scope": [
+        "Change only: tests/test_error_conventions.py",
+        "`ast` tests: every raised `EcodanError` subclass call has a non-empty first argument (a string or f-string); every module that logs defines `logger = logging.getLogger(__name__)`; the root logger functions `logging.info/warning/error/exception/critical/debug` are never called directly.",
+        "If a rule finds violations, fix the smallest amount of code in src. Never weaken, skip or delete a rule."
+      ],
+      "verification": [
+        "python -m pytest tests/test_error_conventions.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_error_messages_are_not_empty.",
+        "Write test test_modules_use_named_loggers.",
+        "Write test test_no_root_logger_calls.",
+        "Touch only: tests/test_error_conventions.py.",
+        "Run python -m pytest tests/test_error_conventions.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "`ast` tests: every raised `EcodanError` subclass call has a non-empty first argument (a string or f-string); every module that logs defines `logger = logging.getLogger(__name__)`; the root logger functions `logging.info/warning/error/exception/critical/debug` are never called directly."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "tests/test_error_conventions.py"
+    ],
+    "businessRules": [
+      "`ast` tests: every raised `EcodanError` subclass call has a non-empty first argument (a string or f-string); every module that logs defines `logger = logging.getLogger(__name__)`; the root logger functions `logging.info/warning/error/exception/critical/debug` are never called directly."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_error_conventions.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

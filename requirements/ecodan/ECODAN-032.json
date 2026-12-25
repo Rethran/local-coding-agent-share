@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-032",
+  "type": "task",
+  "summary": "EsphomeClient.read_switches",
+  "dependsOn": [
+    "ECODAN-031"
+  ],
+  "description": "Implement `read_switches() -> SwitchStates` using `_read_switch` for `server_control`, `prohibit_dhw` and `prohibit_heating`. One failed switch makes THAT field `None`. It never raises.",
+  "scope": [
+    "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+    "Implement `read_switches() -> SwitchStates` using `_read_switch` for `server_control`, `prohibit_dhw` and `prohibit_heating`. One failed switch makes THAT field `None`. It never raises."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-032.1",
+      "title": "EsphomeClient.read_switches",
+      "summary": "Implement `read_switches() -> SwitchStates` using `_read_switch` for `server_control`, `prohibit_dhw` and `prohibit_heating`. One failed switch makes THAT field `None`. It never raises.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/esphome.py",
+        "test": "tests/test_esphome.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+        "Implement `read_switches() -> SwitchStates` using `_read_switch` for `server_control`, `prohibit_dhw` and `prohibit_heating`. One failed switch makes THAT field `None`. It never raises."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_reads_three_switches.",
+        "Write test test_one_failed_switch_gives_none_for_that_field_only.",
+        "Write test test_all_failed_gives_all_none.",
+        "Touch only: src/ecodan_ctl/esphome.py, tests/test_esphome.py.",
+        "Run python -m pytest tests/test_esphome.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Implement `read_switches() -> SwitchStates` using `_read_switch` for `server_control`, `prohibit_dhw` and `prohibit_heating`. One failed switch makes THAT field `None`. It never raises."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/esphome.py"
+    ],
+    "businessRules": [
+      "Implement `read_switches() -> SwitchStates` using `_read_switch` for `server_control`, `prohibit_dhw` and `prohibit_heating`. One failed switch makes THAT field `None`. It never raises."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

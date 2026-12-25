@@ -1,0 +1,73 @@
+{
+  "id": "ECODAN-224",
+  "type": "task",
+  "summary": "ESP32 setup and security guide",
+  "dependsOn": [
+    "ECODAN-223"
+  ],
+  "description": "Write `docs/ESP32-SETUP.md` with the level-2 headings: `## Hardware`, `## Secure the web server`, `## Verify entity names`, `## Watchdog`. Hardware: the Asgard board or a DIY ESP32 with a CN105 cable; note that Asgard shipping outside NL was suspended when this was written and the maker's page must be checked; do not power from USB and CN105 at the same time. Secure the web server: enable `web_server` `auth` (username/password), set an OTA password, enable API encryption, keep the device off exposed networks; the controller reads `ECODAN_ESP_USER` and `ECODAN_ESP_PASSWORD`. Verify entity names: open the device page, compare names with `EntityNames`, then run `--check-device`; record real JSON answers into `tests/fixtures/`. Watchdog: describe the REQUIREMENT that the ESP32 clears the prohibit switches by itself after about 60 minutes without a command. State that this must be implemented and tested by the human in ESPHome; do not invent YAML entity ids.",
+  "scope": [
+    "Change only: docs/ESP32-SETUP.md, tests/test_docs.py",
+    "Write `docs/ESP32-SETUP.md` with the level-2 headings: `## Hardware`, `## Secure the web server`, `## Verify entity names`, `## Watchdog`.",
+    "Hardware: the Asgard board or a DIY ESP32 with a CN105 cable; note that Asgard shipping outside NL was suspended when this was written and the maker's page must be checked; do not power from USB and CN105 at the same time.",
+    "Secure the web server: enable `web_server` `auth` (username/password), set an OTA password, enable API encryption, keep the device off exposed networks; the controller reads `ECODAN_ESP_USER` and `ECODAN_ESP_PASSWORD`.",
+    "Verify entity names: open the device page, compare names with `EntityNames`, then run `--check-device`; record real JSON answers into `tests/fixtures/`.",
+    "Watchdog: describe the REQUIREMENT that the ESP32 clears the prohibit switches by itself after about 60 minutes without a command. State that this must be implemented and tested by the human in ESPHome; do not invent YAML entity ids."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_docs.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-224.1",
+      "title": "ESP32 setup and security guide",
+      "summary": "Write `docs/ESP32-SETUP.md` with the level-2 headings: `## Hardware`, `## Secure the web server`, `## Verify entity names`, `## Watchdog`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "docs/ESP32-SETUP.md",
+        "test": "tests/test_docs.py"
+      },
+      "scope": [
+        "Change only: docs/ESP32-SETUP.md, tests/test_docs.py",
+        "Write `docs/ESP32-SETUP.md` with the level-2 headings: `## Hardware`, `## Secure the web server`, `## Verify entity names`, `## Watchdog`.",
+        "Hardware: the Asgard board or a DIY ESP32 with a CN105 cable; note that Asgard shipping outside NL was suspended when this was written and the maker's page must be checked; do not power from USB and CN105 at the same time.",
+        "Secure the web server: enable `web_server` `auth` (username/password), set an OTA password, enable API encryption, keep the device off exposed networks; the controller reads `ECODAN_ESP_USER` and `ECODAN_ESP_PASSWORD`.",
+        "Verify entity names: open the device page, compare names with `EntityNames`, then run `--check-device`; record real JSON answers into `tests/fixtures/`.",
+        "Watchdog: describe the REQUIREMENT that the ESP32 clears the prohibit switches by itself after about 60 minutes without a command. State that this must be implemented and tested by the human in ESPHome; do not invent YAML entity ids."
+      ],
+      "verification": [
+        "python -m pytest tests/test_docs.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_headings_exist.",
+        "Write test test_mentions_auth_ota_and_api_encryption.",
+        "Write test test_mentions_both_credential_variables.",
+        "Touch only: docs/ESP32-SETUP.md, tests/test_docs.py.",
+        "Run python -m pytest tests/test_docs.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write `docs/ESP32-SETUP.md` with the level-2 headings: `## Hardware`, `## Secure the web server`, `## Verify entity names`, `## Watchdog`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "docs/ESP32-SETUP.md"
+    ],
+    "businessRules": [
+      "Write `docs/ESP32-SETUP.md` with the level-2 headings: `## Hardware`, `## Secure the web server`, `## Verify entity names`, `## Watchdog`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_docs.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

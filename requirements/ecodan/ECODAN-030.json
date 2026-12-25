@@ -1,0 +1,67 @@
+{
+  "id": "ECODAN-030",
+  "type": "task",
+  "summary": "EsphomeClient.read_state",
+  "dependsOn": [
+    "ECODAN-029"
+  ],
+  "description": "Implement `read_state() -> HeatPumpState` using `_read_sensor` for `dhw_temp`, `indoor_temp`, `outdoor_temp`. One failed sensor makes THAT field `None`; the others are still read. `read_state` never raises.",
+  "scope": [
+    "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+    "Implement `read_state() -> HeatPumpState` using `_read_sensor` for `dhw_temp`, `indoor_temp`, `outdoor_temp`.",
+    "One failed sensor makes THAT field `None`; the others are still read. `read_state` never raises."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_esphome.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-030.1",
+      "title": "EsphomeClient.read_state",
+      "summary": "Implement `read_state() -> HeatPumpState` using `_read_sensor` for `dhw_temp`, `indoor_temp`, `outdoor_temp`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/esphome.py",
+        "test": "tests/test_esphome.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/esphome.py, tests/test_esphome.py",
+        "Implement `read_state() -> HeatPumpState` using `_read_sensor` for `dhw_temp`, `indoor_temp`, `outdoor_temp`.",
+        "One failed sensor makes THAT field `None`; the others are still read. `read_state` never raises."
+      ],
+      "verification": [
+        "python -m pytest tests/test_esphome.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_reads_three_sensors.",
+        "Write test test_one_failed_sensor_gives_none_for_that_field_only.",
+        "Write test test_all_failed_gives_all_none.",
+        "Touch only: src/ecodan_ctl/esphome.py, tests/test_esphome.py.",
+        "Run python -m pytest tests/test_esphome.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Implement `read_state() -> HeatPumpState` using `_read_sensor` for `dhw_temp`, `indoor_temp`, `outdoor_temp`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/esphome.py"
+    ],
+    "businessRules": [
+      "Implement `read_state() -> HeatPumpState` using `_read_sensor` for `dhw_temp`, `indoor_temp`, `outdoor_temp`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_esphome.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ECODAN-069",
+  "type": "task",
+  "summary": "Guide: first real test with the heat pump",
+  "dependsOn": [
+    "ECODAN-068"
+  ],
+  "description": "Write `docs/FIRST-REAL-TEST.md` with the level-2 headings `## Before you start`, `## Step 1: dry-run`, `## Step 2: real commands`, `## Step 3: verify on the heat pump`, `## If something looks wrong`. Content: safety notes (mains voltage, installer, warranty, test at a time when the house can take a short block); set `ECODAN_API_TOKEN` (and `ECODAN_ESP_USER`/`ECODAN_ESP_PASSWORD` if the ESP32 is protected); run `python -m ecodan_ctl --serve --base-url http://<esp32> --dry-run`, open `http://127.0.0.1:8080/`; confirm temperatures show up; then run without `--dry-run`, press `Heating OFF` for 30 minutes, check the heat pump's own display/app, press `Release`; what the UI error banner means and where the logs are; the `--release` emergency command. Use only flags and endpoints that exist.",
+  "scope": [
+    "Change only: docs/FIRST-REAL-TEST.md, tests/test_docs.py",
+    "Write `docs/FIRST-REAL-TEST.md` with the level-2 headings `## Before you start`, `## Step 1: dry-run`, `## Step 2: real commands`, `## Step 3: verify on the heat pump`, `## If something looks wrong`.",
+    "Content: safety notes (mains voltage, installer, warranty, test at a time when the house can take a short block); set `ECODAN_API_TOKEN` (and `ECODAN_ESP_USER`/`ECODAN_ESP_PASSWORD` if the ESP32 is protected); run `python -m ecodan_ctl --serve --base-url http://<esp32> --dry-run`, open `http://127.0.0.1:8080/`; confirm temperatures show up; then run without `--dry-run`, press `Heating OFF` for 30 minutes, check the heat pump's own display/app, press `Release`; what the UI error banner means and where the logs are; the `--release` emergency command.",
+    "Use only flags and endpoints that exist."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_docs.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-069.1",
+      "title": "Guide: first real test with the heat pump",
+      "summary": "Write `docs/FIRST-REAL-TEST.md` with the level-2 headings `## Before you start`, `## Step 1: dry-run`, `## Step 2: real commands`, `## Step 3: verify on the heat pump`, `## If something looks wrong`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "docs/FIRST-REAL-TEST.md",
+        "test": "tests/test_docs.py"
+      },
+      "scope": [
+        "Change only: docs/FIRST-REAL-TEST.md, tests/test_docs.py",
+        "Write `docs/FIRST-REAL-TEST.md` with the level-2 headings `## Before you start`, `## Step 1: dry-run`, `## Step 2: real commands`, `## Step 3: verify on the heat pump`, `## If something looks wrong`.",
+        "Content: safety notes (mains voltage, installer, warranty, test at a time when the house can take a short block); set `ECODAN_API_TOKEN` (and `ECODAN_ESP_USER`/`ECODAN_ESP_PASSWORD` if the ESP32 is protected); run `python -m ecodan_ctl --serve --base-url http://<esp32> --dry-run`, open `http://127.0.0.1:8080/`; confirm temperatures show up; then run without `--dry-run`, press `Heating OFF` for 30 minutes, check the heat pump's own display/app, press `Release`; what the UI error banner means and where the logs are; the `--release` emergency command.",
+        "Use only flags and endpoints that exist."
+      ],
+      "verification": [
+        "python -m pytest tests/test_docs.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_headings_exist.",
+        "Write test test_mentions_dry_run_and_release.",
+        "Write test test_mentions_token_variable_without_value.",
+        "Touch only: docs/FIRST-REAL-TEST.md, tests/test_docs.py.",
+        "Run python -m pytest tests/test_docs.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Write `docs/FIRST-REAL-TEST.md` with the level-2 headings `## Before you start`, `## Step 1: dry-run`, `## Step 2: real commands`, `## Step 3: verify on the heat pump`, `## If something looks wrong`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "docs/FIRST-REAL-TEST.md"
+    ],
+    "businessRules": [
+      "Write `docs/FIRST-REAL-TEST.md` with the level-2 headings `## Before you start`, `## Step 1: dry-run`, `## Step 2: real commands`, `## Step 3: verify on the heat pump`, `## If something looks wrong`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_docs.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

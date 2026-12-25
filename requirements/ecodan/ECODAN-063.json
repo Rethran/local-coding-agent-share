@@ -1,0 +1,65 @@
+{
+  "id": "ECODAN-063",
+  "type": "task",
+  "summary": "run_server",
+  "dependsOn": [
+    "ECODAN-062"
+  ],
+  "description": "Add `DEFAULT_PORT = 8080` and `run_server(app, host: str, port: int, uvicorn_module=uvicorn) -> None` calling `uvicorn_module.run(app, host=host, port=port, log_config=None)`. A port outside 1..65535 raises `ConfigError` before anything starts. The module is injected so tests never start a real server.",
+  "scope": [
+    "Change only: src/ecodan_ctl/web_server.py, tests/test_web_server.py",
+    "Add `DEFAULT_PORT = 8080` and `run_server(app, host: str, port: int, uvicorn_module=uvicorn) -> None` calling `uvicorn_module.run(app, host=host, port=port, log_config=None)`. A port outside 1..65535 raises `ConfigError` before anything starts. The module is injected so tests never start a real server."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_web_server.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-063.1",
+      "title": "run_server",
+      "summary": "Add `DEFAULT_PORT = 8080` and `run_server(app, host: str, port: int, uvicorn_module=uvicorn) -> None` calling `uvicorn_module.run(app, host=host, port=port, log_config=None)`. A port outside 1..65535 raises `ConfigError` before anything starts. The module is injected so tests never start a real server.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/web_server.py",
+        "test": "tests/test_web_server.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/web_server.py, tests/test_web_server.py",
+        "Add `DEFAULT_PORT = 8080` and `run_server(app, host: str, port: int, uvicorn_module=uvicorn) -> None` calling `uvicorn_module.run(app, host=host, port=port, log_config=None)`. A port outside 1..65535 raises `ConfigError` before anything starts. The module is injected so tests never start a real server."
+      ],
+      "verification": [
+        "python -m pytest tests/test_web_server.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_calls_uvicorn_run_with_arguments.",
+        "Write test test_invalid_port_raises_config_error.",
+        "Write test test_log_config_is_none_so_our_logging_is_used.",
+        "Touch only: src/ecodan_ctl/web_server.py, tests/test_web_server.py.",
+        "Run python -m pytest tests/test_web_server.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `DEFAULT_PORT = 8080` and `run_server(app, host: str, port: int, uvicorn_module=uvicorn) -> None` calling `uvicorn_module.run(app, host=host, port=port, log_config=None)`. A port outside 1..65535 raises `ConfigError` before anything starts. The module is injected so tests never start a real server."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/web_server.py"
+    ],
+    "businessRules": [
+      "Add `DEFAULT_PORT = 8080` and `run_server(app, host: str, port: int, uvicorn_module=uvicorn) -> None` calling `uvicorn_module.run(app, host=host, port=port, log_config=None)`. A port outside 1..65535 raises `ConfigError` before anything starts. The module is injected so tests never start a real server."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_web_server.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

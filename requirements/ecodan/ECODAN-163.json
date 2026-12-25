@@ -1,0 +1,73 @@
+{
+  "id": "ECODAN-163",
+  "type": "task",
+  "summary": "run_cli: friendly handling of known errors",
+  "dependsOn": [
+    "ECODAN-162"
+  ],
+  "description": "Add `run_cli(argv, **deps) -> int` that calls `main(argv, **deps)`. An `EcodanError` is logged with `logger.error(...)` (full text, no traceback unless `--debug`), one friendly line goes to stderr (`error: [CODE] message | hint: ...`) and `exit_code_for(exc)` is returned. `__main__.py` calls `sys.exit(run_cli(sys.argv[1:]))`.",
+  "scope": [
+    "Change only: src/ecodan_ctl/cli.py, src/ecodan_ctl/__main__.py, tests/test_run_cli.py",
+    "Add `run_cli(argv, **deps) -> int` that calls `main(argv, **deps)`.",
+    "An `EcodanError` is logged with `logger.error(...)` (full text, no traceback unless `--debug`), one friendly line goes to stderr (`error: [CODE] message | hint: ...`) and `exit_code_for(exc)` is returned.",
+    "`__main__.py` calls `sys.exit(run_cli(sys.argv[1:]))`."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_run_cli.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-163.1",
+      "title": "run_cli: friendly handling of known errors",
+      "summary": "Add `run_cli(argv, **deps) -> int` that calls `main(argv, **deps)`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/cli.py",
+        "test": "tests/test_run_cli.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/cli.py, src/ecodan_ctl/__main__.py, tests/test_run_cli.py",
+        "Add `run_cli(argv, **deps) -> int` that calls `main(argv, **deps)`.",
+        "An `EcodanError` is logged with `logger.error(...)` (full text, no traceback unless `--debug`), one friendly line goes to stderr (`error: [CODE] message | hint: ...`) and `exit_code_for(exc)` is returned.",
+        "`__main__.py` calls `sys.exit(run_cli(sys.argv[1:]))`."
+      ],
+      "verification": [
+        "python -m pytest tests/test_run_cli.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_config_error_returns_2_and_prints_code.",
+        "Write test test_already_running_returns_3.",
+        "Write test test_heat_pump_error_returns_4.",
+        "Write test test_hint_is_printed.",
+        "Write test test_no_traceback_without_debug.",
+        "Write test test_normal_run_returns_main_result.",
+        "Touch only: src/ecodan_ctl/cli.py, src/ecodan_ctl/__main__.py, tests/test_run_cli.py.",
+        "Run python -m pytest tests/test_run_cli.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `run_cli(argv, **deps) -> int` that calls `main(argv, **deps)`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/cli.py",
+      "src/ecodan_ctl/__main__.py"
+    ],
+    "businessRules": [
+      "Add `run_cli(argv, **deps) -> int` that calls `main(argv, **deps)`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_run_cli.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}

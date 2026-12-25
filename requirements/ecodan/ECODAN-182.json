@@ -1,0 +1,68 @@
+{
+  "id": "ECODAN-182",
+  "type": "task",
+  "summary": "Policies as small composable functions",
+  "dependsOn": [
+    "ECODAN-181"
+  ],
+  "description": "Add `Policy = Callable[[DecisionContext, Decision], Decision]`. Add `min_hold_policy`, `max_block_policy`, `indoor_safety_policy`, `outdoor_safety_policy`. Each is a thin wrapper that calls the existing `apply_*` function with fields from the context (for min hold use `prev = Decision(ctx.last_mode, Reason.STORED)` or `None`). Add `DEFAULT_POLICIES: tuple[Policy, ...]` in exactly the pipeline order (hold, max block, indoor safety, outdoor safety). The existing `apply_*` functions are not changed.",
+  "scope": [
+    "Change only: src/ecodan_ctl/policies.py, tests/test_policies.py",
+    "Add `Policy = Callable[[DecisionContext, Decision], Decision]`.",
+    "Add `min_hold_policy`, `max_block_policy`, `indoor_safety_policy`, `outdoor_safety_policy`. Each is a thin wrapper that calls the existing `apply_*` function with fields from the context (for min hold use `prev = Decision(ctx.last_mode, Reason.STORED)` or `None`).",
+    "Add `DEFAULT_POLICIES: tuple[Policy, ...]` in exactly the pipeline order (hold, max block, indoor safety, outdoor safety). The existing `apply_*` functions are not changed."
+  ],
+  "acceptanceCriteria": "The verify command passes (new tests and all earlier tests). Only the listed files were changed. Python 3.11; standard library only, except the web modules (FastAPI, pydantic, uvicorn) and `tzdata` on Windows.",
+  "constraints": [
+    "Do not change signatures, behaviour or tests of earlier tasks unless this task says so. Do not add features beyond this task."
+  ],
+  "verification": [
+    "python -m pytest tests/test_policies.py -q",
+    "python -m pytest -q"
+  ],
+  "subtasks": [
+    {
+      "id": "ECODAN-182.1",
+      "title": "Policies as small composable functions",
+      "summary": "Add `Policy = Callable[[DecisionContext, Decision], Decision]`.",
+      "readLegacy": false,
+      "targetArtifacts": {
+        "module": "src/ecodan_ctl/policies.py",
+        "test": "tests/test_policies.py"
+      },
+      "scope": [
+        "Change only: src/ecodan_ctl/policies.py, tests/test_policies.py",
+        "Add `Policy = Callable[[DecisionContext, Decision], Decision]`.",
+        "Add `min_hold_policy`, `max_block_policy`, `indoor_safety_policy`, `outdoor_safety_policy`. Each is a thin wrapper that calls the existing `apply_*` function with fields from the context (for min hold use `prev = Decision(ctx.last_mode, Reason.STORED)` or `None`).",
+        "Add `DEFAULT_POLICIES: tuple[Policy, ...]` in exactly the pipeline order (hold, max block, indoor safety, outdoor safety). The existing `apply_*` functions are not changed."
+      ],
+      "verification": [
+        "python -m pytest tests/test_policies.py -q",
+        "python -m pytest -q"
+      ],
+      "instructions": [
+        "Write the listed tests first, then implement.",
+        "Write test test_each_policy_matches_its_function.",
+        "Write test test_default_policies_order.",
+        "Touch only: src/ecodan_ctl/policies.py, tests/test_policies.py.",
+        "Run python -m pytest tests/test_policies.py -q.",
+        "Run python -m pytest -q."
+      ],
+      "businessRules": [
+        "Add `Policy = Callable[[DecisionContext, Decision], Decision]`."
+      ]
+    }
+  ],
+  "implementationLogic": {
+    "targetModules": [
+      "src/ecodan_ctl/policies.py"
+    ],
+    "businessRules": [
+      "Add `Policy = Callable[[DecisionContext, Decision], Decision]`."
+    ],
+    "verificationCommands": [
+      "python -m pytest tests/test_policies.py -q",
+      "python -m pytest -q"
+    ]
+  }
+}
